@@ -999,25 +999,15 @@
         // 1. KONFIGURACJA FIREBASE I STAŁE
         // =========================================================================
         const appId = typeof __app_id !== 'undefined' ? __app_id : 'planer-jadlospisu-cloud';
-        let firebaseConfig = null;
-	const firebaseConfig = {
-	  apiKey: "AIzaSyAjdln2ucnEI5N6clYXyYvCrYWRq0DBBCQ",
-	  authDomain: "planermm-fdf68.firebaseapp.com",
-	  projectId: "planermm-fdf68",
-	  storageBucket: "planermm-fdf68.firebasestorage.app",
-	  messagingSenderId: "1006724659036",
-	  appId: "1:1006724659036:web:5cf24777ed3058e7633399",
-	  measurementId: "G-1M63QM97BG"
-	};
-        try {
-            if (typeof __firebase_config !== 'undefined' && __firebase_config) {
-                firebaseConfig = typeof __firebase_config === 'string'
-                    ? JSON.parse(__firebase_config)
-                    : __firebase_config;
-            }
-        } catch (err) {
-            console.error('Nieprawidłowa konfiguracja Firebase:', err);
-        }
+        const firebaseConfig = {
+  			apiKey: "AIzaSyAjdln2ucnEI5N6clYXyYvCrYWRq0DBBCQ",
+  			authDomain: "planermm-fdf68.firebaseapp.com",
+ 			projectId: "planermm-fdf68",
+  			storageBucket: "planermm-fdf68.firebasestorage.app",
+  			messagingSenderId: "1006724659036",
+  			appId: "1:1006724659036:web:5cf24777ed3058e7633399",
+  			measurementId: "G-1M63QM97BG"
+		};
 
         let fbApp = null;
         let auth = null;
