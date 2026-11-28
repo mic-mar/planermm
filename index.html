@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="app-version" content="3.3.0">
+    <meta name="app-version" content="3.4.0">
     <title>Planer Jadłospisu — Synchronizacja w Chmurze i Listonic</title>
 
     <!-- Czcionka Inter -->
@@ -466,7 +466,7 @@
     <footer class="no-print border-t border-border-subtle/70 bg-white/70 mt-auto">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px] text-ink-light">
             <span data-i18n="app.name">Planer Jadłospisu</span>
-            <span id="app-version-footer" class="font-mono">Wersja v3.3.0</span>
+            <span id="app-version-footer" class="font-mono">Wersja v3.4.0</span>
         </div>
     </footer>
 
@@ -814,7 +814,7 @@
                            class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-border-subtle text-sm text-ink focus:outline-none focus:border-brand-500">
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     <div>
                         <label for="dish-category" class="block text-xs font-semibold text-ink-muted mb-1" data-i18n="dishForm.categoryLabel">Kategoria *</label>
                         <select id="dish-category" required
@@ -829,6 +829,12 @@
                         <label for="dish-prep-time" class="block text-xs font-semibold text-ink-muted mb-1" data-i18n="dishForm.prepTimeLabel">Czas przygotowania (min)</label>
                         <input id="dish-prep-time" type="number" min="1" max="300" value="15"
                                class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-border-subtle text-sm text-ink focus:outline-none focus:border-brand-500">
+                    </div>
+                    <div>
+                        <label for="dish-last-used-week" class="block text-xs font-semibold text-ink-muted mb-1" data-i18n="dishForm.lastUsedLabel">Ostatnio użyty (tydzień)</label>
+                        <input id="dish-last-used-week" type="text" placeholder="np. 2026-W48"
+                               data-i18n-placeholder="dishForm.lastUsedPlaceholder"
+                               class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-border-subtle text-sm font-mono text-ink focus:outline-none focus:border-brand-500">
                     </div>
                 </div>
 
@@ -1003,7 +1009,7 @@
 
                 <div class="pt-3 border-t border-border-subtle flex items-center justify-between text-[11px] text-ink-light">
                     <span data-i18n="app.name">Planer Jadłospisu</span>
-                    <span id="app-version-settings" class="font-mono">Wersja aplikacji: v3.3.0</span>
+                    <span id="app-version-settings" class="font-mono">Wersja aplikacji: v3.4.0</span>
                 </div>
             </div>
         </div>
@@ -1060,7 +1066,7 @@
         // =========================================================================
         // 1. KONFIGURACJA FIREBASE I STAŁE
         // =========================================================================
-        const APP_VERSION = '3.3.0';
+        const APP_VERSION = '3.4.0';
         const APP_SCHEMA_VERSION = 3;
         const appId = typeof __app_id !== 'undefined' ? __app_id : 'planer-jadlospisu-cloud';
         const firebaseConfig = {
@@ -1223,6 +1229,8 @@
                 'dishes.emptyTitle': 'Nie znaleziono potraw',
                 'dishes.emptyDesc': 'Zmień filtry lub dodaj nową potrawę do bazy.',
                 'dishes.copySuffix': 'kopia',
+                'dishes.lastUsedLabel': 'Ostatnio użyty',
+                'dishes.lastUsedNever': 'Nigdy',
                 'dishes.deleteConfirmTitle': 'Usuń potrawę',
                 'dishes.deleteConfirmMsg': 'Czy na pewno chcesz usunąć „{name}” z bazy? Zostanie usunięta także z zaplanowanych tygodni.',
                 'shopping.title': 'Lista Zakupów',
@@ -1284,6 +1292,9 @@
                 'dishForm.namePlaceholder': 'Np. Owsianka białkowa z borówkami',
                 'dishForm.categoryLabel': 'Kategoria *',
                 'dishForm.prepTimeLabel': 'Czas przygotowania (min)',
+                'dishForm.lastUsedLabel': 'Ostatnio użyty (tydzień)',
+                'dishForm.lastUsedPlaceholder': 'np. 2026-W48',
+                'dishForm.lastUsedInvalid': 'Wpisz tydzień w formacie RRRR-Wtt (np. 2026-W48) lub zostaw puste.',
                 'dishForm.nutritionLabel': 'Wartości odżywcze (1 porcja)',
                 'dishForm.kcalLabel': 'Kalorie (kcal) *',
                 'dishForm.proteinLabel': 'Białko (g)',
@@ -1548,6 +1559,8 @@
                 'dishes.emptyTitle': 'No dishes found',
                 'dishes.emptyDesc': 'Adjust your filters or add a new dish to the database.',
                 'dishes.copySuffix': 'copy',
+                'dishes.lastUsedLabel': 'Last used',
+                'dishes.lastUsedNever': 'Never',
                 'dishes.deleteConfirmTitle': 'Delete dish',
                 'dishes.deleteConfirmMsg': 'Are you sure you want to delete “{name}” from the database? It will also be removed from planned weeks.',
                 'shopping.title': 'Shopping List',
@@ -1609,6 +1622,9 @@
                 'dishForm.namePlaceholder': 'e.g. Protein oatmeal with blueberries',
                 'dishForm.categoryLabel': 'Category *',
                 'dishForm.prepTimeLabel': 'Prep time (min)',
+                'dishForm.lastUsedLabel': 'Last used (week)',
+                'dishForm.lastUsedPlaceholder': 'e.g. 2026-W48',
+                'dishForm.lastUsedInvalid': 'Enter a week in YYYY-Www format (e.g. 2026-W48) or leave blank.',
                 'dishForm.nutritionLabel': 'Nutrition facts (1 serving)',
                 'dishForm.kcalLabel': 'Calories (kcal) *',
                 'dishForm.proteinLabel': 'Protein (g)',
@@ -2602,6 +2618,8 @@
             goals: { kcal: 2000, protein: 130, fat: 65, carbs: 220 },
             dishes: [],
             weeksData: {}, // { '2026-W48': { plan, shoppingChecked, customShopping } }
+            dishesLoaded: false,
+            weeksLoaded: false,
 
             shoppingMode: 'combined',
             convertLargeUnits: true,
@@ -2734,8 +2752,18 @@
                     setSyncStatus('syncing', 'sync.initializing');
                     const currentWk = getISOWeekKey(new Date());
 
-                    // Zapis 14 startowych potraw w aktywnym języku
-                    const initialDishes = getDefaultDishes(state.language);
+                    // Zapis 14 startowych potraw w aktywnym języku oraz przykładowego planu
+                    const samplePlan = createSampleWeekPlan();
+                    const sampleDishIds = new Set();
+                    DAYS.forEach(d => MEAL_SLOTS.forEach(s => {
+                        const dishId = samplePlan[d.id]?.[s.id]?.dishId;
+                        if (dishId) sampleDishIds.add(dishId);
+                    }));
+
+                    const initialDishes = getDefaultDishes(state.language).map(dish => ({
+                        ...dish,
+                        lastUsedWeek: sampleDishIds.has(dish.id) ? currentWk : null
+                    }));
                     const dishPromises = initialDishes.map(dish =>
                         setDoc(getDishDocRef(dish.id), dish)
                     );
@@ -2743,7 +2771,7 @@
 
                     // Zapis przykładowego planu dla bieżącego tygodnia
                     await setDoc(getWeekDocRef(currentWk), {
-                        plan: createSampleWeekPlan(),
+                        plan: samplePlan,
                         shoppingChecked: {},
                         customShopping: [],
                         updatedAt: Date.now()
@@ -2766,6 +2794,8 @@
 
         async function subscribeToActiveSpace() {
             detachCloudListeners();
+            state.dishesLoaded = false;
+            state.weeksLoaded = false;
             if (!cloudEnabled || !state.user) return;
 
             setSyncStatus('syncing', 'sync.fetching');
@@ -2809,6 +2839,7 @@
                                 ...data,
                                 id: docSnap.id,
                                 category: normalizeCategory(data.category),
+                                lastUsedWeek: normalizeISOWeekKey(data.lastUsedWeek),
                                 ingredients: Array.isArray(data.ingredients)
                                     ? data.ingredients.map(normalizeIngredient).filter(i => i && i.name)
                                     : []
@@ -2818,6 +2849,8 @@
                     // Sortowanie w pamięci (RULE 2)
                     list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0) || a.name.localeCompare(b.name, getLocale()));
                     state.dishes = list;
+                    state.dishesLoaded = true;
+                    backfillMissingLastUsedWeeks();
                     setSyncStatus('synced');
                     renderActiveView();
                 },
@@ -2842,6 +2875,8 @@
                         };
                     });
                     state.weeksData = nextWeeks;
+                    state.weeksLoaded = true;
+                    backfillMissingLastUsedWeeks();
                     setSyncStatus('synced');
                     renderActiveView();
                 },
@@ -2905,17 +2940,21 @@
 
         async function saveWeekToCloud(weekKey = state.currentWeekKey) {
             const wkObj = ensureWeekExists(weekKey);
+            const dishSyncPromise = syncDishesLastUsedForWeekChange(weekKey);
             renderActiveView();
 
             if (!cloudEnabled || !state.user) return;
             try {
                 setSyncStatus('syncing', 'sync.syncing');
-                await setDoc(getWeekDocRef(weekKey), {
-                    plan: wkObj.plan,
-                    shoppingChecked: wkObj.shoppingChecked,
-                    customShopping: wkObj.customShopping,
-                    updatedAt: Date.now()
-                });
+                await Promise.all([
+                    setDoc(getWeekDocRef(weekKey), {
+                        plan: wkObj.plan,
+                        shoppingChecked: wkObj.shoppingChecked,
+                        customShopping: wkObj.customShopping,
+                        updatedAt: Date.now()
+                    }),
+                    dishSyncPromise
+                ]);
                 setSyncStatus('synced');
             } catch (err) {
                 console.error('Błąd zapisu tygodnia:', err);
@@ -3013,6 +3052,9 @@
                     shoppingChecked: {},
                     customShopping: []
                 };
+                state.dishesLoaded = true;
+                state.weeksLoaded = true;
+                await syncDishesLastUsedForWeekChange(state.currentWeekKey);
                 updateAccountUI();
                 renderActiveView();
                 return;
@@ -3350,6 +3392,101 @@
         // =========================================================================
         // 7. POMOCNICY DANYCH, NORMALIZACJA I FORMATOWANIE
         // =========================================================================
+        function normalizeISOWeekKey(val) {
+            const norm = String(val || '').trim().toUpperCase();
+            return /^\d{4}-W(0[1-9]|[1-4]\d|5[0-3])$/.test(norm) ? norm : null;
+        }
+
+        function computeLastUsedWeekMap() {
+            const map = new Map();
+            Object.entries(state.weeksData).forEach(([weekKey, wkObj]) => {
+                const normWk = normalizeISOWeekKey(weekKey);
+                if (!normWk || !wkObj?.plan) return;
+                DAYS.forEach(day => {
+                    MEAL_SLOTS.forEach(slot => {
+                        const dishId = wkObj.plan[day.id]?.[slot.id]?.dishId;
+                        if (!dishId) return;
+                        const prev = map.get(dishId);
+                        if (!prev || normWk > prev) {
+                            map.set(dishId, normWk);
+                        }
+                    });
+                });
+            });
+            return map;
+        }
+
+        function getEffectiveLastUsedWeek(dish, weekMap = computeLastUsedWeekMap()) {
+            if (!dish) return null;
+            const stored = normalizeISOWeekKey(dish.lastUsedWeek);
+            const fromWeeks = weekMap.get(dish.id) || null;
+            if (fromWeeks && (!stored || fromWeeks > stored)) return fromWeeks;
+            return stored;
+        }
+
+        function formatLastUsedText(lastUsedWeek) {
+            return lastUsedWeek || t('dishes.lastUsedNever');
+        }
+
+        function compareDishesByLastUsed(a, b, weekA, weekB) {
+            if (!weekA && weekB) return -1;
+            if (weekA && !weekB) return 1;
+            if (weekA !== weekB) return weekA < weekB ? -1 : 1;
+            return a.name.localeCompare(b.name, getLocale());
+        }
+
+        async function syncDishesLastUsedForWeekChange(editedWeekKey = null) {
+            const normEditedWk = normalizeISOWeekKey(editedWeekKey);
+            const weekMap = computeLastUsedWeekMap();
+            const dishesToSave = [];
+
+            state.dishes.forEach(dish => {
+                const fromWeeks = weekMap.get(dish.id) || null;
+                const stored = normalizeISOWeekKey(dish.lastUsedWeek);
+                let nextVal = stored;
+
+                if (fromWeeks && (!stored || fromWeeks > stored)) {
+                    nextVal = fromWeeks;
+                } else if (normEditedWk && stored === normEditedWk && fromWeeks !== normEditedWk) {
+                    nextVal = fromWeeks;
+                }
+
+                if ((dish.lastUsedWeek || null) !== nextVal) {
+                    dish.lastUsedWeek = nextVal;
+                    dishesToSave.push(dish);
+                }
+            });
+
+            if (cloudEnabled && state.user && dishesToSave.length > 0) {
+                try {
+                    await Promise.all(dishesToSave.map(d => setDoc(getDishDocRef(d.id), d)));
+                } catch (err) {
+                    console.error('Błąd aktualizacji lastUsedWeek:', err);
+                }
+            }
+        }
+
+        async function backfillMissingLastUsedWeeks() {
+            if (!state.dishesLoaded || !state.weeksLoaded) return;
+            const weekMap = computeLastUsedWeekMap();
+            const toUpdate = [];
+            state.dishes.forEach(dish => {
+                const fromWeeks = weekMap.get(dish.id) || null;
+                const stored = normalizeISOWeekKey(dish.lastUsedWeek);
+                if (dish.lastUsedWeek === undefined || (fromWeeks && (!stored || fromWeeks > stored))) {
+                    dish.lastUsedWeek = fromWeeks || stored || null;
+                    toUpdate.push(dish);
+                }
+            });
+            if (cloudEnabled && state.user && toUpdate.length > 0) {
+                try {
+                    await Promise.all(toUpdate.map(d => setDoc(getDishDocRef(d.id), d)));
+                } catch (err) {
+                    console.error('Błąd backfill lastUsedWeek:', err);
+                }
+            }
+        }
+
         function normalizeIngredient(ing) {
             if (typeof ing === 'string') {
                 return { name: ing.trim(), amount: 1, unit: 'szt.' };
@@ -4069,16 +4206,21 @@
         function renderPickerList() {
             const list = document.getElementById('picker-list');
             const q = state.pickerSearch.trim().toLowerCase();
+            const weekMap = computeLastUsedWeekMap();
 
-            const filtered = state.dishes.map(getLocalizedDish).filter(d => {
-                if (state.pickerCategory !== 'all' && normalizeCategory(d.category) !== state.pickerCategory) return false;
-                if (q) {
-                    const ingNames = (d.ingredients || []).map(i => i.name).join(' ');
-                    const hay = `${d.name} ${(d.tags || []).join(' ')} ${ingNames}`.toLowerCase();
-                    if (!hay.includes(q)) return false;
-                }
-                return true;
-            });
+            const filtered = state.dishes
+                .map(getLocalizedDish)
+                .filter(d => {
+                    if (state.pickerCategory !== 'all' && normalizeCategory(d.category) !== state.pickerCategory) return false;
+                    if (q) {
+                        const ingNames = (d.ingredients || []).map(i => i.name).join(' ');
+                        const hay = `${d.name} ${(d.tags || []).join(' ')} ${ingNames}`.toLowerCase();
+                        if (!hay.includes(q)) return false;
+                    }
+                    return true;
+                })
+                .map(d => ({ ...d, _lastUsed: getEffectiveLastUsedWeek(d, weekMap) }))
+                .sort((a, b) => compareDishesByLastUsed(a, b, a._lastUsed, b._lastUsed));
 
             if (filtered.length === 0) {
                 list.innerHTML = `
@@ -4103,6 +4245,10 @@
             list.innerHTML = filtered.map(dish => {
                 const scaledKcal = Math.round((dish.kcal || 0) * mult);
                 const scaledP = Math.round((dish.protein || 0) * mult);
+                const lastUsedVal = dish._lastUsed;
+                const lastUsedBadgeCls = lastUsedVal
+                    ? 'bg-surface-muted text-ink-muted'
+                    : 'bg-brand-50 text-brand-700 border border-brand-200/70';
                 return `
                     <button type="button" data-pick-dish="${dish.id}"
                             class="w-full text-left bg-white hover:bg-brand-50/50 border border-border-subtle hover:border-brand-500 rounded-xl p-3.5 transition-all flex items-center justify-between gap-3 group">
@@ -4110,6 +4256,7 @@
                             <div class="flex items-center gap-2 flex-wrap">
                                 <span class="font-semibold text-sm text-ink group-hover:text-brand-700">${escapeHtml(dish.name)}</span>
                                 <span class="text-[11px] px-2 py-0.5 rounded-full border ${getCategoryBadgeClass(dish.category)}">${escapeHtml(getCategoryLabel(dish.category))}</span>
+                                <span class="text-[11px] px-2 py-0.5 rounded-full ${lastUsedBadgeCls}">${escapeHtml(t('dishes.lastUsedLabel'))}: ${escapeHtml(formatLastUsedText(lastUsedVal))}</span>
                             </div>
                             <div class="text-xs text-ink-muted mt-1 flex items-center gap-3 flex-wrap">
                                 <span>⏱ ${dish.prepTime || 15} ${escapeHtml(t('common.min'))}</span>
@@ -4271,10 +4418,12 @@
                 return;
             }
 
+            const weekMap = computeLastUsedWeekMap();
             grid.innerHTML = filtered.map(dish => {
                 const ingSummary = (dish.ingredients || [])
                     .map(i => formatListonicLine(i.name, i.amount, i.unit, true, false))
                     .join(', ');
+                const lastUsedVal = getEffectiveLastUsedWeek(dish, weekMap);
                 return `
                     <article class="bg-white rounded-2xl border border-border-subtle shadow-soft hover:shadow-card transition-all flex flex-col justify-between overflow-hidden">
                         <div class="p-5 space-y-3.5">
@@ -4293,6 +4442,11 @@
                                 <div><div class="text-[10px] text-ink-light uppercase">${escapeHtml(t('macros.protein'))}</div><div class="text-xs font-semibold text-ink">${Math.round(dish.protein || 0)}g</div></div>
                                 <div><div class="text-[10px] text-ink-light uppercase">${escapeHtml(t('macros.fatCard'))}</div><div class="text-xs font-semibold text-ink">${Math.round(dish.fat || 0)}g</div></div>
                                 <div><div class="text-[10px] text-ink-light uppercase">${escapeHtml(t('macros.carbsShortName'))}</div><div class="text-xs font-semibold text-ink">${Math.round(dish.carbs || 0)}g</div></div>
+                            </div>
+
+                            <div class="flex items-center justify-between text-xs pt-0.5">
+                                <span class="text-ink-light">${escapeHtml(t('dishes.lastUsedLabel'))}:</span>
+                                <span class="font-mono font-semibold px-2 py-0.5 rounded-md ${lastUsedVal ? 'bg-surface-muted text-ink-muted' : 'bg-brand-50 text-brand-700'}">${escapeHtml(formatLastUsedText(lastUsedVal))}</span>
                             </div>
 
                             ${dish.tags && dish.tags.length ? `
@@ -4355,6 +4509,8 @@
             state.quickAddAssignToSlot = assignToPickerSlot;
             document.getElementById('dish-form').reset();
             document.getElementById('dish-ingredients-rows').innerHTML = '';
+            const lastUsedEl = document.getElementById('dish-last-used-week');
+            if (lastUsedEl) lastUsedEl.setCustomValidity('');
 
             if (dishId) {
                 const dish = getDishById(dishId);
@@ -4364,6 +4520,7 @@
                 document.getElementById('dish-name').value = dish.name;
                 document.getElementById('dish-category').value = normalizeCategory(dish.category);
                 document.getElementById('dish-prep-time').value = dish.prepTime || 15;
+                if (lastUsedEl) lastUsedEl.value = getEffectiveLastUsedWeek(dish) || '';
                 document.getElementById('dish-kcal').value = dish.kcal || 0;
                 document.getElementById('dish-protein').value = dish.protein || 0;
                 document.getElementById('dish-fat').value = dish.fat || 0;
@@ -4375,6 +4532,7 @@
             } else {
                 document.getElementById('dish-form-title').textContent = t('dishForm.addTitle');
                 document.getElementById('dish-id').value = '';
+                if (lastUsedEl) lastUsedEl.value = '';
                 if (assignToPickerSlot && state.pickerContext) {
                     const slot = MEAL_SLOTS.find(s => s.id === state.pickerContext.slotId);
                     if (slot) document.getElementById('dish-category').value = slot.category;
@@ -4393,6 +4551,19 @@
             const name = document.getElementById('dish-name').value.trim();
             if (!name) return;
 
+            const lastUsedInput = document.getElementById('dish-last-used-week');
+            const rawLastUsed = lastUsedInput ? lastUsedInput.value.trim() : '';
+            let lastUsedWeek = null;
+            if (rawLastUsed) {
+                lastUsedWeek = normalizeISOWeekKey(rawLastUsed);
+                if (!lastUsedWeek) {
+                    lastUsedInput.setCustomValidity(t('dishForm.lastUsedInvalid'));
+                    lastUsedInput.reportValidity();
+                    return;
+                }
+            }
+            if (lastUsedInput) lastUsedInput.setCustomValidity('');
+
             const rawTags = document.getElementById('dish-tags').value.split(',').map(tag => tag.trim().toLowerCase()).filter(Boolean);
             const ingredients = [];
             document.querySelectorAll('#dish-ingredients-rows .ing-row').forEach(row => {
@@ -4409,6 +4580,7 @@
                 name,
                 category: normalizeCategory(document.getElementById('dish-category').value),
                 prepTime: Math.max(1, Number(document.getElementById('dish-prep-time').value) || 15),
+                lastUsedWeek,
                 kcal: Math.max(0, Number(document.getElementById('dish-kcal').value) || 0),
                 protein: Math.max(0, Number(document.getElementById('dish-protein').value) || 0),
                 fat: Math.max(0, Number(document.getElementById('dish-fat').value) || 0),
@@ -4438,6 +4610,7 @@
             const copy = structuredClone(orig);
             copy.id = generateId('dish');
             copy.name = `${orig.name} (${t('dishes.copySuffix')})`;
+            copy.lastUsedWeek = null;
             copy.createdAt = Date.now();
             await saveDishToCloud(copy);
             showToast(t('toasts.dishDuplicated'));
@@ -4811,6 +4984,7 @@
                             ...raw,
                             id: raw.id || generateId('dish'),
                             category: normalizeCategory(raw.category),
+                            lastUsedWeek: normalizeISOWeekKey(raw.lastUsedWeek),
                             ingredients: Array.isArray(raw.ingredients) ? raw.ingredients.map(normalizeIngredient).filter(i => i && i.name) : []
                         };
                         await saveDishToCloud(dish);
@@ -4837,6 +5011,7 @@
                         await saveWeekToCloud(isoKey);
                     }
                 }
+                await syncDishesLastUsedForWeekChange();
                 setSyncStatus('synced');
                 showToast(t('toasts.importedCloud'));
             } catch (err) {
@@ -5146,6 +5321,7 @@
             document.getElementById('dishes-search').addEventListener('input', (e) => { state.dishesSearch = e.target.value; renderDishesView(); });
             document.getElementById('dishes-tag-filter').addEventListener('change', (e) => { state.dishesTag = e.target.value; renderDishesView(); });
             document.getElementById('btn-add-ingredient-row').addEventListener('click', () => addIngredientFormRow());
+            document.getElementById('dish-last-used-week').addEventListener('input', (e) => e.target.setCustomValidity(''));
             document.getElementById('dish-form').addEventListener('submit', handleDishFormSubmit);
 
             // Picker i Szczegóły Slotu
@@ -5265,7 +5441,11 @@
                     t('settings.restoreConfirmMsg'),
                     async () => {
                         closeModal('modal-settings');
-                        for (const d of getDefaultDishes(state.language)) await saveDishToCloud(d);
+                        const weekMap = computeLastUsedWeekMap();
+                        for (const d of getDefaultDishes(state.language)) {
+                            d.lastUsedWeek = weekMap.get(d.id) || null;
+                            await saveDishToCloud(d);
+                        }
                         showToast(t('toasts.defaultsRestored'));
                     },
                     t('settings.restoreConfirmOk')
