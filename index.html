@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="app-version" content="3.2.0">
     <title>Planer Jadłospisu — Synchronizacja w Chmurze i Listonic</title>
 
     <!-- Czcionka Inter -->
@@ -460,6 +461,14 @@
             </div>
         </section>
     </main>
+
+    <!-- ==================== STOPKA Z INFORMACJĄ O WERSJI ==================== -->
+    <footer class="no-print border-t border-border-subtle/70 bg-white/70 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px] text-ink-light">
+            <span data-i18n="app.name">Planer Jadłospisu</span>
+            <span id="app-version-footer" class="font-mono">Wersja v3.2.0</span>
+        </div>
+    </footer>
 
     <!-- ==================== WIDOK WYDRUKU ==================== -->
     <section id="print-view" class="hidden p-4"></section>
@@ -987,6 +996,11 @@
                         <span data-i18n="settings.restoreDefaults">Przywróć 14 domyślnych polskich potraw</span>
                     </button>
                 </div>
+
+                <div class="pt-3 border-t border-border-subtle flex items-center justify-between text-[11px] text-ink-light">
+                    <span data-i18n="app.name">Planer Jadłospisu</span>
+                    <span id="app-version-settings" class="font-mono">Wersja aplikacji: v3.2.0</span>
+                </div>
             </div>
         </div>
     </div>
@@ -1037,6 +1051,8 @@
         // =========================================================================
         // 1. KONFIGURACJA FIREBASE I STAŁE
         // =========================================================================
+        const APP_VERSION = '3.2.0';
+        const APP_SCHEMA_VERSION = 3;
         const appId = typeof __app_id !== 'undefined' ? __app_id : 'planer-jadlospisu-cloud';
         const firebaseConfig = {
   			apiKey: "AIzaSyAjdln2ucnEI5N6clYXyYvCrYWRq0DBBCQ",
@@ -1077,6 +1093,7 @@
             pl: {
                 'app.name': 'Planer Jadłospisu',
                 'app.pageTitle': 'Planer Jadłospisu — Synchronizacja w Chmurze i Listonic',
+                'app.versionFooter': 'Wersja v{version}',
                 'common.all': 'Wszystkie',
                 'common.add': 'Dodaj',
                 'common.copy': 'Kopiuj',
@@ -1292,6 +1309,7 @@
                 'settings.restoreConfirmTitle': 'Przywróć domyślne potrawy',
                 'settings.restoreConfirmMsg': 'Dodać/nadpisać zestaw 14 domyślnych potraw w Twojej bazie w chmurze?',
                 'settings.restoreConfirmOk': 'Przywróć',
+                'settings.versionLabel': 'Wersja aplikacji: v{version}',
                 'macros.kcal': 'Kcal',
                 'macros.calories': 'Kalorie',
                 'macros.protein': 'Białko',
@@ -1399,6 +1417,7 @@
             en: {
                 'app.name': 'Meal Planner',
                 'app.pageTitle': 'Meal Planner — Cloud Sync & Listonic',
+                'app.versionFooter': 'Version v{version}',
                 'common.all': 'All',
                 'common.add': 'Add',
                 'common.copy': 'Copy',
@@ -1614,6 +1633,7 @@
                 'settings.restoreConfirmTitle': 'Restore default dishes',
                 'settings.restoreConfirmMsg': 'Add/overwrite the 14 default dishes in your cloud database?',
                 'settings.restoreConfirmOk': 'Restore',
+                'settings.versionLabel': 'App version: v{version}',
                 'macros.kcal': 'Kcal',
                 'macros.calories': 'Calories',
                 'macros.protein': 'Protein',
@@ -3135,6 +3155,17 @@
             }
         }
 
+        function updateVersionUI() {
+            const meta = document.querySelector('meta[name="app-version"]');
+            if (meta) meta.setAttribute('content', APP_VERSION);
+
+            const footerEl = document.getElementById('app-version-footer');
+            if (footerEl) footerEl.textContent = t('app.versionFooter', { version: APP_VERSION });
+
+            const settingsEl = document.getElementById('app-version-settings');
+            if (settingsEl) settingsEl.textContent = t('settings.versionLabel', { version: APP_VERSION });
+        }
+
         function applyTranslations() {
             document.documentElement.lang = state.language;
             document.title = t('app.pageTitle');
@@ -3156,6 +3187,7 @@
             });
 
             renderLanguageControls();
+            updateVersionUI();
             updateLocalizedSelectOptions();
             renderDishQuickTags();
             updateAuthFormModeUI();
@@ -4634,7 +4666,7 @@
                         <h1 class="text-xl font-bold">${escapeHtml(t('print.title', { weekKey: state.currentWeekKey, range: formatISOWeekRange(state.currentWeekKey) }))}</h1>
                         <p class="text-xs text-gray-600">${escapeHtml(t('print.dailyGoal', { kcal: state.goals.kcal, p: state.goals.protein, f: state.goals.fat, c: state.goals.carbs }))}</p>
                     </div>
-                    <div class="text-xs text-gray-500">${escapeHtml(t('app.name'))}</div>
+                    <div class="text-xs text-gray-500">${escapeHtml(t('app.name'))} • v${escapeHtml(APP_VERSION)}</div>
                 </div>
                 <table class="w-full border-collapse table-fixed">
                     <thead>
@@ -4654,7 +4686,8 @@
 
         function exportJson() {
             const payload = {
-                version: 3,
+                version: APP_SCHEMA_VERSION,
+                appVersion: APP_VERSION,
                 exportedAt: new Date().toISOString(),
                 goals: state.goals,
                 dishes: state.dishes,
