@@ -894,7 +894,7 @@
                 </button>
             </div>
             <div class="p-6 space-y-4">
-                <p class="text-sm text-ink-muted" data-i18n="randomize.desc">Aplikacja dobierze potrawy z bazy dla wybranego tygodnia, dopasowując je do kategorii i unikając powtórzeń dzień po dniu.</p>
+                <p class="text-sm text-ink-muted" data-i18n="randomize.desc">Aplikacja dobierze potrawy z bazy wyłącznie z pasujących kategorii i umieści każdą potrawę maksymalnie raz w danym tygodniu.</p>
                 <div class="space-y-2.5">
                     <button type="button" id="btn-randomize-empty"
                             class="w-full text-left p-4 rounded-xl border border-border-subtle hover:border-brand-500 hover:bg-brand-50/50 transition-all group">
@@ -1267,7 +1267,7 @@
                 'dishForm.notesPlaceholder': 'Wskazówki przygotowania...',
                 'dishForm.saveToCloud': 'Zapisz w chmurze',
                 'randomize.title': 'Wylosuj plan tygodnia',
-                'randomize.desc': 'Aplikacja dobierze potrawy z bazy dla wybranego tygodnia, dopasowując je do kategorii i unikając powtórzeń dzień po dniu.',
+                'randomize.desc': 'Aplikacja dobierze potrawy z bazy wyłącznie z pasujących kategorii i umieści każdą potrawę maksymalnie raz w danym tygodniu.',
                 'randomize.emptyTitle': 'Uzupełnij tylko puste miejsca',
                 'randomize.emptyDesc': 'Zachowuje już zaplanowane posiłki i wypełnia resztę tygodnia.',
                 'randomize.allTitle': 'Wylosuj cały tydzień od nowa',
@@ -1352,6 +1352,7 @@
                 'toasts.shoppingCopied': 'Skopiowano listę zakupów do schowka!',
                 'toasts.shoppingCopyFailed': 'Nie udało się skopiować listy.',
                 'toasts.needDishesFirst': 'Dodaj najpierw potrawy do bazy.',
+                'toasts.notEnoughDishes': 'Za mało posiłków w bazie',
                 'toasts.randomizedAll': 'Wylosowano nowy plan na cały tydzień!',
                 'toasts.randomizedEmpty': 'Uzupełniono puste sloty w tygodniu!',
                 'toasts.prevWeekEmpty': 'Poprzedni tydzień ({weekKey}) jest pusty.',
@@ -1588,7 +1589,7 @@
                 'dishForm.notesPlaceholder': 'Preparation instructions...',
                 'dishForm.saveToCloud': 'Save to cloud',
                 'randomize.title': 'Randomize weekly plan',
-                'randomize.desc': 'The app picks dishes from your database for the selected week, matching categories and avoiding back-to-back repeats.',
+                'randomize.desc': 'The app picks dishes from your database strictly matching each meal category, using each dish at most once per week.',
                 'randomize.emptyTitle': 'Fill empty slots only',
                 'randomize.emptyDesc': 'Keeps already planned meals and fills the remaining slots.',
                 'randomize.allTitle': 'Randomize entire week',
@@ -1673,6 +1674,7 @@
                 'toasts.shoppingCopied': 'Shopping list copied to clipboard!',
                 'toasts.shoppingCopyFailed': 'Failed to copy list.',
                 'toasts.needDishesFirst': 'Add some dishes to the database first.',
+                'toasts.notEnoughDishes': 'Not enough dishes in the database',
                 'toasts.randomizedAll': 'Generated a new random plan for the whole week!',
                 'toasts.randomizedEmpty': 'Filled empty slots for the week!',
                 'toasts.prevWeekEmpty': 'Previous week ({weekKey}) is empty.',
@@ -3394,25 +3396,32 @@
             const el = document.createElement('div');
             const bgClass = type === 'error'
                 ? 'bg-accent-600 text-white'
-                : type === 'info'
-                    ? 'bg-listonic-600 text-white'
-                    : 'bg-ink text-white';
+                : type === 'warning'
+                    ? 'bg-amber-600 text-white'
+                    : type === 'info'
+                        ? 'bg-listonic-600 text-white'
+                        : 'bg-ink text-white';
+
+            const iconPath = type === 'error'
+                ? '<path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>'
+                : type === 'warning'
+                    ? '<path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>'
+                    : '<path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>';
 
             el.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2.5 animate-modal ${bgClass}`;
             el.innerHTML = `
                 <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                    ${type === 'error'
-                        ? '<path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>'
-                        : '<path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>'}
+                    ${iconPath}
                 </svg>
                 <span>${escapeHtml(message)}</span>
             `;
             container.appendChild(el);
+            const duration = type === 'warning' ? 3600 : 2800;
             setTimeout(() => {
                 el.style.opacity = '0';
                 el.style.transition = 'opacity 0.25s ease';
                 setTimeout(() => el.remove(), 260);
-            }, 2800);
+            }, duration);
         }
 
         let confirmCallback = null;
@@ -4514,31 +4523,58 @@
         // =========================================================================
         async function randomizePlan(overwriteAll = false) {
             if (state.dishes.length === 0) {
-                showToast(t('toasts.needDishesFirst'), 'error');
+                closeModal('modal-randomize');
+                showToast(t('toasts.notEnoughDishes'), 'warning');
                 return;
             }
             const plan = getActivePlan();
-            const lastUsedPerSlot = {};
+
+            if (overwriteAll) {
+                DAYS.forEach(day => {
+                    MEAL_SLOTS.forEach(slot => {
+                        plan[day.id][slot.id] = null;
+                    });
+                });
+            }
+
+            // Każda potrawa może zostać użyta w danym tygodniu maksymalnie raz
+            const usedDishIds = new Set();
+            DAYS.forEach(day => {
+                MEAL_SLOTS.forEach(slot => {
+                    const entry = plan[day.id]?.[slot.id];
+                    if (entry && entry.dishId && getRawDishById(entry.dishId)) {
+                        usedDishIds.add(entry.dishId);
+                    } else if (entry) {
+                        plan[day.id][slot.id] = null;
+                    }
+                });
+            });
+
+            let hasShortage = false;
 
             DAYS.forEach(day => {
                 MEAL_SLOTS.forEach(slot => {
-                    if (!overwriteAll && plan[day.id][slot.id]) return;
-                    let candidates = state.dishes.filter(d => normalizeCategory(d.category) === slot.category);
-                    if (candidates.length === 0) candidates = state.dishes;
-                    if (candidates.length > 1 && lastUsedPerSlot[slot.id]) {
-                        candidates = candidates.filter(d => d.id !== lastUsedPerSlot[slot.id]);
+                    if (plan[day.id][slot.id]) return;
+                    const candidates = state.dishes.filter(d =>
+                        normalizeCategory(d.category) === slot.category && !usedDishIds.has(d.id)
+                    );
+                    if (candidates.length === 0) {
+                        hasShortage = true;
+                        return;
                     }
                     const chosen = candidates[Math.floor(Math.random() * candidates.length)];
-                    if (chosen) {
-                        plan[day.id][slot.id] = { dishId: chosen.id, portion: 1 };
-                        lastUsedPerSlot[slot.id] = chosen.id;
-                    }
+                    plan[day.id][slot.id] = { dishId: chosen.id, portion: 1 };
+                    usedDishIds.add(chosen.id);
                 });
             });
 
             closeModal('modal-randomize');
             await saveWeekToCloud();
-            showToast(overwriteAll ? t('toasts.randomizedAll') : t('toasts.randomizedEmpty'));
+            if (hasShortage) {
+                showToast(t('toasts.notEnoughDishes'), 'warning');
+            } else {
+                showToast(overwriteAll ? t('toasts.randomizedAll') : t('toasts.randomizedEmpty'));
+            }
         }
 
         async function copyFromPreviousWeek() {
