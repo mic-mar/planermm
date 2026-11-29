@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="app-version" content="3.4.1">
+    <meta name="app-version" content="4.0.0">
     <title>Planer Jadłospisu</title>
 
     <!-- Czcionka Inter -->
@@ -149,19 +149,23 @@
 
                 <!-- Nawigacja (Desktop) -->
                 <nav class="hidden lg:flex items-center bg-surface-muted p-1 rounded-xl border border-border-subtle" aria-label="Główna nawigacja" data-i18n-aria-label="nav.mainAria">
-                    <button type="button" data-tab="plan" class="nav-tab px-4 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-2">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                    <button type="button" data-tab="plan" class="nav-tab px-3 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5 whitespace-nowrap">
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
                         <span data-i18n="nav.plan">Plan Tygodnia</span>
                     </button>
-                    <button type="button" data-tab="dishes" class="nav-tab px-4 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-2">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+                    <button type="button" data-tab="dishes" class="nav-tab px-3 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5 whitespace-nowrap">
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
                         <span data-i18n="nav.dishes">Baza Potraw</span>
                         <span id="nav-dishes-count" class="text-xs px-1.5 py-0.5 rounded-full bg-white text-ink-muted font-semibold">0</span>
                     </button>
-                    <button type="button" data-tab="shopping" class="nav-tab px-4 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-2">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+                    <button type="button" data-tab="shopping" class="nav-tab px-3 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5 whitespace-nowrap">
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
                         <span data-i18n="nav.shopping">Lista Zakupów</span>
                         <span id="nav-shopping-count" class="text-xs px-1.5 py-0.5 rounded-full bg-brand-100 text-brand-700 font-semibold">0</span>
+                    </button>
+                    <button type="button" data-tab="history" class="nav-tab px-3 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5 whitespace-nowrap">
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z"/></svg>
+                        <span data-i18n="nav.history">Historia dietetyczna</span>
                     </button>
                 </nav>
 
@@ -217,7 +221,7 @@
             </div>
 
             <!-- Nawigacja (Mobile / Tablet) -->
-            <nav class="flex lg:hidden items-center gap-1.5 pb-3" aria-label="Nawigacja mobilna" data-i18n-aria-label="nav.mobileAria">
+            <nav class="grid grid-cols-2 sm:flex lg:hidden items-center gap-1.5 pb-3" aria-label="Nawigacja mobilna" data-i18n-aria-label="nav.mobileAria">
                 <button type="button" data-tab="plan" class="nav-tab-mobile flex-1 whitespace-nowrap px-3 py-2 rounded-xl text-xs font-semibold transition-all text-center" data-i18n="nav.plan">
                     Plan Tygodnia
                 </button>
@@ -226,6 +230,9 @@
                 </button>
                 <button type="button" data-tab="shopping" class="nav-tab-mobile flex-1 whitespace-nowrap px-3 py-2 rounded-xl text-xs font-semibold transition-all text-center" data-i18n="nav.shopping">
                     Lista Zakupów
+                </button>
+                <button type="button" data-tab="history" class="nav-tab-mobile flex-1 whitespace-nowrap px-3 py-2 rounded-xl text-xs font-semibold transition-all text-center" data-i18n="nav.history">
+                    Historia dietetyczna
                 </button>
             </nav>
         </div>
@@ -460,13 +467,137 @@
                 </div>
             </div>
         </section>
+
+        <!-- ==================== WIDOK 4: HISTORIA DIETETYCZNA ==================== -->
+        <section id="view-history" class="hidden space-y-6">
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs space-y-4">
+                <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <h2 class="text-xl font-bold text-ink" data-i18n="history.title">Historia dietetyczna</h2>
+                            <span id="history-range-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-brand-50 text-brand-700 border border-brand-200"></span>
+                        </div>
+                        <p class="text-sm text-ink-muted mt-0.5" data-i18n="history.subtitle">Wykresy kalorii i makroskładników w wybranym okresie czasu</p>
+                    </div>
+
+                    <div class="inline-flex items-center bg-slate-100 p-1 rounded-xl self-start lg:self-auto" role="group" aria-label="Granularity">
+                        <button type="button" data-history-granularity="weekly" class="history-gran-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white text-brand-700 shadow-xs" data-i18n="history.granularityWeekly">Tygodniowo</button>
+                        <button type="button" data-history-granularity="daily" class="history-gran-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-all text-ink-muted hover:text-ink" data-i18n="history.granularityDaily">Dziennie</button>
+                    </div>
+                </div>
+
+                <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3 pt-2 border-t border-slate-100">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="text-xs font-semibold uppercase tracking-wide text-ink-muted mr-1" data-i18n="history.periodLabel">Okres:</span>
+                        <div id="history-presets" class="flex flex-wrap items-center gap-1.5">
+                            <button type="button" data-history-preset="2w" class="history-preset-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 text-ink-muted hover:text-ink hover:border-slate-300 transition-colors" data-i18n="history.preset2w">2 tyg.</button>
+                            <button type="button" data-history-preset="4w" class="history-preset-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-brand-600 bg-brand-50 text-brand-700 transition-colors" data-i18n="history.preset4w">4 tyg.</button>
+                            <button type="button" data-history-preset="8w" class="history-preset-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 text-ink-muted hover:text-ink hover:border-slate-300 transition-colors" data-i18n="history.preset8w">8 tyg.</button>
+                            <button type="button" data-history-preset="12w" class="history-preset-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 text-ink-muted hover:text-ink hover:border-slate-300 transition-colors" data-i18n="history.preset12w">12 tyg.</button>
+                            <button type="button" data-history-preset="custom" class="history-preset-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 text-ink-muted hover:text-ink hover:border-slate-300 transition-colors" data-i18n="history.presetCustom">Własny zakres</button>
+                        </div>
+
+                        <div class="flex items-center gap-1 ml-0 sm:ml-2 bg-slate-50 border border-slate-200 rounded-xl p-1">
+                            <button type="button" id="btn-history-prev" class="p-1.5 rounded-lg hover:bg-white text-ink-muted hover:text-ink transition-colors" title="Poprzedni okres" data-i18n-title="history.prevPeriod">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                            </button>
+                            <span id="history-period-label" class="px-2 text-xs font-semibold text-ink whitespace-nowrap"></span>
+                            <button type="button" id="btn-history-next" class="p-1.5 rounded-lg hover:bg-white text-ink-muted hover:text-ink transition-colors" title="Następny okres" data-i18n-title="history.nextPeriod">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                            </button>
+                            <button type="button" id="btn-history-current" class="px-2 py-1 rounded-lg text-xs font-medium text-brand-700 hover:bg-brand-50 transition-colors whitespace-nowrap" data-i18n="history.todayRange">Bieżący</button>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <label for="history-date-from" class="text-xs font-medium text-ink-muted" data-i18n="history.fromLabel">Od:</label>
+                        <input type="date" id="history-date-from" class="px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-medium text-ink bg-white focus:outline-none focus:ring-2 focus:ring-brand-500">
+                        <label for="history-date-to" class="text-xs font-medium text-ink-muted" data-i18n="history.toLabel">Do:</label>
+                        <input type="date" id="history-date-to" class="px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-medium text-ink bg-white focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    </div>
+                </div>
+            </div>
+
+            <div id="history-empty-banner" class="hidden rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800 flex items-center gap-2.5">
+                <svg class="w-5 h-5 shrink-0 text-amber-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                <span data-i18n="history.emptyBanner">Brak zaplanowanych posiłków w wybranym zakresie czasu. Wybierz inny okres lub zaplanuj posiłki w widoku Plan tygodnia.</span>
+            </div>
+
+            <div id="history-kpi-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+
+            <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+                <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
+                        <div>
+                            <h3 class="text-base font-bold text-ink" data-i18n="history.kcalChartTitle">Kalorie w czasie</h3>
+                            <p class="text-xs text-ink-muted mt-0.5" data-i18n="history.kcalChartDesc">Średnia dzienna (widok tygodniowy) lub dzienna suma kcal z linią celu</p>
+                        </div>
+                        <div id="history-kcal-focus" class="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 text-xs font-medium text-ink-muted shrink-0"></div>
+                    </div>
+
+                    <div id="history-kcal-chart" class="w-full overflow-x-auto"></div>
+
+                    <div class="flex flex-wrap items-center gap-4 text-xs text-ink-muted pt-1 border-t border-slate-100">
+                        <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-xs bg-emerald-500 inline-block"></span><span data-i18n="history.legendWithinGoal">W normie celu</span></span>
+                        <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-xs bg-orange-500 inline-block"></span><span data-i18n="history.legendOverGoal">Powyżej celu (&gt;108%)</span></span>
+                        <span class="inline-flex items-center gap-1.5"><span class="w-4 border-t-2 border-dashed border-slate-600 inline-block"></span><span id="history-goal-legend"></span></span>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
+                        <div>
+                            <h3 class="text-base font-bold text-ink" data-i18n="history.macrosChartTitle">Składniki odżywcze w czasie</h3>
+                            <p class="text-xs text-ink-muted mt-0.5" data-i18n="history.macrosChartDesc">Białko, tłuszcze i węglowodany (g) w wybranym okresie</p>
+                        </div>
+                        <div id="history-macros-focus" class="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 text-xs font-medium text-ink-muted shrink-0"></div>
+                    </div>
+
+                    <div id="history-macros-chart" class="w-full overflow-x-auto"></div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-3 pt-1 border-t border-slate-100">
+                        <div class="flex flex-wrap items-center gap-4 text-xs text-ink-muted">
+                            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-1 rounded-full bg-emerald-600 inline-block"></span><span data-i18n="history.proteinLabel">Białko (g)</span></span>
+                            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-1 rounded-full bg-orange-500 inline-block"></span><span data-i18n="history.fatLabel">Tłuszcze (g)</span></span>
+                            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-1 rounded-full bg-sky-500 inline-block"></span><span data-i18n="history.carbsLabel">Węglowodany (g)</span></span>
+                        </div>
+                    </div>
+
+                    <div id="history-macro-share" class="pt-1"></div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs space-y-3">
+                <div>
+                    <h3 class="text-base font-bold text-ink" data-i18n="history.breakdownTitle">Podsumowanie okresowe</h3>
+                    <p class="text-xs text-ink-muted mt-0.5" data-i18n="history.breakdownDesc">Średnie dzienne dla zaplanowanych dni w każdym tygodniu okresu</p>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm text-left">
+                        <thead>
+                            <tr class="border-b border-slate-200 text-xs uppercase tracking-wide text-ink-muted">
+                                <th class="py-2.5 pr-3 font-semibold" data-i18n="history.colWeek">Tydzień</th>
+                                <th class="py-2.5 px-3 font-semibold" data-i18n="history.colPlannedDays">Zaplanowane dni</th>
+                                <th class="py-2.5 px-3 font-semibold text-right" data-i18n="history.colAvgKcal">Śr. kcal</th>
+                                <th class="py-2.5 px-3 font-semibold text-right" data-i18n="history.colAvgProtein">Śr. białko</th>
+                                <th class="py-2.5 px-3 font-semibold text-right" data-i18n="history.colAvgFat">Śr. tłuszcze</th>
+                                <th class="py-2.5 px-3 font-semibold text-right" data-i18n="history.colAvgCarbs">Śr. węgle</th>
+                                <th class="py-2.5 px-3 font-semibold text-right" data-i18n="history.colGoalPct">Cel kcal</th>
+                                <th class="py-2.5 pl-3 font-semibold text-right" data-i18n="history.colAction">Akcja</th>
+                            </tr>
+                        </thead>
+                        <tbody id="history-breakdown-body" class="divide-y divide-slate-100"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
     </main>
 
     <!-- ==================== STOPKA Z INFORMACJĄ O WERSJI ==================== -->
     <footer class="no-print border-t border-border-subtle/70 bg-white/70 mt-auto">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px] text-ink-light">
             <span data-i18n="app.name">Planer Jadłospisu</span>
-            <span id="app-version-footer" class="font-mono">Wersja v3.4.1</span>
+            <span id="app-version-footer" class="font-mono">Wersja v4.0.0</span>
         </div>
     </footer>
 
@@ -1009,7 +1140,7 @@
 
                 <div class="pt-3 border-t border-border-subtle flex items-center justify-between text-[11px] text-ink-light">
                     <span data-i18n="app.name">Planer Jadłospisu</span>
-                    <span id="app-version-settings" class="font-mono">Wersja aplikacji: v3.4.1</span>
+                    <span id="app-version-settings" class="font-mono">Wersja aplikacji: v4.0.0</span>
                 </div>
             </div>
         </div>
@@ -1066,7 +1197,7 @@
         // =========================================================================
         // 1. KONFIGURACJA FIREBASE I STAŁE
         // =========================================================================
-        const APP_VERSION = '3.4.1';
+        const APP_VERSION = '4.0.0';
         const APP_SCHEMA_VERSION = 3;
         const appId = typeof __app_id !== 'undefined' ? __app_id : 'planer-jadlospisu-cloud';
         const firebaseConfig = {
@@ -1135,6 +1266,7 @@
                 'nav.plan': 'Plan Tygodnia',
                 'nav.dishes': 'Baza Potraw',
                 'nav.shopping': 'Lista Zakupów',
+                'nav.history': 'Historia dietetyczna',
                 'header.goalsTooltip': 'Edytuj dzienne cele makroskładników',
                 'header.goalLabel': 'Cel:',
                 'header.settingsTooltip': 'Ustawienia, język, cele i kopia zapasowa JSON',
@@ -1439,7 +1571,64 @@
                 'authErr.invalidCreds': 'Nieprawidłowy e-mail lub hasło.',
                 'authErr.emailInUse': 'Ten adres e-mail jest już używany. Przełącz na zakładkę „Logowanie”.',
                 'authErr.weakPassword': 'Hasło musi mieć co najmniej 6 znaków.',
-                'authErr.operationNotAllowed': 'Logowanie e-mail/hasło nie jest włączone w tym projekcie. Użyj Kodu domowego powyżej do synchronizacji między urządzeniami.'
+                'authErr.operationNotAllowed': 'Logowanie e-mail/hasło nie jest włączone w tym projekcie. Użyj Kodu domowego powyżej do synchronizacji między urządzeniami.',
+                'history.title': 'Historia dietetyczna',
+                'history.subtitle': 'Wykresy kalorii i makroskładników w wybranym okresie czasu',
+                'history.granularityWeekly': 'Tygodniowo',
+                'history.granularityDaily': 'Dziennie',
+                'history.periodLabel': 'Okres:',
+                'history.preset2w': '2 tyg.',
+                'history.preset4w': '4 tyg.',
+                'history.preset8w': '8 tyg.',
+                'history.preset12w': '12 tyg.',
+                'history.presetCustom': 'Własny zakres',
+                'history.prevPeriod': 'Poprzedni okres',
+                'history.nextPeriod': 'Następny okres',
+                'history.todayRange': 'Bieżący',
+                'history.fromLabel': 'Od:',
+                'history.toLabel': 'Do:',
+                'history.rangeBadgeWeeks': '{count} tyg. ({days} zapl. dni)',
+                'history.rangeBadgeDays': '{totalDays} dni ({days} zapl. dni)',
+                'history.emptyBanner': 'Brak zaplanowanych posiłków w wybranym zakresie czasu. Wybierz inny okres lub zaplanuj posiłki w widoku Plan tygodnia.',
+                'history.kpiAvgKcal': 'Średnia kalorii / dzień',
+                'history.kpiAvgProtein': 'Średnio białka / dzień',
+                'history.kpiAvgFat': 'Średnio tłuszczu / dzień',
+                'history.kpiAvgCarbs': 'Średnio węglowodanów / dzień',
+                'history.kpiGoalLine': '{pct}% celu ({goal})',
+                'history.kpiNoData': 'Brak danych w zakresie',
+                'history.kcalChartTitle': 'Kalorie w czasie',
+                'history.kcalChartDesc': 'Średnia dzienna (widok tygodniowy) lub dzienna suma kcal z linią celu',
+                'history.macrosChartTitle': 'Składniki odżywcze w czasie',
+                'history.macrosChartDesc': 'Białko, tłuszcze i węglowodany (g) w wybranym okresie',
+                'history.legendWithinGoal': 'W normie celu',
+                'history.legendOverGoal': 'Powyżej celu (>108%)',
+                'history.goalLineLabel': 'Cel: {kcal} kcal/dzień',
+                'history.proteinLabel': 'Białko (g)',
+                'history.fatLabel': 'Tłuszcze (g)',
+                'history.carbsLabel': 'Węglowodany (g)',
+                'history.proteinShort': 'Białko',
+                'history.fatShort': 'Tłuszcze',
+                'history.carbsShort': 'Węglowodany',
+                'history.macroShareTitle': 'Rozkład energii z makroskładników',
+                'history.focusHint': 'Najedź lub kliknij punkt na wykresie',
+                'history.focusKcalPoint': '{label}: {kcal} kcal ({pct}% celu, {days})',
+                'history.focusMacroPoint': '{label}: B {protein}g · T {fat}g · W {carbs}g',
+                'history.plannedDaysShort': '{planned}/{total} dni',
+                'history.plannedSingleDay': '{meals} posiłków',
+                'history.noMealsDay': 'brak posiłków',
+                'history.breakdownTitle': 'Podsumowanie okresowe',
+                'history.breakdownDesc': 'Średnie dzienne dla zaplanowanych dni w każdym tygodniu okresu',
+                'history.colWeek': 'Tydzień',
+                'history.colPlannedDays': 'Zaplanowane dni',
+                'history.colAvgKcal': 'Śr. kcal',
+                'history.colAvgProtein': 'Śr. białko',
+                'history.colAvgFat': 'Śr. tłuszcze',
+                'history.colAvgCarbs': 'Śr. węgle',
+                'history.colGoalPct': 'Cel kcal',
+                'history.colAction': 'Akcja',
+                'history.openWeek': 'Otwórz',
+                'history.invalidDateRange': 'Data początkowa nie może być późniejsza niż końcowa.',
+                'history.chartEmpty': 'Brak punktów do wyświetlenia w tym zakresie.'
             },
             en: {
                 'app.name': 'Meal Planner',
@@ -1465,6 +1654,7 @@
                 'nav.plan': 'Weekly Plan',
                 'nav.dishes': 'Dish Database',
                 'nav.shopping': 'Shopping List',
+                'nav.history': 'Nutrition History',
                 'header.goalsTooltip': 'Edit daily macronutrient goals',
                 'header.goalLabel': 'Goal:',
                 'header.settingsTooltip': 'Settings, language, goals & JSON backup',
@@ -1769,7 +1959,64 @@
                 'authErr.invalidCreds': 'Invalid email or password.',
                 'authErr.emailInUse': 'This email is already in use. Switch to the “Sign in” tab.',
                 'authErr.weakPassword': 'Password must be at least 6 characters.',
-                'authErr.operationNotAllowed': 'Email/password sign-in is not enabled in this project. Use the Household Code above to sync across devices.'
+                'authErr.operationNotAllowed': 'Email/password sign-in is not enabled in this project. Use the Household Code above to sync across devices.',
+                'history.title': 'Nutrition History',
+                'history.subtitle': 'Calorie and macronutrient charts for the selected time range',
+                'history.granularityWeekly': 'Weekly',
+                'history.granularityDaily': 'Daily',
+                'history.periodLabel': 'Range:',
+                'history.preset2w': '2 wks',
+                'history.preset4w': '4 wks',
+                'history.preset8w': '8 wks',
+                'history.preset12w': '12 wks',
+                'history.presetCustom': 'Custom range',
+                'history.prevPeriod': 'Previous range',
+                'history.nextPeriod': 'Next range',
+                'history.todayRange': 'Current',
+                'history.fromLabel': 'From:',
+                'history.toLabel': 'To:',
+                'history.rangeBadgeWeeks': '{count} wks ({days} planned days)',
+                'history.rangeBadgeDays': '{totalDays} days ({days} planned days)',
+                'history.emptyBanner': 'No planned meals in the selected time range. Choose another period or plan meals in Weekly Plan.',
+                'history.kpiAvgKcal': 'Avg calories / day',
+                'history.kpiAvgProtein': 'Avg protein / day',
+                'history.kpiAvgFat': 'Avg fat / day',
+                'history.kpiAvgCarbs': 'Avg carbs / day',
+                'history.kpiGoalLine': '{pct}% of goal ({goal})',
+                'history.kpiNoData': 'No data in range',
+                'history.kcalChartTitle': 'Calories over time',
+                'history.kcalChartDesc': 'Daily average (weekly view) or daily kcal total against target line',
+                'history.macrosChartTitle': 'Nutrients over time',
+                'history.macrosChartDesc': 'Protein, fat, and carbohydrates (g) in the selected range',
+                'history.legendWithinGoal': 'Within goal',
+                'history.legendOverGoal': 'Above goal (>108%)',
+                'history.goalLineLabel': 'Goal: {kcal} kcal/day',
+                'history.proteinLabel': 'Protein (g)',
+                'history.fatLabel': 'Fat (g)',
+                'history.carbsLabel': 'Carbs (g)',
+                'history.proteinShort': 'Protein',
+                'history.fatShort': 'Fat',
+                'history.carbsShort': 'Carbs',
+                'history.macroShareTitle': 'Energy split by macronutrient',
+                'history.focusHint': 'Hover or click a point on the chart',
+                'history.focusKcalPoint': '{label}: {kcal} kcal ({pct}% of goal, {days})',
+                'history.focusMacroPoint': '{label}: P {protein}g · F {fat}g · C {carbs}g',
+                'history.plannedDaysShort': '{planned}/{total} days',
+                'history.plannedSingleDay': '{meals} meals',
+                'history.noMealsDay': 'no meals',
+                'history.breakdownTitle': 'Periodic breakdown',
+                'history.breakdownDesc': 'Daily averages across planned days for each week in range',
+                'history.colWeek': 'Week',
+                'history.colPlannedDays': 'Planned days',
+                'history.colAvgKcal': 'Avg kcal',
+                'history.colAvgProtein': 'Avg protein',
+                'history.colAvgFat': 'Avg fat',
+                'history.colAvgCarbs': 'Avg carbs',
+                'history.colGoalPct': 'Kcal goal',
+                'history.colAction': 'Action',
+                'history.openWeek': 'Open',
+                'history.invalidDateRange': 'Start date cannot be after end date.',
+                'history.chartEmpty': 'No data points to display in this range.'
             }
         };
 
@@ -2637,7 +2884,14 @@
             detailContext: null,
             quickAddAssignToSlot: false,
             listonicSelectedDays: DAYS.map(d => d.id),
-            dragSource: null
+            dragSource: null,
+
+            // Stan ekranu Historia dietetyczna
+            historyPreset: '4w', // '2w' | '4w' | '8w' | '12w' | 'custom'
+            historyEndWeekKey: getISOWeekKey(new Date()),
+            historyDateFrom: '',
+            historyDateTo: '',
+            historyGranularity: 'weekly' // 'weekly' | 'daily'
         };
 
         let unsubDishes = null;
@@ -3606,8 +3860,8 @@
             }
         }
 
-        function getDayNutrition(dayId) {
-            const plan = getActivePlan();
+        function getWeekDayNutrition(weekKey, dayId) {
+            const plan = state.weeksData[weekKey]?.plan || {};
             let kcal = 0, protein = 0, fat = 0, carbs = 0, count = 0;
             MEAL_SLOTS.forEach(slot => {
                 const entry = plan[dayId]?.[slot.id];
@@ -3630,6 +3884,10 @@
                 carbs: Math.round(carbs),
                 count
             };
+        }
+
+        function getDayNutrition(dayId) {
+            return getWeekDayNutrition(state.currentWeekKey, dayId);
         }
 
         function copyTextToClipboard(text) {
@@ -3775,10 +4033,11 @@
             document.getElementById('view-plan').classList.toggle('hidden', tab !== 'plan');
             document.getElementById('view-dishes').classList.toggle('hidden', tab !== 'dishes');
             document.getElementById('view-shopping').classList.toggle('hidden', tab !== 'shopping');
+            document.getElementById('view-history').classList.toggle('hidden', tab !== 'history');
 
             document.querySelectorAll('.nav-tab').forEach(btn => {
                 const active = btn.dataset.tab === tab;
-                btn.className = `nav-tab px-4 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-2 ${
+                btn.className = `nav-tab px-3 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5 whitespace-nowrap ${
                     active ? 'bg-white text-brand-700 shadow-xs font-semibold' : 'text-ink-muted hover:text-ink'
                 }`;
             });
@@ -3827,6 +4086,7 @@
             if (state.activeTab === 'plan') renderWeekPlan();
             if (state.activeTab === 'dishes') renderDishesView();
             if (state.activeTab === 'shopping') renderShoppingView();
+            if (state.activeTab === 'history') renderHistoryView();
         }
 
         // =========================================================================
@@ -4811,6 +5071,582 @@
         }
 
         // =========================================================================
+        // 14B. WIDOK 4: HISTORIA DIETETYCZNA (WYKRESY KALORII I MAKROSKŁADNIKÓW)
+        // =========================================================================
+        const HISTORY_PRESET_WEEKS = { '2w': 2, '4w': 4, '8w': 8, '12w': 12 };
+
+        function formatLocalDateInput(date) {
+            const y = date.getFullYear();
+            const m = String(date.getMonth() + 1).padStart(2, '0');
+            const d = String(date.getDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
+        }
+
+        function parseLocalDateInput(str) {
+            const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(str || '').trim());
+            if (!match) return null;
+            const y = Number(match[1]);
+            const m = Number(match[2]);
+            const d = Number(match[3]);
+            const dt = new Date(y, m - 1, d);
+            if (dt.getFullYear() !== y || dt.getMonth() !== m - 1 || dt.getDate() !== d) return null;
+            return dt;
+        }
+
+        function formatShortDateLabel(date) {
+            const months = MONTHS_SHORT_BY_LANG[state.language] || MONTHS_SHORT_BY_LANG.pl;
+            if (state.language === 'en') {
+                return `${months[date.getMonth()]} ${date.getDate()}`;
+            }
+            return `${date.getDate()} ${months[date.getMonth()]}`;
+        }
+
+        function syncHistoryDatesFromPreset() {
+            const weeksCount = HISTORY_PRESET_WEEKS[state.historyPreset] || 4;
+            const endWeekKey = normalizeISOWeekKey(state.historyEndWeekKey) || getISOWeekKey(new Date());
+            state.historyEndWeekKey = endWeekKey;
+            const startWeekKey = shiftISOWeekKey(endWeekKey, -(weeksCount - 1));
+            const startDate = getMondayFromISOWeekKey(startWeekKey);
+            const endDate = getMondayFromISOWeekKey(endWeekKey);
+            endDate.setDate(endDate.getDate() + 6);
+            state.historyDateFrom = formatLocalDateInput(startDate);
+            state.historyDateTo = formatLocalDateInput(endDate);
+        }
+
+        function getHistoryDateBounds() {
+            if (state.historyPreset !== 'custom') {
+                syncHistoryDatesFromPreset();
+            } else if (!state.historyDateFrom || !state.historyDateTo) {
+                state.historyPreset = '4w';
+                syncHistoryDatesFromPreset();
+            }
+
+            let startDate = parseLocalDateInput(state.historyDateFrom);
+            let endDate = parseLocalDateInput(state.historyDateTo);
+            if (!startDate || !endDate) {
+                state.historyPreset = '4w';
+                syncHistoryDatesFromPreset();
+                startDate = parseLocalDateInput(state.historyDateFrom);
+                endDate = parseLocalDateInput(state.historyDateTo);
+            }
+            if (startDate > endDate) {
+                const tmp = startDate;
+                startDate = endDate;
+                endDate = tmp;
+                state.historyDateFrom = formatLocalDateInput(startDate);
+                state.historyDateTo = formatLocalDateInput(endDate);
+            }
+            return { startDate, endDate };
+        }
+
+        function collectHistoryData(startDate, endDate) {
+            const days = [];
+            const weeksMap = new Map();
+            const cur = new Date(startDate.getFullYear(), startDate.getMonth(), startDate.getDate());
+            const maxDaysGuard = 366;
+            let guard = 0;
+
+            while (cur <= endDate && guard < maxDaysGuard) {
+                const dayIndexMonFirst = (cur.getDay() + 6) % 7;
+                const dayId = DAYS[dayIndexMonFirst].id;
+                const weekKey = getISOWeekKey(cur);
+                const nutr = getWeekDayNutrition(weekKey, dayId);
+                const dateStr = formatLocalDateInput(cur);
+
+                days.push({
+                    date: new Date(cur),
+                    dateStr,
+                    label: formatShortDateLabel(cur),
+                    weekKey,
+                    dayId,
+                    kcal: nutr.kcal,
+                    protein: nutr.protein,
+                    fat: nutr.fat,
+                    carbs: nutr.carbs,
+                    count: nutr.count
+                });
+
+                if (!weeksMap.has(weekKey)) {
+                    weeksMap.set(weekKey, {
+                        weekKey,
+                        rangeLabel: formatISOWeekRange(weekKey),
+                        totalDays: 0,
+                        plannedDays: 0,
+                        totalKcal: 0,
+                        totalProtein: 0,
+                        totalFat: 0,
+                        totalCarbs: 0,
+                        totalMeals: 0
+                    });
+                }
+                const wk = weeksMap.get(weekKey);
+                wk.totalDays += 1;
+                if (nutr.count > 0) {
+                    wk.plannedDays += 1;
+                    wk.totalKcal += nutr.kcal;
+                    wk.totalProtein += nutr.protein;
+                    wk.totalFat += nutr.fat;
+                    wk.totalCarbs += nutr.carbs;
+                    wk.totalMeals += nutr.count;
+                }
+
+                cur.setDate(cur.getDate() + 1);
+                guard += 1;
+            }
+
+            const weeks = Array.from(weeksMap.values()).map(wk => {
+                const div = wk.plannedDays || 1;
+                return {
+                    ...wk,
+                    avgKcal: wk.plannedDays > 0 ? Math.round(wk.totalKcal / div) : 0,
+                    avgProtein: wk.plannedDays > 0 ? Math.round(wk.totalProtein / div) : 0,
+                    avgFat: wk.plannedDays > 0 ? Math.round(wk.totalFat / div) : 0,
+                    avgCarbs: wk.plannedDays > 0 ? Math.round(wk.totalCarbs / div) : 0
+                };
+            });
+
+            const planned = days.filter(d => d.count > 0);
+            const plannedDaysCount = planned.length;
+            const totalKcal = planned.reduce((s, d) => s + d.kcal, 0);
+            const totalProtein = planned.reduce((s, d) => s + d.protein, 0);
+            const totalFat = planned.reduce((s, d) => s + d.fat, 0);
+            const totalCarbs = planned.reduce((s, d) => s + d.carbs, 0);
+
+            return {
+                days,
+                weeks,
+                plannedDaysCount,
+                totalDaysCount: days.length,
+                avgKcal: plannedDaysCount > 0 ? Math.round(totalKcal / plannedDaysCount) : 0,
+                avgProtein: plannedDaysCount > 0 ? Math.round(totalProtein / plannedDaysCount) : 0,
+                avgFat: plannedDaysCount > 0 ? Math.round(totalFat / plannedDaysCount) : 0,
+                avgCarbs: plannedDaysCount > 0 ? Math.round(totalCarbs / plannedDaysCount) : 0,
+                totalProtein,
+                totalFat,
+                totalCarbs
+            };
+        }
+
+        function formatHistoryPeriodDisplay(startDate, endDate) {
+            const months = MONTHS_SHORT_BY_LANG[state.language] || MONTHS_SHORT_BY_LANG.pl;
+            if (state.language === 'en') {
+                return `${months[startDate.getMonth()]} ${startDate.getDate()} – ${months[endDate.getMonth()]} ${endDate.getDate()}, ${endDate.getFullYear()}`;
+            }
+            const sameYear = startDate.getFullYear() === endDate.getFullYear();
+            const startPart = sameYear
+                ? `${startDate.getDate()} ${months[startDate.getMonth()]}`
+                : `${startDate.getDate()} ${months[startDate.getMonth()]} ${startDate.getFullYear()}`;
+            const endPart = `${endDate.getDate()} ${months[endDate.getMonth()]} ${endDate.getFullYear()}`;
+            return `${startPart} – ${endPart}`;
+        }
+
+        function getHistoryPoints(summary) {
+            if (state.historyGranularity === 'daily') {
+                return summary.days.map(d => ({
+                    label: d.label,
+                    fullLabel: `${getDayShort(d.dayId)} ${d.label}`,
+                    kcal: d.kcal,
+                    protein: d.protein,
+                    fat: d.fat,
+                    carbs: d.carbs,
+                    daysText: d.count > 0 ? t('history.plannedSingleDay', { meals: d.count }) : t('history.noMealsDay')
+                }));
+            }
+            return summary.weeks.map(w => ({
+                label: w.weekKey.replace(/^\d{4}-/, ''),
+                fullLabel: `${w.weekKey} (${w.rangeLabel})`,
+                kcal: w.avgKcal,
+                protein: w.avgProtein,
+                fat: w.avgFat,
+                carbs: w.avgCarbs,
+                daysText: t('history.plannedDaysShort', { planned: w.plannedDays, total: w.totalDays })
+            }));
+        }
+
+        function buildHistoryKpiCardHtml({ title, valueText, subText, accentClass, barPct }) {
+            const clampedPct = Math.max(0, Math.min(100, barPct));
+            return `
+                <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs space-y-2">
+                    <div class="text-xs font-medium text-ink-muted">${escapeHtml(title)}</div>
+                    <div class="text-2xl font-bold text-ink tracking-tight">${escapeHtml(valueText)}</div>
+                    <div class="w-full h-1.5 rounded-full bg-slate-100 overflow-hidden">
+                        <div class="h-full rounded-full ${accentClass} transition-all duration-300" style="width: ${clampedPct}%"></div>
+                    </div>
+                    <div class="text-xs text-ink-muted">${escapeHtml(subText)}</div>
+                </div>
+            `;
+        }
+
+        function renderHistoryKpis(summary) {
+            const grid = document.getElementById('history-kpi-grid');
+            if (!grid) return;
+            const goals = state.goals || { kcal: 2000, protein: 130, fat: 65, carbs: 220 };
+            const hasData = summary.plannedDaysCount > 0;
+
+            const pctOf = (val, goal) => (goal > 0 ? Math.round((val / goal) * 100) : 0);
+            const cards = [
+                {
+                    title: t('history.kpiAvgKcal'),
+                    valueText: hasData ? `${summary.avgKcal} kcal` : '—',
+                    subText: hasData ? t('history.kpiGoalLine', { pct: pctOf(summary.avgKcal, goals.kcal), goal: `${goals.kcal} kcal` }) : t('history.kpiNoData'),
+                    accentClass: summary.avgKcal > goals.kcal * 1.08 ? 'bg-orange-500' : 'bg-emerald-500',
+                    barPct: hasData ? pctOf(summary.avgKcal, goals.kcal) : 0
+                },
+                {
+                    title: t('history.kpiAvgProtein'),
+                    valueText: hasData ? `${summary.avgProtein} g` : '—',
+                    subText: hasData ? t('history.kpiGoalLine', { pct: pctOf(summary.avgProtein, goals.protein), goal: `${goals.protein} g` }) : t('history.kpiNoData'),
+                    accentClass: 'bg-emerald-600',
+                    barPct: hasData ? pctOf(summary.avgProtein, goals.protein) : 0
+                },
+                {
+                    title: t('history.kpiAvgFat'),
+                    valueText: hasData ? `${summary.avgFat} g` : '—',
+                    subText: hasData ? t('history.kpiGoalLine', { pct: pctOf(summary.avgFat, goals.fat), goal: `${goals.fat} g` }) : t('history.kpiNoData'),
+                    accentClass: 'bg-orange-500',
+                    barPct: hasData ? pctOf(summary.avgFat, goals.fat) : 0
+                },
+                {
+                    title: t('history.kpiAvgCarbs'),
+                    valueText: hasData ? `${summary.avgCarbs} g` : '—',
+                    subText: hasData ? t('history.kpiGoalLine', { pct: pctOf(summary.avgCarbs, goals.carbs), goal: `${goals.carbs} g` }) : t('history.kpiNoData'),
+                    accentClass: 'bg-sky-500',
+                    barPct: hasData ? pctOf(summary.avgCarbs, goals.carbs) : 0
+                }
+            ];
+
+            grid.innerHTML = cards.map(buildHistoryKpiCardHtml).join('');
+        }
+
+        function renderHistoryKcalChart(points) {
+            const container = document.getElementById('history-kcal-chart');
+            const focusEl = document.getElementById('history-kcal-focus');
+            const goalLegendEl = document.getElementById('history-goal-legend');
+            if (!container) return;
+
+            const goalKcal = Math.max(1, Number(state.goals?.kcal) || 2000);
+            if (goalLegendEl) goalLegendEl.textContent = t('history.goalLineLabel', { kcal: goalKcal });
+
+            if (!points.length) {
+                container.innerHTML = `<div class="py-10 text-center text-xs text-ink-muted">${escapeHtml(t('history.chartEmpty'))}</div>`;
+                if (focusEl) focusEl.textContent = t('history.focusHint');
+                return;
+            }
+
+            const isDaily = state.historyGranularity === 'daily';
+            const pad = { top: 22, right: 20, bottom: 38, left: 50 };
+            const slotWidth = isDaily ? 28 : 88;
+            const svgW = Math.max(540, pad.left + pad.right + points.length * slotWidth);
+            const svgH = 250;
+            const plotW = svgW - pad.left - pad.right;
+            const plotH = svgH - pad.top - pad.bottom;
+
+            const rawMax = Math.max(goalKcal * 1.15, ...points.map(p => p.kcal), 800);
+            const yMax = Math.ceil(rawMax / 250) * 250;
+            const yFor = val => pad.top + plotH - (Math.max(0, val) / yMax) * plotH;
+
+            let gridSvg = '';
+            for (let i = 0; i <= 4; i++) {
+                const tickVal = Math.round((yMax / 4) * i);
+                const y = yFor(tickVal);
+                gridSvg += `
+                    <line x1="${pad.left}" y1="${y.toFixed(1)}" x2="${svgW - pad.right}" y2="${y.toFixed(1)}" stroke="#E2E8F0" stroke-width="1" />
+                    <text x="${pad.left - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="11" fill="#64748B">${tickVal}</text>
+                `;
+            }
+
+            const yGoal = yFor(goalKcal);
+            const goalLineSvg = `
+                <line x1="${pad.left}" y1="${yGoal.toFixed(1)}" x2="${svgW - pad.right}" y2="${yGoal.toFixed(1)}" stroke="#334155" stroke-width="1.5" stroke-dasharray="5 4" />
+            `;
+
+            const stepW = plotW / points.length;
+            const barW = Math.max(10, Math.min(isDaily ? 18 : 40, stepW * 0.62));
+            const labelEvery = Math.max(1, Math.ceil(points.length / 10));
+
+            let barsSvg = '';
+            points.forEach((pt, idx) => {
+                const cx = pad.left + stepW * (idx + 0.5);
+                const x = cx - barW / 2;
+                const valY = yFor(pt.kcal);
+                const h = Math.max(pt.kcal > 0 ? 4 : 3, pad.top + plotH - valY);
+                const y = pad.top + plotH - h;
+                const fill = pt.kcal === 0
+                    ? '#CBD5E1'
+                    : (pt.kcal > goalKcal * 1.08 ? '#F97316' : '#10B981');
+
+                barsSvg += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${h.toFixed(1)}" rx="4" fill="${fill}" class="transition-opacity" />`;
+
+                if (pt.kcal > 0 && (!isDaily || points.length <= 16)) {
+                    barsSvg += `<text x="${cx.toFixed(1)}" y="${(y - 5).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="600" fill="#334155">${pt.kcal}</text>`;
+                }
+
+                if (idx % labelEvery === 0 || idx === points.length - 1) {
+                    barsSvg += `<text x="${cx.toFixed(1)}" y="${svgH - 12}" text-anchor="middle" font-size="11" fill="#64748B">${escapeHtml(pt.label)}</text>`;
+                }
+
+                barsSvg += `<rect data-history-kcal-idx="${idx}" x="${(pad.left + stepW * idx).toFixed(1)}" y="${pad.top}" width="${stepW.toFixed(1)}" height="${plotH + 22}" fill="transparent" class="cursor-pointer" />`;
+            });
+
+            container.innerHTML = `
+                <svg viewBox="0 0 ${svgW} ${svgH}" class="w-full h-auto min-w-[500px]" role="img" aria-label="${escapeHtml(t('history.kcalChartTitle'))}">
+                    ${gridSvg}
+                    ${barsSvg}
+                    ${goalLineSvg}
+                </svg>
+            `;
+
+            const updateFocus = idx => {
+                const pt = points[idx];
+                if (!pt || !focusEl) return;
+                const pct = Math.round((pt.kcal / goalKcal) * 100);
+                focusEl.textContent = t('history.focusKcalPoint', {
+                    label: pt.fullLabel,
+                    kcal: pt.kcal,
+                    pct,
+                    days: pt.daysText
+                });
+            };
+
+            const defaultIdx = [...points].reverse().findIndex(p => p.kcal > 0);
+            if (defaultIdx >= 0) {
+                updateFocus(points.length - 1 - defaultIdx);
+            } else if (focusEl) {
+                focusEl.textContent = t('history.focusHint');
+            }
+
+            container.querySelectorAll('[data-history-kcal-idx]').forEach(hit => {
+                const idx = Number(hit.dataset.historyKcalIdx);
+                hit.addEventListener('mouseenter', () => updateFocus(idx));
+                hit.addEventListener('click', () => updateFocus(idx));
+            });
+        }
+
+        function renderHistoryMacrosChart(points, summary) {
+            const container = document.getElementById('history-macros-chart');
+            const focusEl = document.getElementById('history-macros-focus');
+            const shareEl = document.getElementById('history-macro-share');
+            if (!container) return;
+
+            if (!points.length) {
+                container.innerHTML = `<div class="py-10 text-center text-xs text-ink-muted">${escapeHtml(t('history.chartEmpty'))}</div>`;
+                if (focusEl) focusEl.textContent = t('history.focusHint');
+                if (shareEl) shareEl.innerHTML = '';
+                return;
+            }
+
+            const isDaily = state.historyGranularity === 'daily';
+            const pad = { top: 22, right: 20, bottom: 38, left: 46 };
+            const slotWidth = isDaily ? 28 : 88;
+            const svgW = Math.max(540, pad.left + pad.right + points.length * slotWidth);
+            const svgH = 250;
+            const plotW = svgW - pad.left - pad.right;
+            const plotH = svgH - pad.top - pad.bottom;
+
+            const goals = state.goals || { protein: 130, fat: 65, carbs: 220 };
+            const rawMax = Math.max(
+                60,
+                Number(goals.protein) || 0,
+                Number(goals.fat) || 0,
+                Number(goals.carbs) || 0,
+                ...points.flatMap(p => [p.protein, p.fat, p.carbs])
+            );
+            const yMax = Math.ceil((rawMax * 1.12) / 25) * 25;
+            const yFor = val => pad.top + plotH - (Math.max(0, val) / yMax) * plotH;
+
+            let gridSvg = '';
+            for (let i = 0; i <= 4; i++) {
+                const tickVal = Math.round((yMax / 4) * i);
+                const y = yFor(tickVal);
+                gridSvg += `
+                    <line x1="${pad.left}" y1="${y.toFixed(1)}" x2="${svgW - pad.right}" y2="${y.toFixed(1)}" stroke="#E2E8F0" stroke-width="1" />
+                    <text x="${pad.left - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="11" fill="#64748B">${tickVal}g</text>
+                `;
+            }
+
+            const stepW = plotW / points.length;
+            const xForIdx = idx => (points.length === 1 ? pad.left + plotW / 2 : pad.left + stepW * (idx + 0.5));
+            const labelEvery = Math.max(1, Math.ceil(points.length / 10));
+
+            let xLabelsSvg = '';
+            let hitsSvg = '';
+            points.forEach((pt, idx) => {
+                const cx = xForIdx(idx);
+                if (idx % labelEvery === 0 || idx === points.length - 1) {
+                    xLabelsSvg += `<text x="${cx.toFixed(1)}" y="${svgH - 12}" text-anchor="middle" font-size="11" fill="#64748B">${escapeHtml(pt.label)}</text>`;
+                }
+                hitsSvg += `<rect data-history-macro-idx="${idx}" x="${(pad.left + stepW * idx).toFixed(1)}" y="${pad.top}" width="${stepW.toFixed(1)}" height="${plotH + 22}" fill="transparent" class="cursor-pointer" />`;
+            });
+
+            const seriesList = [
+                { key: 'protein', color: '#059669' },
+                { key: 'fat', color: '#F97316' },
+                { key: 'carbs', color: '#00AEEF' }
+            ];
+
+            let linesSvg = '';
+            const showDots = points.length <= 45;
+            seriesList.forEach(series => {
+                const coords = points.map((pt, idx) => `${xForIdx(idx).toFixed(1)},${yFor(pt[series.key]).toFixed(1)}`).join(' ');
+                linesSvg += `<polyline fill="none" stroke="${series.color}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${coords}" />`;
+                if (showDots) {
+                    points.forEach((pt, idx) => {
+                        linesSvg += `<circle cx="${xForIdx(idx).toFixed(1)}" cy="${yFor(pt[series.key]).toFixed(1)}" r="3.5" fill="white" stroke="${series.color}" stroke-width="2" />`;
+                    });
+                }
+            });
+
+            container.innerHTML = `
+                <svg viewBox="0 0 ${svgW} ${svgH}" class="w-full h-auto min-w-[500px]" role="img" aria-label="${escapeHtml(t('history.macrosChartTitle'))}">
+                    ${gridSvg}
+                    ${xLabelsSvg}
+                    ${linesSvg}
+                    ${hitsSvg}
+                </svg>
+            `;
+
+            const updateFocus = idx => {
+                const pt = points[idx];
+                if (!pt || !focusEl) return;
+                focusEl.textContent = t('history.focusMacroPoint', {
+                    label: pt.fullLabel,
+                    protein: pt.protein,
+                    fat: pt.fat,
+                    carbs: pt.carbs
+                });
+            };
+
+            const defaultIdx = [...points].reverse().findIndex(p => p.protein + p.fat + p.carbs > 0);
+            if (defaultIdx >= 0) {
+                updateFocus(points.length - 1 - defaultIdx);
+            } else if (focusEl) {
+                focusEl.textContent = t('history.focusHint');
+            }
+
+            container.querySelectorAll('[data-history-macro-idx]').forEach(hit => {
+                const idx = Number(hit.dataset.historyMacroIdx);
+                hit.addEventListener('mouseenter', () => updateFocus(idx));
+                hit.addEventListener('click', () => updateFocus(idx));
+            });
+
+            if (shareEl) {
+                const pKcal = summary.totalProtein * 4;
+                const fKcal = summary.totalFat * 9;
+                const cKcal = summary.totalCarbs * 4;
+                const macroKcalSum = pKcal + fKcal + cKcal;
+                if (macroKcalSum <= 0) {
+                    shareEl.innerHTML = '';
+                } else {
+                    const pPct = Math.round((pKcal / macroKcalSum) * 100);
+                    const fPct = Math.round((fKcal / macroKcalSum) * 100);
+                    const cPct = Math.max(0, 100 - pPct - fPct);
+                    shareEl.innerHTML = `
+                        <div class="space-y-1.5">
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="font-medium text-ink-muted">${escapeHtml(t('history.macroShareTitle'))}</span>
+                                <span class="font-medium text-ink">${escapeHtml(t('history.proteinShort'))} ${pPct}% · ${escapeHtml(t('history.fatShort'))} ${fPct}% · ${escapeHtml(t('history.carbsShort'))} ${cPct}%</span>
+                            </div>
+                            <div class="w-full h-2.5 rounded-full overflow-hidden flex bg-slate-100">
+                                <div class="bg-emerald-600 h-full" style="width: ${pPct}%"></div>
+                                <div class="bg-orange-500 h-full" style="width: ${fPct}%"></div>
+                                <div class="bg-sky-500 h-full" style="width: ${cPct}%"></div>
+                            </div>
+                        </div>
+                    `;
+                }
+            }
+        }
+
+        function renderHistoryBreakdownTable(summary) {
+            const tbody = document.getElementById('history-breakdown-body');
+            if (!tbody) return;
+            const goalKcal = Math.max(1, Number(state.goals?.kcal) || 2000);
+
+            tbody.innerHTML = [...summary.weeks].reverse().map(wk => {
+                const hasMeals = wk.plannedDays > 0;
+                const pct = hasMeals ? Math.round((wk.avgKcal / goalKcal) * 100) : 0;
+                const pctClass = !hasMeals
+                    ? 'text-ink-light'
+                    : (pct > 108 ? 'text-orange-600 font-semibold' : 'text-emerald-700 font-semibold');
+
+                return `
+                    <tr class="hover:bg-slate-50/70 transition-colors">
+                        <td class="py-2.5 pr-3">
+                            <div class="font-semibold text-ink">${escapeHtml(wk.weekKey)}</div>
+                            <div class="text-xs text-ink-muted">${escapeHtml(wk.rangeLabel)}</div>
+                        </td>
+                        <td class="py-2.5 px-3 text-ink-muted">${escapeHtml(t('history.plannedDaysShort', { planned: wk.plannedDays, total: wk.totalDays }))}</td>
+                        <td class="py-2.5 px-3 text-right font-semibold text-ink">${hasMeals ? `${wk.avgKcal} kcal` : '—'}</td>
+                        <td class="py-2.5 px-3 text-right text-ink-muted">${hasMeals ? `${wk.avgProtein} g` : '—'}</td>
+                        <td class="py-2.5 px-3 text-right text-ink-muted">${hasMeals ? `${wk.avgFat} g` : '—'}</td>
+                        <td class="py-2.5 px-3 text-right text-ink-muted">${hasMeals ? `${wk.avgCarbs} g` : '—'}</td>
+                        <td class="py-2.5 px-3 text-right ${pctClass}">${hasMeals ? `${pct}%` : '—'}</td>
+                        <td class="py-2.5 pl-3 text-right">
+                            <button type="button" data-open-history-week="${escapeHtml(wk.weekKey)}" class="px-2.5 py-1 rounded-lg text-xs font-medium border border-slate-200 hover:border-brand-500 hover:text-brand-700 hover:bg-brand-50 transition-colors">
+                                ${escapeHtml(t('history.openWeek'))}
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            tbody.querySelectorAll('[data-open-history-week]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    state.currentWeekKey = btn.dataset.openHistoryWeek;
+                    switchTab('plan');
+                });
+            });
+        }
+
+        function updateHistoryControlStates(startDate, endDate, summary) {
+            document.querySelectorAll('.history-preset-btn').forEach(btn => {
+                const active = btn.dataset.historyPreset === state.historyPreset;
+                btn.className = `history-preset-btn px-3 py-1.5 rounded-lg text-xs transition-colors border ${
+                    active ? 'font-semibold border-brand-600 bg-brand-50 text-brand-700' : 'font-medium border-slate-200 text-ink-muted hover:text-ink hover:border-slate-300'
+                }`;
+            });
+
+            document.querySelectorAll('.history-gran-btn').forEach(btn => {
+                const active = btn.dataset.historyGranularity === state.historyGranularity;
+                btn.className = `history-gran-btn px-3 py-1.5 rounded-lg text-xs transition-all ${
+                    active ? 'font-semibold bg-white text-brand-700 shadow-xs' : 'font-medium text-ink-muted hover:text-ink'
+                }`;
+            });
+
+            const fromEl = document.getElementById('history-date-from');
+            const toEl = document.getElementById('history-date-to');
+            if (fromEl) fromEl.value = formatLocalDateInput(startDate);
+            if (toEl) toEl.value = formatLocalDateInput(endDate);
+
+            const periodEl = document.getElementById('history-period-label');
+            if (periodEl) periodEl.textContent = formatHistoryPeriodDisplay(startDate, endDate);
+
+            const badgeEl = document.getElementById('history-range-badge');
+            if (badgeEl) {
+                badgeEl.textContent = state.historyPreset === 'custom'
+                    ? t('history.rangeBadgeDays', { totalDays: summary.totalDaysCount, days: summary.plannedDaysCount })
+                    : t('history.rangeBadgeWeeks', { count: summary.weeks.length, days: summary.plannedDaysCount });
+            }
+
+            const emptyBanner = document.getElementById('history-empty-banner');
+            if (emptyBanner) {
+                emptyBanner.classList.toggle('hidden', summary.plannedDaysCount > 0);
+            }
+        }
+
+        function renderHistoryView() {
+            const { startDate, endDate } = getHistoryDateBounds();
+            const summary = collectHistoryData(startDate, endDate);
+            const points = getHistoryPoints(summary);
+
+            updateHistoryControlStates(startDate, endDate, summary);
+            renderHistoryKpis(summary);
+            renderHistoryKcalChart(points);
+            renderHistoryMacrosChart(points, summary);
+            renderHistoryBreakdownTable(summary);
+        }
+
+        // =========================================================================
         // 15. AKCJE PLANU, DRUKOWANIE, EKSPORT/IMPORT JSON, MIGRACJA
         // =========================================================================
         async function randomizePlan(overwriteAll = false) {
@@ -5470,6 +6306,86 @@
             document.addEventListener('keydown', (e) => {
                 if (e.key === 'Escape') allModals.forEach(closeModal);
             });
+
+            // Historia dietetyczna — okresy, zakres dat i granulacja
+            syncHistoryDatesFromPreset();
+            document.querySelectorAll('.history-preset-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    state.historyPreset = btn.dataset.historyPreset || '4w';
+                    if (state.historyPreset !== 'custom') {
+                        syncHistoryDatesFromPreset();
+                    }
+                    renderHistoryView();
+                    if (state.historyPreset === 'custom') {
+                        document.getElementById('history-date-from')?.focus();
+                    }
+                });
+            });
+
+            document.querySelectorAll('.history-gran-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    state.historyGranularity = btn.dataset.historyGranularity === 'daily' ? 'daily' : 'weekly';
+                    renderHistoryView();
+                });
+            });
+
+            const shiftHistoryRange = (delta) => {
+                if (state.historyPreset === 'custom') {
+                    const { startDate, endDate } = getHistoryDateBounds();
+                    const spanDays = Math.round((endDate - startDate) / 86400000) + 1;
+                    startDate.setDate(startDate.getDate() + delta * spanDays);
+                    endDate.setDate(endDate.getDate() + delta * spanDays);
+                    state.historyDateFrom = formatLocalDateInput(startDate);
+                    state.historyDateTo = formatLocalDateInput(endDate);
+                } else {
+                    const weeksCount = HISTORY_PRESET_WEEKS[state.historyPreset] || 4;
+                    state.historyEndWeekKey = shiftISOWeekKey(state.historyEndWeekKey, delta * weeksCount);
+                    syncHistoryDatesFromPreset();
+                }
+                renderHistoryView();
+            };
+
+            document.getElementById('btn-history-prev')?.addEventListener('click', () => shiftHistoryRange(-1));
+            document.getElementById('btn-history-next')?.addEventListener('click', () => shiftHistoryRange(1));
+            document.getElementById('btn-history-current')?.addEventListener('click', () => {
+                if (state.historyPreset === 'custom') {
+                    const { startDate, endDate } = getHistoryDateBounds();
+                    const spanDays = Math.round((endDate - startDate) / 86400000);
+                    const now = new Date();
+                    const end = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+                    const start = new Date(end);
+                    start.setDate(end.getDate() - spanDays);
+                    state.historyDateFrom = formatLocalDateInput(start);
+                    state.historyDateTo = formatLocalDateInput(end);
+                } else {
+                    state.historyEndWeekKey = getISOWeekKey(new Date());
+                    syncHistoryDatesFromPreset();
+                }
+                renderHistoryView();
+            });
+
+            const onCustomDateChange = (changedEdge) => {
+                const fromInput = document.getElementById('history-date-from');
+                const toInput = document.getElementById('history-date-to');
+                let fromDate = parseLocalDateInput(fromInput?.value);
+                let toDate = parseLocalDateInput(toInput?.value);
+                if (!fromDate || !toDate) return;
+                if (fromDate > toDate) {
+                    showToast(t('history.invalidDateRange'), 'warning');
+                    if (changedEdge === 'from') {
+                        toDate = new Date(fromDate);
+                    } else {
+                        fromDate = new Date(toDate);
+                    }
+                }
+                state.historyPreset = 'custom';
+                state.historyDateFrom = formatLocalDateInput(fromDate);
+                state.historyDateTo = formatLocalDateInput(toDate);
+                renderHistoryView();
+            };
+
+            document.getElementById('history-date-from')?.addEventListener('change', () => onCustomDateChange('from'));
+            document.getElementById('history-date-to')?.addEventListener('change', () => onCustomDateChange('to'));
         }
 
         // Start aplikacji
