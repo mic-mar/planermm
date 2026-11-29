@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="app-version" content="4.0.0">
+    <meta name="app-version" content="4.1.0">
     <title>Planer Jadłospisu</title>
 
     <!-- Czcionka Inter -->
@@ -597,7 +597,7 @@
     <footer class="no-print border-t border-border-subtle/70 bg-white/70 mt-auto">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px] text-ink-light">
             <span data-i18n="app.name">Planer Jadłospisu</span>
-            <span id="app-version-footer" class="font-mono">Wersja v4.0.0</span>
+            <span id="app-version-footer" class="font-mono">Wersja v4.1.0</span>
         </div>
     </footer>
 
@@ -917,10 +917,137 @@
                     <button type="button" id="btn-detail-edit-dish" class="px-3.5 py-2 rounded-xl border border-border-subtle bg-white hover:bg-surface-muted text-sm font-medium text-ink transition-colors" data-i18n="detail.editInDb">
                         Edytuj w bazie
                     </button>
+                    <button type="button" id="btn-detail-edit-extra" class="hidden px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-medium transition-colors" data-i18n="detail.editMeal">
+                        Edytuj posiłek
+                    </button>
                     <button type="button" id="btn-detail-swap" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-medium transition-colors" data-i18n="detail.changeDish">
                         Zmień potrawę
                     </button>
                 </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: DODATKOWY POSIŁEK SPOZA KATEGORII ==================== -->
+    <div id="modal-extra-meal" class="hidden fixed inset-0 z-50 bg-ink/40 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="animate-modal bg-white rounded-2xl border border-border-subtle shadow-modal w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
+            <div class="px-6 py-4 border-b border-border-subtle flex items-center justify-between bg-surface/70">
+                <div>
+                    <h3 id="extra-meal-modal-title" class="text-lg font-bold text-ink" data-i18n="extraModal.addTitle">Dodaj dodatkowy posiłek</h3>
+                    <p id="extra-meal-modal-subtitle" class="text-xs text-ink-muted">Poniedziałek</p>
+                </div>
+                <button type="button" data-close-modal="modal-extra-meal" class="p-2 rounded-xl hover:bg-surface-muted text-ink-muted transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <div id="extra-meal-mode-tabs" class="px-6 pt-4 pb-2 bg-white border-b border-border-subtle flex gap-2">
+                <button type="button" id="tab-extra-custom" data-extra-mode="custom"
+                        class="flex-1 py-2 px-3 rounded-xl text-xs font-semibold border transition-colors bg-brand-600 text-white border-brand-600"
+                        data-i18n="extraModal.tabCustom">
+                    Własny posiłek (spoza kategorii)
+                </button>
+                <button type="button" id="tab-extra-db" data-extra-mode="db"
+                        class="flex-1 py-2 px-3 rounded-xl text-xs font-semibold border transition-colors bg-surface text-ink-muted border-border-subtle hover:bg-surface-muted"
+                        data-i18n="extraModal.tabDatabase">
+                    Wybierz z bazy potraw
+                </button>
+            </div>
+
+            <form id="extra-meal-form" class="p-6 overflow-y-auto custom-scroll space-y-4 flex-1">
+                <input type="hidden" id="extra-meal-id">
+
+                <div>
+                    <label for="extra-meal-name" class="block text-xs font-semibold text-ink-muted mb-1" data-i18n="extraModal.nameLabel">Nazwa posiłku *</label>
+                    <input id="extra-meal-name" type="text" required placeholder="Np. Koktajl białkowy, Kawałek ciasta, Kawa..."
+                           data-i18n-placeholder="extraModal.namePlaceholder"
+                           class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-border-subtle text-sm text-ink focus:outline-none focus:border-brand-500">
+                </div>
+
+                <div>
+                    <label for="extra-meal-category" class="block text-xs font-semibold text-ink-muted mb-1" data-i18n="extraModal.categoryLabel">Własna kategoria / etykieta (opcjonalnie)</label>
+                    <input id="extra-meal-category" type="text" maxlength="40" placeholder="np. Przekąska, Deser, Po treningu, Napoje..."
+                           data-i18n-placeholder="extraModal.categoryPlaceholder"
+                           class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-border-subtle text-sm text-ink focus:outline-none focus:border-brand-500">
+                    <div id="extra-category-chips" class="flex flex-wrap gap-1.5 mt-2"></div>
+                </div>
+
+                <div class="bg-surface p-4 rounded-xl border border-border-subtle space-y-3">
+                    <span class="block text-xs font-bold uppercase tracking-wider text-ink-muted" data-i18n="extraModal.nutritionTitle">Wartości odżywcze (1 porcja)</span>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                        <div>
+                            <label for="extra-meal-kcal" class="block text-xs font-medium text-brand-700 mb-1" data-i18n="dishForm.kcalLabel">Kalorie (kcal) *</label>
+                            <input id="extra-meal-kcal" type="number" min="0" required value="0"
+                                   class="w-full px-3 py-2 rounded-lg bg-white border border-brand-200 text-sm font-semibold text-ink focus:outline-none focus:border-brand-500">
+                        </div>
+                        <div>
+                            <label for="extra-meal-protein" class="block text-xs font-medium text-ink-muted mb-1" data-i18n="dishForm.proteinLabel">Białko (g)</label>
+                            <input id="extra-meal-protein" type="number" min="0" value="0"
+                                   class="w-full px-3 py-2 rounded-lg bg-white border border-border-subtle text-sm text-ink focus:outline-none focus:border-brand-500">
+                        </div>
+                        <div>
+                            <label for="extra-meal-fat" class="block text-xs font-medium text-ink-muted mb-1" data-i18n="dishForm.fatLabel">Tłuszcze (g)</label>
+                            <input id="extra-meal-fat" type="number" min="0" value="0"
+                                   class="w-full px-3 py-2 rounded-lg bg-white border border-border-subtle text-sm text-ink focus:outline-none focus:border-brand-500">
+                        </div>
+                        <div>
+                            <label for="extra-meal-carbs" class="block text-xs font-medium text-ink-muted mb-1" data-i18n="dishForm.carbsLabel">Węglowodany (g)</label>
+                            <input id="extra-meal-carbs" type="number" min="0" value="0"
+                                   class="w-full px-3 py-2 rounded-lg bg-white border border-border-subtle text-sm text-ink focus:outline-none focus:border-brand-500">
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <label class="text-xs font-semibold text-ink-muted" data-i18n="extraModal.ingredientsLabel">Składniki do listy zakupów (opcjonalnie)</label>
+                        <button type="button" id="btn-add-extra-ingredient-row" class="text-xs font-semibold text-brand-600 hover:text-brand-700 px-2 py-1 rounded-lg hover:bg-brand-50 transition-colors" data-i18n="extraModal.addIngredient">
+                            + Dodaj składnik
+                        </button>
+                    </div>
+                    <div id="extra-meal-ingredients-rows" class="space-y-2"></div>
+                </div>
+
+                <div>
+                    <label for="extra-meal-notes" class="block text-xs font-semibold text-ink-muted mb-1" data-i18n="extraModal.notesLabel">Notatki (opcjonalnie)</label>
+                    <textarea id="extra-meal-notes" rows="2" placeholder="Dodatkowe uwagi..." data-i18n-placeholder="extraModal.notesPlaceholder"
+                              class="w-full px-3.5 py-2 rounded-xl bg-surface border border-border-subtle text-sm text-ink focus:outline-none focus:border-brand-500"></textarea>
+                </div>
+
+                <div class="pt-2 border-t border-border-subtle flex items-center justify-end gap-2">
+                    <button type="button" data-close-modal="modal-extra-meal" class="px-4 py-2 rounded-xl border border-border-subtle bg-white hover:bg-surface-muted text-sm font-medium text-ink-muted" data-i18n="common.cancel">Anuluj</button>
+                    <button type="submit" id="btn-extra-meal-submit" class="px-5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold transition-colors shadow-xs" data-i18n="extraModal.submitAdd">Dodaj do planu dnia</button>
+                </div>
+            </form>
+
+            <div id="extra-meal-db-panel" class="hidden flex-1 flex flex-col overflow-hidden">
+                <div class="p-4 sm:p-5 border-b border-border-subtle space-y-3 bg-white">
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <div class="relative flex-1">
+                            <svg class="w-4 h-4 text-ink-light absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                            </svg>
+                            <input id="extra-db-search" type="text" placeholder="Wyszukaj dowolną potrawę lub składnik..."
+                                   data-i18n-placeholder="extraModal.dbSearchPlaceholder"
+                                   class="w-full pl-10 pr-4 py-2 rounded-xl bg-surface border border-border-subtle text-sm focus:outline-none focus:border-brand-500">
+                        </div>
+                        <div class="flex items-center gap-1 bg-surface px-2.5 py-1.5 rounded-xl border border-border-subtle shrink-0">
+                            <span class="text-xs font-medium text-ink-muted mr-1" data-i18n="picker.portionLabel">Porcja:</span>
+                            <button type="button" data-extra-portion="0.5" class="extra-db-portion-btn px-2 py-1 rounded-lg text-xs font-semibold transition-colors">0.5×</button>
+                            <button type="button" data-extra-portion="1" class="extra-db-portion-btn px-2 py-1 rounded-lg text-xs font-semibold transition-colors">1×</button>
+                            <button type="button" data-extra-portion="1.5" class="extra-db-portion-btn px-2 py-1 rounded-lg text-xs font-semibold transition-colors">1.5×</button>
+                            <button type="button" data-extra-portion="2" class="extra-db-portion-btn px-2 py-1 rounded-lg text-xs font-semibold transition-colors">2×</button>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="extra-db-category" class="block text-xs font-medium text-ink-muted mb-1" data-i18n="extraModal.dbLabelOverride">Etykieta kategorii w planie (opcjonalnie)</label>
+                        <input id="extra-db-category" type="text" maxlength="40" placeholder="Domyślnie kategoria potrawy lub np. Przekąska"
+                               data-i18n-placeholder="extraModal.dbLabelPlaceholder"
+                               class="w-full px-3 py-1.5 rounded-xl bg-surface border border-border-subtle text-xs text-ink focus:outline-none focus:border-brand-500">
+                    </div>
+                    <div id="extra-db-categories" class="flex flex-wrap gap-1.5"></div>
+                </div>
+                <div id="extra-db-list" class="p-4 sm:p-5 overflow-y-auto custom-scroll space-y-2.5 flex-1 bg-surface/50"></div>
             </div>
         </div>
     </div>
@@ -954,6 +1081,7 @@
                             <option value="II Śniadanie">II Śniadanie</option>
                             <option value="Obiad">Obiad</option>
                             <option value="Kolacja">Kolacja</option>
+                            <option value="Inne">Inne</option>
                         </select>
                     </div>
                     <div>
@@ -1140,7 +1268,7 @@
 
                 <div class="pt-3 border-t border-border-subtle flex items-center justify-between text-[11px] text-ink-light">
                     <span data-i18n="app.name">Planer Jadłospisu</span>
-                    <span id="app-version-settings" class="font-mono">Wersja aplikacji: v4.0.0</span>
+                    <span id="app-version-settings" class="font-mono">Wersja aplikacji: v4.1.0</span>
                 </div>
             </div>
         </div>
@@ -1197,7 +1325,7 @@
         // =========================================================================
         // 1. KONFIGURACJA FIREBASE I STAŁE
         // =========================================================================
-        const APP_VERSION = '4.0.0';
+        const APP_VERSION = '4.1.0';
         const APP_SCHEMA_VERSION = 3;
         const appId = typeof __app_id !== 'undefined' ? __app_id : 'planer-jadlospisu-cloud';
         const firebaseConfig = {
@@ -1628,7 +1756,36 @@
                 'history.colAction': 'Akcja',
                 'history.openWeek': 'Otwórz',
                 'history.invalidDateRange': 'Data początkowa nie może być późniejsza niż końcowa.',
-                'history.chartEmpty': 'Brak punktów do wyświetlenia w tym zakresie.'
+                'history.chartEmpty': 'Brak punktów do wyświetlenia w tym zakresie.',
+                'categories.Inne': 'Inne',
+                'plan.kcalOver80Tooltip': 'Uwaga: zaplanowane posiłki przekraczają 80% dziennego zapotrzebowania ({kcal} / {goal} kcal, {pct}%)',
+                'plan.addExtraMeal': 'Dodatkowy posiłek',
+                'plan.extraMealBadge': 'Dodatkowy',
+                'print.extraRow': 'Dodatkowe',
+                'detail.extraSlotOption': 'Dodatkowy posiłek (nowy)',
+                'detail.editMeal': 'Edytuj posiłek',
+                'extraModal.addTitle': 'Dodaj dodatkowy posiłek',
+                'extraModal.editTitle': 'Edytuj dodatkowy posiłek',
+                'extraModal.tabCustom': 'Własny posiłek (spoza kategorii)',
+                'extraModal.tabDatabase': 'Wybierz z bazy potraw',
+                'extraModal.nameLabel': 'Nazwa posiłku *',
+                'extraModal.namePlaceholder': 'Np. Koktajl białkowy, Kawałek ciasta, Kawa...',
+                'extraModal.categoryLabel': 'Własna kategoria / etykieta (opcjonalnie)',
+                'extraModal.categoryPlaceholder': 'np. Przekąska, Deser, Po treningu, Napoje...',
+                'extraModal.nutritionTitle': 'Wartości odżywcze (1 porcja)',
+                'extraModal.ingredientsLabel': 'Składniki do listy zakupów (opcjonalnie)',
+                'extraModal.addIngredient': '+ Dodaj składnik',
+                'extraModal.notesLabel': 'Notatki (opcjonalnie)',
+                'extraModal.notesPlaceholder': 'Dodatkowe uwagi...',
+                'extraModal.submitAdd': 'Dodaj do planu dnia',
+                'extraModal.submitSave': 'Zapisz zmiany',
+                'extraModal.dbSearchPlaceholder': 'Wyszukaj dowolną potrawę lub składnik...',
+                'extraModal.dbLabelOverride': 'Etykieta kategorii w planie (opcjonalnie)',
+                'extraModal.dbLabelPlaceholder': 'Domyślnie kategoria potrawy lub np. Przekąska',
+                'extraModal.dbEmpty': 'Brak pasujących potraw w bazie.',
+                'toasts.extraMealAdded': 'Dodano dodatkowy posiłek do dnia.',
+                'toasts.extraMealUpdated': 'Zaktualizowano dodatkowy posiłek.',
+                'toasts.extraMealRemoved': 'Usunięto dodatkowy posiłek.'
             },
             en: {
                 'app.name': 'Meal Planner',
@@ -2016,7 +2173,36 @@
                 'history.colAction': 'Action',
                 'history.openWeek': 'Open',
                 'history.invalidDateRange': 'Start date cannot be after end date.',
-                'history.chartEmpty': 'No data points to display in this range.'
+                'history.chartEmpty': 'No data points to display in this range.',
+                'categories.Inne': 'Other',
+                'plan.kcalOver80Tooltip': 'Warning: planned meals exceed 80% of daily calorie target ({kcal} / {goal} kcal, {pct}%)',
+                'plan.addExtraMeal': 'Extra meal',
+                'plan.extraMealBadge': 'Extra',
+                'print.extraRow': 'Extra',
+                'detail.extraSlotOption': 'Extra meal (new)',
+                'detail.editMeal': 'Edit meal',
+                'extraModal.addTitle': 'Add extra meal',
+                'extraModal.editTitle': 'Edit extra meal',
+                'extraModal.tabCustom': 'Custom meal (outside categories)',
+                'extraModal.tabDatabase': 'Choose from dish database',
+                'extraModal.nameLabel': 'Meal name *',
+                'extraModal.namePlaceholder': 'e.g. Protein shake, Slice of cake, Coffee...',
+                'extraModal.categoryLabel': 'Custom category / label (optional)',
+                'extraModal.categoryPlaceholder': 'e.g. Snack, Dessert, Post-workout, Drinks...',
+                'extraModal.nutritionTitle': 'Nutrition facts (1 serving)',
+                'extraModal.ingredientsLabel': 'Shopping list ingredients (optional)',
+                'extraModal.addIngredient': '+ Add ingredient',
+                'extraModal.notesLabel': 'Notes (optional)',
+                'extraModal.notesPlaceholder': 'Additional notes...',
+                'extraModal.submitAdd': 'Add to day plan',
+                'extraModal.submitSave': 'Save changes',
+                'extraModal.dbSearchPlaceholder': 'Search any dish or ingredient...',
+                'extraModal.dbLabelOverride': 'Plan category label (optional)',
+                'extraModal.dbLabelPlaceholder': 'Defaults to dish category or e.g. Snack',
+                'extraModal.dbEmpty': 'No matching dishes found in database.',
+                'toasts.extraMealAdded': 'Extra meal added to day.',
+                'toasts.extraMealUpdated': 'Extra meal updated.',
+                'toasts.extraMealRemoved': 'Extra meal removed.'
             }
         };
 
@@ -2028,6 +2214,11 @@
         const QUICK_TAGS_BY_LANG = {
             pl: ['szybkie', 'wege', 'wysokobiałkowe', 'niskowęglowodanowe', 'na ciepło'],
             en: ['quick', 'veggie', 'high-protein', 'low-carb', 'warm']
+        };
+
+        const EXTRA_CATEGORY_CHIPS_BY_LANG = {
+            pl: ['Przekąska', 'Deser', 'Po treningu', 'Napoje', 'Inne'],
+            en: ['Snack', 'Dessert', 'Post-workout', 'Drinks', 'Other']
         };
 
         const CATEGORY_ALIAS_MAP = {
@@ -2042,7 +2233,9 @@
             'obiad': 'Obiad',
             'lunch': 'Obiad',
             'kolacja': 'Kolacja',
-            'dinner': 'Kolacja'
+            'dinner': 'Kolacja',
+            'inne': 'Inne',
+            'other': 'Inne'
         };
 
         const UNIT_ALIAS_MAP = {
@@ -2092,7 +2285,7 @@
             { id: 'dinner', label: 'Kolacja', category: 'Kolacja' }
         ];
 
-        const CATEGORIES = ['Śniadanie', 'II Śniadanie', 'Obiad', 'Kolacja'];
+        const CATEGORIES = ['Śniadanie', 'II Śniadanie', 'Obiad', 'Kolacja', 'Inne'];
         const AVAILABLE_UNITS = ['g', 'kg', 'ml', 'l', 'szt.', 'łyżki', 'łyżeczki', 'szklanki', 'szczypta'];
 
         // 14 polskich potraw ze strukturalnymi składnikami
@@ -2825,7 +3018,7 @@
         function createEmptyWeekPlan() {
             const plan = {};
             DAYS.forEach(d => {
-                plan[d.id] = { breakfast: null, second_breakfast: null, lunch: null, dinner: null };
+                plan[d.id] = { breakfast: null, second_breakfast: null, lunch: null, dinner: null, extras: [] };
             });
             return plan;
         }
@@ -2882,6 +3075,11 @@
             pickerCategory: 'all',
             pickerSearch: '',
             detailContext: null,
+            extraMealContext: null, // { dayId, extraId? }
+            extraMealMode: 'custom', // 'custom' | 'db'
+            extraDbCategory: 'all',
+            extraDbSearch: '',
+            extraDbPortion: 1,
             quickAddAssignToSlot: false,
             listonicSelectedDays: DAYS.map(d => d.id),
             dragSource: null,
@@ -3174,6 +3372,11 @@
                             changed = true;
                         }
                     });
+                    if (Array.isArray(state.weeksData[wk].plan[day.id]?.extras)) {
+                        const prevLen = state.weeksData[wk].plan[day.id].extras.length;
+                        state.weeksData[wk].plan[day.id].extras = state.weeksData[wk].plan[day.id].extras.filter(ex => ex?.dishId !== dishId);
+                        if (state.weeksData[wk].plan[day.id].extras.length !== prevLen) changed = true;
+                    }
                 });
                 if (changed) affectedWeeks.push(wk);
             });
@@ -3549,6 +3752,20 @@
             if (settingsEl) settingsEl.textContent = t('settings.versionLabel', { version: APP_VERSION });
         }
 
+        function refreshIngredientRowsTranslations(containerId) {
+            document.querySelectorAll(`#${containerId} .ing-row`).forEach(row => {
+                row.querySelector('.ing-name').placeholder = t('dishForm.ingNamePlaceholder');
+                row.querySelector('.ing-amount').placeholder = t('dishForm.ingAmountPlaceholder');
+                row.querySelector('.btn-remove-ing').title = t('dishForm.removeIngTitle');
+                const unitSel = row.querySelector('.ing-unit');
+                const curVal = unitSel.value;
+                Array.from(unitSel.options).forEach(opt => {
+                    opt.textContent = opt.value === '' ? t('common.none') : getUnitLabel(opt.value);
+                });
+                unitSel.value = curVal;
+            });
+        }
+
         function applyTranslations() {
             document.documentElement.lang = state.language;
             document.title = t('app.pageTitle');
@@ -3582,28 +3799,29 @@
                 openListonicModal();
             }
             if (!document.getElementById('modal-picker').classList.contains('hidden') && state.pickerContext) {
-                const { dayId, slotId } = state.pickerContext;
-                document.getElementById('picker-subtitle').textContent = `${getDayLabel(dayId)} • ${getSlotLabel(slotId)}`;
+                const { dayId, slotId, extraId } = state.pickerContext;
+                const slotTitle = extraId ? t('plan.extraMealBadge') : getSlotLabel(slotId);
+                document.getElementById('picker-subtitle').textContent = `${getDayLabel(dayId)} • ${slotTitle}`;
                 renderPickerCategories();
                 renderPickerList();
             }
             if (!document.getElementById('modal-slot-detail').classList.contains('hidden') && state.detailContext) {
-                openSlotDetailModal(state.detailContext.dayId, state.detailContext.slotId);
+                openSlotDetailModal(state.detailContext.dayId, state.detailContext.slotId, state.detailContext.extraId);
             }
             if (!document.getElementById('modal-dish-form').classList.contains('hidden')) {
                 const existingId = document.getElementById('dish-id').value.trim();
                 document.getElementById('dish-form-title').textContent = existingId ? t('dishForm.editTitle') : t('dishForm.addTitle');
-                document.querySelectorAll('#dish-ingredients-rows .ing-row').forEach(row => {
-                    row.querySelector('.ing-name').placeholder = t('dishForm.ingNamePlaceholder');
-                    row.querySelector('.ing-amount').placeholder = t('dishForm.ingAmountPlaceholder');
-                    row.querySelector('.btn-remove-ing').title = t('dishForm.removeIngTitle');
-                    const unitSel = row.querySelector('.ing-unit');
-                    const curVal = unitSel.value;
-                    Array.from(unitSel.options).forEach(opt => {
-                        opt.textContent = opt.value === '' ? t('common.none') : getUnitLabel(opt.value);
-                    });
-                    unitSel.value = curVal;
-                });
+                refreshIngredientRowsTranslations('dish-ingredients-rows');
+            }
+            if (!document.getElementById('modal-extra-meal').classList.contains('hidden') && state.extraMealContext) {
+                const editingId = document.getElementById('extra-meal-id').value.trim();
+                document.getElementById('extra-meal-modal-title').textContent = editingId ? t('extraModal.editTitle') : t('extraModal.addTitle');
+                document.getElementById('extra-meal-modal-subtitle').textContent = getDayLabel(state.extraMealContext.dayId);
+                document.getElementById('btn-extra-meal-submit').textContent = editingId ? t('extraModal.submitSave') : t('extraModal.submitAdd');
+                renderExtraCategoryChips();
+                refreshIngredientRowsTranslations('extra-meal-ingredients-rows');
+                renderExtraDbCategories();
+                renderExtraDbList();
             }
         }
 
@@ -3653,17 +3871,22 @@
 
         function computeLastUsedWeekMap() {
             const map = new Map();
+            const recordDish = (dishId, normWk) => {
+                if (!dishId) return;
+                const prev = map.get(dishId);
+                if (!prev || normWk > prev) {
+                    map.set(dishId, normWk);
+                }
+            };
             Object.entries(state.weeksData).forEach(([weekKey, wkObj]) => {
                 const normWk = normalizeISOWeekKey(weekKey);
                 if (!normWk || !wkObj?.plan) return;
                 DAYS.forEach(day => {
                     MEAL_SLOTS.forEach(slot => {
-                        const dishId = wkObj.plan[day.id]?.[slot.id]?.dishId;
-                        if (!dishId) return;
-                        const prev = map.get(dishId);
-                        if (!prev || normWk > prev) {
-                            map.set(dishId, normWk);
-                        }
+                        recordDish(wkObj.plan[day.id]?.[slot.id]?.dishId, normWk);
+                    });
+                    (wkObj.plan[day.id]?.extras || []).forEach(extra => {
+                        recordDish(extra?.dishId, normWk);
                     });
                 });
             });
@@ -3755,6 +3978,86 @@
             return null;
         }
 
+        function sanitizeExtraMealEntry(raw) {
+            if (!raw || typeof raw !== 'object') return null;
+            const id = String(raw.id || '').trim() || generateId('extra');
+            const portion = Number(raw.portion) || 1;
+            const categoryLabel = String(raw.categoryLabel || '').trim();
+            if (raw.dishId) {
+                return {
+                    id,
+                    dishId: String(raw.dishId),
+                    categoryLabel,
+                    portion
+                };
+            }
+            const name = String(raw.name || '').trim();
+            if (!name) return null;
+            return {
+                id,
+                dishId: null,
+                name,
+                categoryLabel,
+                kcal: Math.max(0, Number(raw.kcal) || 0),
+                protein: Math.max(0, Number(raw.protein) || 0),
+                fat: Math.max(0, Number(raw.fat) || 0),
+                carbs: Math.max(0, Number(raw.carbs) || 0),
+                portion,
+                ingredients: Array.isArray(raw.ingredients)
+                    ? raw.ingredients.map(normalizeIngredient).filter(i => i && i.name)
+                    : [],
+                notes: String(raw.notes || '').trim()
+            };
+        }
+
+        function resolveMealEntry(entry) {
+            if (!entry) return null;
+            const mult = Number(entry.portion) || 1;
+            if (entry.dishId) {
+                const dish = getDishById(entry.dishId);
+                if (!dish) return null;
+                return {
+                    dish,
+                    dishId: dish.id,
+                    name: dish.name,
+                    categoryLabel: String(entry.categoryLabel || '').trim() || getCategoryLabel(dish.category),
+                    kcal: Number(dish.kcal) || 0,
+                    protein: Number(dish.protein) || 0,
+                    fat: Number(dish.fat) || 0,
+                    carbs: Number(dish.carbs) || 0,
+                    ingredients: Array.isArray(dish.ingredients) ? dish.ingredients : [],
+                    notes: dish.notes || '',
+                    portion: mult,
+                    isCustomExtra: false
+                };
+            }
+            const name = String(entry.name || '').trim();
+            if (!name) return null;
+            return {
+                dish: null,
+                dishId: null,
+                name,
+                categoryLabel: String(entry.categoryLabel || '').trim() || t('plan.extraMealBadge'),
+                kcal: Math.max(0, Number(entry.kcal) || 0),
+                protein: Math.max(0, Number(entry.protein) || 0),
+                fat: Math.max(0, Number(entry.fat) || 0),
+                carbs: Math.max(0, Number(entry.carbs) || 0),
+                ingredients: Array.isArray(entry.ingredients)
+                    ? entry.ingredients.map(normalizeIngredient).filter(i => i && i.name)
+                    : [],
+                notes: String(entry.notes || '').trim(),
+                portion: mult,
+                isCustomExtra: true
+            };
+        }
+
+        function getDayMealEntries(dayPlan) {
+            if (!dayPlan || typeof dayPlan !== 'object') return [];
+            const standard = MEAL_SLOTS.map(slot => dayPlan[slot.id]).filter(Boolean);
+            const extras = Array.isArray(dayPlan.extras) ? dayPlan.extras.filter(Boolean) : [];
+            return [...standard, ...extras];
+        }
+
         function normalizeWeekPlan(rawPlan) {
             const plan = createEmptyWeekPlan();
             if (!rawPlan || typeof rawPlan !== 'object') return plan;
@@ -3764,6 +4067,9 @@
                     plan[d.id].second_breakfast = rawPlan[d.id].second_breakfast || rawPlan[d.id].snack || null;
                     plan[d.id].lunch = rawPlan[d.id].lunch || null;
                     plan[d.id].dinner = rawPlan[d.id].dinner || null;
+                    plan[d.id].extras = Array.isArray(rawPlan[d.id].extras)
+                        ? rawPlan[d.id].extras.map(sanitizeExtraMealEntry).filter(Boolean)
+                        : [];
                 }
             });
             return plan;
@@ -3856,6 +4162,7 @@
                 case 'II Śniadanie': return 'bg-listonic-50 text-listonic-700 border-listonic-100';
                 case 'Obiad': return 'bg-brand-50 text-brand-700 border-brand-200/80';
                 case 'Kolacja': return 'bg-slate-100 text-slate-700 border-slate-200';
+                case 'Inne': return 'bg-purple-50 text-purple-700 border-purple-200/80';
                 default: return 'bg-surface-muted text-ink-muted border-border-subtle';
             }
         }
@@ -3863,19 +4170,15 @@
         function getWeekDayNutrition(weekKey, dayId) {
             const plan = state.weeksData[weekKey]?.plan || {};
             let kcal = 0, protein = 0, fat = 0, carbs = 0, count = 0;
-            MEAL_SLOTS.forEach(slot => {
-                const entry = plan[dayId]?.[slot.id];
-                if (entry) {
-                    const dish = getDishById(entry.dishId);
-                    if (dish) {
-                        const mult = Number(entry.portion) || 1;
-                        kcal += (Number(dish.kcal) || 0) * mult;
-                        protein += (Number(dish.protein) || 0) * mult;
-                        fat += (Number(dish.fat) || 0) * mult;
-                        carbs += (Number(dish.carbs) || 0) * mult;
-                        count++;
-                    }
-                }
+            getDayMealEntries(plan[dayId]).forEach(entry => {
+                const resolved = resolveMealEntry(entry);
+                if (!resolved) return;
+                const mult = resolved.portion;
+                kcal += resolved.kcal * mult;
+                protein += resolved.protein * mult;
+                fat += resolved.fat * mult;
+                carbs += resolved.carbs * mult;
+                count++;
             });
             return {
                 kcal: Math.round(kcal),
@@ -3959,14 +4262,12 @@
             const map = new Map();
 
             dayIds.forEach(dayId => {
-                MEAL_SLOTS.forEach(slot => {
-                    const entry = plan[dayId]?.[slot.id];
-                    if (!entry) return;
-                    const dish = getDishById(entry.dishId);
-                    if (!dish || !Array.isArray(dish.ingredients)) return;
-                    const mult = Number(entry.portion) || 1;
+                getDayMealEntries(plan[dayId]).forEach(entry => {
+                    const resolved = resolveMealEntry(entry);
+                    if (!resolved || !Array.isArray(resolved.ingredients)) return;
+                    const mult = resolved.portion;
 
-                    dish.ingredients.forEach(rawIng => {
+                    resolved.ingredients.forEach(rawIng => {
                         const ing = normalizeIngredient(rawIng);
                         if (!ing || !ing.name) return;
 
@@ -4000,7 +4301,7 @@
                             item.amount += scaledAmount;
                             item.hasAmount = true;
                         }
-                        item.dishes.add(dish.name);
+                        item.dishes.add(resolved.name);
                     });
                 });
             });
@@ -4012,14 +4313,21 @@
             const plan = getActivePlan();
             const dishMap = new Map();
             DAYS.forEach(day => {
-                MEAL_SLOTS.forEach(slot => {
-                    const entry = plan[day.id]?.[slot.id];
-                    if (!entry) return;
-                    const dish = getDishById(entry.dishId);
-                    if (!dish) return;
-                    const mult = Number(entry.portion) || 1;
-                    if (!dishMap.has(dish.id)) dishMap.set(dish.id, { dish, totalPortions: 0 });
-                    dishMap.get(dish.id).totalPortions += mult;
+                getDayMealEntries(plan[day.id]).forEach(entry => {
+                    const resolved = resolveMealEntry(entry);
+                    if (!resolved) return;
+                    if (!resolved.dish && (!resolved.ingredients || resolved.ingredients.length === 0)) return;
+                    const key = resolved.dishId || `custom_extra:${resolved.name.toLowerCase()}`;
+                    if (!dishMap.has(key)) {
+                        const dishObj = resolved.dish || {
+                            id: key,
+                            name: resolved.name,
+                            category: resolved.categoryLabel,
+                            ingredients: resolved.ingredients
+                        };
+                        dishMap.set(key, { dish: dishObj, totalPortions: 0 });
+                    }
+                    dishMap.get(key).totalPortions += resolved.portion;
                 });
             });
             return Array.from(dishMap.values());
@@ -4099,7 +4407,7 @@
             const startDate = getMondayFromISOWeekKey(state.currentWeekKey);
 
             let totalWeekKcal = 0, totalWeekP = 0, totalWeekF = 0, totalWeekC = 0;
-            let plannedDays = 0, plannedSlots = 0;
+            let plannedDays = 0, filledStandardSlots = 0;
 
             const cardsHtml = DAYS.map((day, idx) => {
                 const dayDate = new Date(startDate);
@@ -4113,11 +4421,13 @@
                     totalWeekF += stats.fat;
                     totalWeekC += stats.carbs;
                     plannedDays++;
-                    plannedSlots += stats.count;
                 }
 
-                const pct = Math.min(100, Math.round((stats.kcal / Math.max(goalKcal, 1)) * 100));
-                const isOver = stats.kcal > goalKcal * 1.08;
+                const safeGoalKcal = Math.max(goalKcal, 1);
+                const rawPct = Math.round((stats.kcal / safeGoalKcal) * 100);
+                const pct = Math.min(100, rawPct);
+                const isOver80 = stats.kcal > safeGoalKcal * 0.8;
+                const isOver = stats.kcal > safeGoalKcal * 1.08;
                 const barColor = isOver ? 'bg-accent-500' : 'bg-brand-500';
 
                 const slotsHtml = MEAL_SLOTS.map(slot => {
@@ -4126,6 +4436,7 @@
                     const slotLabel = getSlotLabel(slot.id);
 
                     if (dish) {
+                        filledStandardSlots++;
                         const mult = Number(entry.portion) || 1;
                         const scaledKcal = Math.round((dish.kcal || 0) * mult);
                         return `
@@ -4170,20 +4481,72 @@
                     }
                 }).join('');
 
-                return `
-                    <article class="bg-white rounded-2xl border border-border-subtle shadow-soft flex flex-col overflow-hidden">
-                        <div class="px-4 py-3 border-b border-border-subtle bg-surface/60 flex items-center justify-between">
-                            <div class="flex items-baseline gap-2">
-                                <h3 class="font-bold text-ink text-base">${escapeHtml(getDayLabel(day.id))}</h3>
-                                <span class="text-xs text-ink-light">${dayDateStr}</span>
+                const extraMeals = Array.isArray(plan[day.id]?.extras) ? plan[day.id].extras : [];
+                const extrasHtml = extraMeals.map(extra => {
+                    const resolved = resolveMealEntry(extra);
+                    if (!resolved) return '';
+                    const mult = resolved.portion;
+                    const scaledKcal = Math.round(resolved.kcal * mult);
+                    return `
+                        <div class="meal-extra group relative rounded-xl border border-purple-200/80 bg-purple-50/40 hover:bg-white hover:border-purple-400 hover:shadow-xs p-2.5 transition-all cursor-pointer select-none"
+                             data-day="${day.id}"
+                             data-extra-id="${escapeHtml(extra.id)}">
+                            <div class="flex items-center justify-between gap-1 mb-1">
+                                <span class="text-[10px] font-semibold uppercase tracking-wider text-purple-700 truncate">${escapeHtml(resolved.categoryLabel)}</span>
+                                <div class="flex items-center gap-1 shrink-0">
+                                    ${mult !== 1 ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-accent-100 text-accent-600">${mult}×</span>` : ''}
+                                    <span class="text-[11px] font-semibold text-purple-700">${scaledKcal} kcal</span>
+                                </div>
                             </div>
-                            <span class="text-xs font-semibold ${isOver ? 'text-accent-600' : 'text-brand-700'}">
+                            <div class="text-sm font-medium text-ink leading-snug line-clamp-2 pr-5">${escapeHtml(resolved.name)}</div>
+                            <button type="button"
+                                    class="btn-quick-remove-extra opacity-0 group-hover:opacity-100 focus:opacity-100 absolute right-1.5 bottom-1.5 p-1 rounded-lg text-ink-light hover:text-accent-600 hover:bg-accent-50 transition-all"
+                                    title="${escapeHtml(t('plan.removeFromPlanTitle'))}"
+                                    data-remove-extra-day="${day.id}"
+                                    data-remove-extra-id="${escapeHtml(extra.id)}">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                            </button>
+                        </div>
+                    `;
+                }).join('');
+
+                const addExtraBtnHtml = `
+                    <button type="button"
+                            class="btn-add-extra-meal w-full text-left rounded-xl border border-dashed border-purple-200 hover:border-purple-400 hover:bg-purple-50/40 px-2.5 py-2 transition-all flex items-center justify-between group"
+                            data-add-extra-day="${day.id}">
+                        <span class="text-xs font-medium text-purple-700/80 group-hover:text-purple-800">${escapeHtml(t('plan.addExtraMeal'))}</span>
+                        <span class="w-5 h-5 rounded-md bg-purple-50 group-hover:bg-purple-600 text-purple-600 group-hover:text-white flex items-center justify-center transition-colors">
+                            <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+                        </span>
+                    </button>
+                `;
+
+                return `
+                    <article class="bg-white rounded-2xl border border-border-subtle shadow-soft flex flex-col overflow-hidden" data-day-card="${day.id}">
+                        <div class="px-4 py-3 border-b border-border-subtle bg-surface/60 flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-1.5 min-w-0">
+                                <h3 class="font-bold text-ink text-base truncate">${escapeHtml(getDayLabel(day.id))}</h3>
+                                <span class="text-xs text-ink-light shrink-0">${dayDateStr}</span>
+                                ${isOver80 ? `
+                                    <span class="day-kcal-warning inline-flex items-center justify-center w-5 h-5 rounded-full bg-amber-100 text-amber-700 border border-amber-300/80 shrink-0"
+                                          data-day="${day.id}"
+                                          title="${escapeHtml(t('plan.kcalOver80Tooltip', { kcal: stats.kcal, goal: safeGoalKcal, pct: rawPct }))}"
+                                          aria-label="${escapeHtml(t('plan.kcalOver80Tooltip', { kcal: stats.kcal, goal: safeGoalKcal, pct: rawPct }))}">
+                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"/>
+                                        </svg>
+                                    </span>
+                                ` : ''}
+                            </div>
+                            <span class="text-xs font-semibold shrink-0 ${isOver ? 'text-accent-600' : 'text-brand-700'}">
                                 ${stats.kcal} <span class="text-ink-light font-normal">kcal</span>
                             </span>
                         </div>
 
                         <div class="p-3 space-y-2.5 flex-1">
                             ${slotsHtml}
+                            ${extrasHtml}
+                            ${addExtraBtnHtml}
                         </div>
 
                         <div class="px-4 py-3 border-t border-border-subtle bg-surface/40 space-y-2">
@@ -4194,7 +4557,7 @@
                                 <span>${escapeHtml(t('macros.pShort'))}: <strong class="text-ink">${stats.protein}g</strong></span>
                                 <span>${escapeHtml(t('macros.fShort'))}: <strong class="text-ink">${stats.fat}g</strong></span>
                                 <span>${escapeHtml(t('macros.cShort'))}: <strong class="text-ink">${stats.carbs}g</strong></span>
-                                <span class="text-ink-light">${pct}%</span>
+                                <span class="text-ink-light">${rawPct}%</span>
                             </div>
                         </div>
                     </article>
@@ -4206,7 +4569,7 @@
             const avgF = plannedDays > 0 ? Math.round(totalWeekF / plannedDays) : 0;
             const avgC = plannedDays > 0 ? Math.round(totalWeekC / plannedDays) : 0;
             const totalSlots = DAYS.length * MEAL_SLOTS.length;
-            const fillPct = Math.round((plannedSlots / totalSlots) * 100);
+            const fillPct = Math.round((filledStandardSlots / totalSlots) * 100);
             const macroProgress = (val, target) => Math.min(100, Math.round((val / Math.max(target, 1)) * 100));
 
             const summaryCardHtml = `
@@ -4267,6 +4630,30 @@
                     plan[btn.dataset.removeDay][btn.dataset.removeSlot] = null;
                     saveWeekToCloud();
                     showToast(t('toasts.mealRemoved'));
+                });
+            });
+
+            document.querySelectorAll('.btn-quick-remove-extra').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const dayId = btn.dataset.removeExtraDay;
+                    const extraId = btn.dataset.removeExtraId;
+                    if (!Array.isArray(plan[dayId]?.extras)) return;
+                    plan[dayId].extras = plan[dayId].extras.filter(item => item?.id !== extraId);
+                    saveWeekToCloud();
+                    showToast(t('toasts.extraMealRemoved'));
+                });
+            });
+
+            document.querySelectorAll('.meal-extra').forEach(cardEl => {
+                cardEl.addEventListener('click', () => {
+                    openSlotDetailModal(cardEl.dataset.day, null, cardEl.dataset.extraId);
+                });
+            });
+
+            document.querySelectorAll('.btn-add-extra-meal').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    openExtraMealModal(btn.dataset.addExtraDay);
                 });
             });
 
@@ -4409,69 +4796,24 @@
         }
 
         // =========================================================================
-        // 12. PICKER I SZCZEGÓŁY SLOTU
+        // 12. PICKER, SZCZEGÓŁY SLOTU ORAZ DODATKOWE POSIŁKI
         // =========================================================================
-        function openPickerModal(dayId, slotId) {
-            state.pickerContext = { dayId, slotId };
-            const plan = getActivePlan();
-            const slot = MEAL_SLOTS.find(s => s.id === slotId);
-
-            state.pickerCategory = slot ? slot.category : 'all';
-            state.pickerSearch = '';
-            state.pickerPortion = plan[dayId]?.[slotId]?.portion || 1;
-
-            document.getElementById('picker-subtitle').textContent = `${getDayLabel(dayId)} • ${getSlotLabel(slotId)}`;
-            document.getElementById('picker-search').value = '';
-
-            updatePickerPortionUI();
-            renderPickerCategories();
-            renderPickerList();
-
-            document.getElementById('modal-picker').classList.remove('hidden');
-            setTimeout(() => document.getElementById('picker-search').focus(), 50);
+        function getPlanTargetEntry(plan, ctx) {
+            if (!ctx || !plan?.[ctx.dayId]) return null;
+            if (ctx.extraId) {
+                return (plan[ctx.dayId].extras || []).find(ex => ex?.id === ctx.extraId) || null;
+            }
+            return plan[ctx.dayId][ctx.slotId] || null;
         }
 
-        function updatePickerPortionUI() {
-            document.querySelectorAll('.picker-portion-btn').forEach(btn => {
-                const active = Number(btn.dataset.portion) === state.pickerPortion;
-                btn.className = `picker-portion-btn px-2 py-1 rounded-lg text-xs font-semibold transition-colors ${
-                    active ? 'bg-brand-600 text-white' : 'text-ink-muted hover:bg-surface-muted'
-                }`;
-            });
-        }
-
-        function renderPickerCategories() {
-            const container = document.getElementById('picker-categories');
-            container.innerHTML = ['all', ...CATEGORIES].map(cat => {
-                const active = state.pickerCategory === cat;
-                return `
-                    <button type="button" data-picker-cat="${escapeHtml(cat)}"
-                            class="px-2.5 py-1 rounded-lg text-xs font-medium transition-colors ${
-                                active ? 'bg-brand-600 text-white' : 'bg-surface text-ink-muted hover:bg-surface-muted'
-                            }">
-                        ${escapeHtml(getCategoryLabel(cat))}
-                    </button>
-                `;
-            }).join('');
-
-            container.querySelectorAll('button').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    state.pickerCategory = btn.dataset.pickerCat;
-                    renderPickerCategories();
-                    renderPickerList();
-                });
-            });
-        }
-
-        function renderPickerList() {
-            const list = document.getElementById('picker-list');
-            const q = state.pickerSearch.trim().toLowerCase();
+        function getFilteredDishesSortedByLastUsed(category = 'all', query = '') {
+            const q = String(query || '').trim().toLowerCase();
             const weekMap = computeLastUsedWeekMap();
 
-            const filtered = state.dishes
+            return state.dishes
                 .map(getLocalizedDish)
                 .filter(d => {
-                    if (state.pickerCategory !== 'all' && normalizeCategory(d.category) !== state.pickerCategory) return false;
+                    if (category !== 'all' && normalizeCategory(d.category) !== category) return false;
                     if (q) {
                         const ingNames = (d.ingredients || []).map(i => i.name).join(' ');
                         const hay = `${d.name} ${(d.tags || []).join(' ')} ${ingNames}`.toLowerCase();
@@ -4481,30 +4823,49 @@
                 })
                 .map(d => ({ ...d, _lastUsed: getEffectiveLastUsedWeek(d, weekMap) }))
                 .sort((a, b) => compareDishesByLastUsed(a, b, a._lastUsed, b._lastUsed));
+        }
 
-            if (filtered.length === 0) {
-                list.innerHTML = `
+        function renderCategoryFilterButtons(containerEl, activeCategory, onSelectCategory) {
+            if (!containerEl) return;
+            containerEl.innerHTML = ['all', ...CATEGORIES].map(cat => {
+                const active = activeCategory === cat;
+                return `
+                    <button type="button" data-filter-cat="${escapeHtml(cat)}"
+                            class="px-2.5 py-1 rounded-lg text-xs font-medium transition-colors ${
+                                active ? 'bg-brand-600 text-white' : 'bg-surface text-ink-muted hover:bg-surface-muted'
+                            }">
+                        ${escapeHtml(getCategoryLabel(cat))}
+                    </button>
+                `;
+            }).join('');
+
+            containerEl.querySelectorAll('button').forEach(btn => {
+                btn.addEventListener('click', () => onSelectCategory(btn.dataset.filterCat));
+            });
+        }
+
+        function renderDishSelectionList(listEl, { dishes, portion, emptyMessage, showAllBtnId, onResetAll, onPickDish }) {
+            if (!listEl) return;
+            if (dishes.length === 0) {
+                listEl.innerHTML = `
                     <div class="text-center py-10 text-ink-muted">
-                        <p class="text-sm font-medium">${escapeHtml(t('picker.empty'))}</p>
-                        <button type="button" id="btn-picker-show-all" class="mt-2 text-xs font-semibold text-brand-600 hover:underline">
-                            ${escapeHtml(t('picker.showAll'))}
-                        </button>
+                        <p class="text-sm font-medium">${escapeHtml(emptyMessage)}</p>
+                        ${showAllBtnId ? `
+                            <button type="button" id="${escapeHtml(showAllBtnId)}" class="mt-2 text-xs font-semibold text-brand-600 hover:underline">
+                                ${escapeHtml(t('picker.showAll'))}
+                            </button>
+                        ` : ''}
                     </div>
                 `;
-                document.getElementById('btn-picker-show-all')?.addEventListener('click', () => {
-                    state.pickerCategory = 'all';
-                    state.pickerSearch = '';
-                    document.getElementById('picker-search').value = '';
-                    renderPickerCategories();
-                    renderPickerList();
-                });
+                if (showAllBtnId && typeof onResetAll === 'function') {
+                    document.getElementById(showAllBtnId)?.addEventListener('click', onResetAll);
+                }
                 return;
             }
 
-            const mult = state.pickerPortion;
-            list.innerHTML = filtered.map(dish => {
-                const scaledKcal = Math.round((dish.kcal || 0) * mult);
-                const scaledP = Math.round((dish.protein || 0) * mult);
+            listEl.innerHTML = dishes.map(dish => {
+                const scaledKcal = Math.round((dish.kcal || 0) * portion);
+                const scaledP = Math.round((dish.protein || 0) * portion);
                 const lastUsedVal = dish._lastUsed;
                 const lastUsedBadgeCls = lastUsedVal
                     ? 'bg-surface-muted text-ink-muted'
@@ -4526,42 +4887,119 @@
                         </div>
                         <div class="text-right shrink-0">
                             <div class="text-sm font-bold text-brand-700">${scaledKcal} kcal</div>
-                            <div class="text-[11px] text-ink-light">${escapeHtml(formatPortionsBadge(mult))}</div>
+                            <div class="text-[11px] text-ink-light">${escapeHtml(formatPortionsBadge(portion))}</div>
                         </div>
                     </button>
                 `;
             }).join('');
 
-            list.querySelectorAll('button[data-pick-dish]').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    const plan = getActivePlan();
-                    const { dayId, slotId } = state.pickerContext;
-                    plan[dayId][slotId] = { dishId: btn.dataset.pickDish, portion: state.pickerPortion };
-                    closeModal('modal-picker');
-                    saveWeekToCloud();
-                    showToast(t('toasts.dishAddedToPlan'));
-                });
+            listEl.querySelectorAll('button[data-pick-dish]').forEach(btn => {
+                btn.addEventListener('click', () => onPickDish(btn.dataset.pickDish));
             });
         }
 
-        function openSlotDetailModal(dayId, slotId) {
+        function openPickerModal(dayId, slotId = null, extraId = null) {
+            state.pickerContext = { dayId, slotId, extraId };
             const plan = getActivePlan();
-            const entry = plan[dayId]?.[slotId];
-            if (!entry) return;
-            const dish = getDishById(entry.dishId);
-            if (!dish) return;
+            const slot = slotId ? MEAL_SLOTS.find(s => s.id === slotId) : null;
+            const existingEntry = getPlanTargetEntry(plan, state.pickerContext);
 
-            state.detailContext = { dayId, slotId };
+            state.pickerCategory = slot ? slot.category : 'all';
+            state.pickerSearch = '';
+            state.pickerPortion = existingEntry?.portion || 1;
 
-            document.getElementById('detail-slot-meta').textContent = `${getDayLabel(dayId)} • ${getSlotLabel(slotId)}`;
-            document.getElementById('detail-dish-name').textContent = dish.name;
+            const subtitleSlot = extraId ? t('plan.extraMealBadge') : getSlotLabel(slotId);
+            document.getElementById('picker-subtitle').textContent = `${getDayLabel(dayId)} • ${subtitleSlot}`;
+            document.getElementById('picker-search').value = '';
+
+            updatePickerPortionUI();
+            renderPickerCategories();
+            renderPickerList();
+
+            document.getElementById('modal-picker').classList.remove('hidden');
+            setTimeout(() => document.getElementById('picker-search').focus(), 50);
+        }
+
+        function updatePickerPortionUI() {
+            document.querySelectorAll('.picker-portion-btn').forEach(btn => {
+                const active = Number(btn.dataset.portion) === state.pickerPortion;
+                btn.className = `picker-portion-btn px-2 py-1 rounded-lg text-xs font-semibold transition-colors ${
+                    active ? 'bg-brand-600 text-white' : 'text-ink-muted hover:bg-surface-muted'
+                }`;
+            });
+        }
+
+        function renderPickerCategories() {
+            renderCategoryFilterButtons(
+                document.getElementById('picker-categories'),
+                state.pickerCategory,
+                cat => {
+                    state.pickerCategory = cat;
+                    renderPickerCategories();
+                    renderPickerList();
+                }
+            );
+        }
+
+        function renderPickerList() {
+            const dishes = getFilteredDishesSortedByLastUsed(state.pickerCategory, state.pickerSearch);
+            renderDishSelectionList(document.getElementById('picker-list'), {
+                dishes,
+                portion: state.pickerPortion,
+                emptyMessage: t('picker.empty'),
+                showAllBtnId: 'btn-picker-show-all',
+                onResetAll: () => {
+                    state.pickerCategory = 'all';
+                    state.pickerSearch = '';
+                    document.getElementById('picker-search').value = '';
+                    renderPickerCategories();
+                    renderPickerList();
+                },
+                onPickDish: (dishId) => {
+                    const plan = getActivePlan();
+                    const { dayId, slotId, extraId } = state.pickerContext;
+                    if (extraId) {
+                        const existing = (plan[dayId]?.extras || []).find(ex => ex?.id === extraId);
+                        if (existing) {
+                            existing.dishId = dishId;
+                            existing.portion = state.pickerPortion;
+                        }
+                    } else {
+                        plan[dayId][slotId] = { dishId, portion: state.pickerPortion };
+                    }
+                    closeModal('modal-picker');
+                    saveWeekToCloud();
+                    showToast(t('toasts.dishAddedToPlan'));
+                }
+            });
+        }
+
+        function openSlotDetailModal(dayId, slotId = null, extraId = null) {
+            const plan = getActivePlan();
+            const ctx = { dayId, slotId, extraId };
+            const entry = getPlanTargetEntry(plan, ctx);
+            const resolved = resolveMealEntry(entry);
+            if (!resolved) return;
+
+            state.detailContext = ctx;
+
+            const metaRight = extraId ? resolved.categoryLabel : getSlotLabel(slotId);
+            document.getElementById('detail-slot-meta').textContent = `${getDayLabel(dayId)} • ${metaRight}`;
+            document.getElementById('detail-dish-name').textContent = resolved.name;
 
             document.getElementById('detail-copy-day').innerHTML = DAYS.map(d =>
                 `<option value="${d.id}" ${d.id === dayId ? 'selected' : ''}>${escapeHtml(getDayLabel(d.id))}</option>`
             ).join('');
-            document.getElementById('detail-copy-slot').innerHTML = MEAL_SLOTS.map(s =>
-                `<option value="${s.id}" ${s.id === slotId ? 'selected' : ''}>${escapeHtml(getSlotLabel(s.id))}</option>`
-            ).join('');
+
+            const slotOpts = resolved.isCustomExtra
+                ? []
+                : MEAL_SLOTS.map(s => `<option value="${s.id}" ${s.id === slotId ? 'selected' : ''}>${escapeHtml(getSlotLabel(s.id))}</option>`);
+            slotOpts.push(`<option value="__extra__" ${extraId ? 'selected' : ''}>${escapeHtml(t('detail.extraSlotOption'))}</option>`);
+            document.getElementById('detail-copy-slot').innerHTML = slotOpts.join('');
+
+            document.getElementById('btn-detail-edit-dish').classList.toggle('hidden', resolved.isCustomExtra);
+            document.getElementById('btn-detail-swap').classList.toggle('hidden', resolved.isCustomExtra);
+            document.getElementById('btn-detail-edit-extra').classList.toggle('hidden', !resolved.isCustomExtra);
 
             renderSlotDetailContent();
             document.getElementById('modal-slot-detail').classList.remove('hidden');
@@ -4569,12 +5007,11 @@
 
         function renderSlotDetailContent() {
             const plan = getActivePlan();
-            const { dayId, slotId } = state.detailContext;
-            const entry = plan[dayId]?.[slotId];
-            const dish = entry ? getDishById(entry.dishId) : null;
-            if (!dish) return;
+            const entry = getPlanTargetEntry(plan, state.detailContext);
+            const resolved = resolveMealEntry(entry);
+            if (!resolved) return;
 
-            const mult = Number(entry.portion) || 1;
+            const mult = resolved.portion;
             document.querySelectorAll('.detail-portion-btn').forEach(btn => {
                 const active = Number(btn.dataset.detailPortion) === mult;
                 btn.className = `detail-portion-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
@@ -4585,24 +5022,24 @@
             document.getElementById('detail-macros').innerHTML = `
                 <div class="bg-brand-50 rounded-xl p-2.5 border border-brand-100">
                     <div class="text-[11px] font-medium text-brand-700">${escapeHtml(t('macros.calories'))}</div>
-                    <div class="text-base font-bold text-brand-700">${Math.round((dish.kcal || 0) * mult)}</div>
+                    <div class="text-base font-bold text-brand-700">${Math.round(resolved.kcal * mult)}</div>
                 </div>
                 <div class="bg-surface rounded-xl p-2.5 border border-border-subtle">
                     <div class="text-[11px] font-medium text-ink-muted">${escapeHtml(t('macros.protein'))}</div>
-                    <div class="text-base font-bold text-ink">${Math.round((dish.protein || 0) * mult)} g</div>
+                    <div class="text-base font-bold text-ink">${Math.round(resolved.protein * mult)} g</div>
                 </div>
                 <div class="bg-surface rounded-xl p-2.5 border border-border-subtle">
                     <div class="text-[11px] font-medium text-ink-muted">${escapeHtml(t('macros.fat'))}</div>
-                    <div class="text-base font-bold text-ink">${Math.round((dish.fat || 0) * mult)} g</div>
+                    <div class="text-base font-bold text-ink">${Math.round(resolved.fat * mult)} g</div>
                 </div>
                 <div class="bg-surface rounded-xl p-2.5 border border-border-subtle">
                     <div class="text-[11px] font-medium text-ink-muted">${escapeHtml(t('macros.carbsShortName'))}</div>
-                    <div class="text-base font-bold text-ink">${Math.round((dish.carbs || 0) * mult)} g</div>
+                    <div class="text-base font-bold text-ink">${Math.round(resolved.carbs * mult)} g</div>
                 </div>
             `;
 
             const ingList = document.getElementById('detail-ingredients');
-            const ings = dish.ingredients || [];
+            const ings = resolved.ingredients || [];
             ingList.innerHTML = ings.length > 0
                 ? ings.map(ing => {
                     const scaledAmt = ing.amount !== '' && !Number.isNaN(Number(ing.amount)) ? Number(ing.amount) * mult : '';
@@ -4612,12 +5049,215 @@
                 : `<li class="text-ink-light italic">${escapeHtml(t('detail.noIngredients'))}</li>`;
 
             const notesWrap = document.getElementById('detail-notes-wrap');
-            if (dish.notes && dish.notes.trim()) {
+            if (resolved.notes && resolved.notes.trim()) {
                 notesWrap.classList.remove('hidden');
-                document.getElementById('detail-notes').textContent = dish.notes;
+                document.getElementById('detail-notes').textContent = resolved.notes;
             } else {
                 notesWrap.classList.add('hidden');
             }
+        }
+
+        function setExtraMealModalMode(mode) {
+            state.extraMealMode = mode === 'db' ? 'db' : 'custom';
+            const isCustom = state.extraMealMode === 'custom';
+            document.getElementById('extra-meal-form').classList.toggle('hidden', !isCustom);
+            document.getElementById('extra-meal-db-panel').classList.toggle('hidden', isCustom);
+
+            const customTab = document.getElementById('tab-extra-custom');
+            const dbTab = document.getElementById('tab-extra-db');
+            customTab.className = `flex-1 py-2 px-3 rounded-xl text-xs font-semibold border transition-colors ${
+                isCustom ? 'bg-brand-600 text-white border-brand-600' : 'bg-surface text-ink-muted border-border-subtle hover:bg-surface-muted'
+            }`;
+            dbTab.className = `flex-1 py-2 px-3 rounded-xl text-xs font-semibold border transition-colors ${
+                !isCustom ? 'bg-brand-600 text-white border-brand-600' : 'bg-surface text-ink-muted border-border-subtle hover:bg-surface-muted'
+            }`;
+
+            if (!isCustom) {
+                renderExtraDbCategories();
+                renderExtraDbList();
+                setTimeout(() => document.getElementById('extra-db-search')?.focus(), 50);
+            } else {
+                setTimeout(() => document.getElementById('extra-meal-name')?.focus(), 50);
+            }
+        }
+
+        function renderExtraCategoryChips() {
+            const wrap = document.getElementById('extra-category-chips');
+            if (!wrap) return;
+            const chips = EXTRA_CATEGORY_CHIPS_BY_LANG[state.language] || EXTRA_CATEGORY_CHIPS_BY_LANG.pl;
+            wrap.innerHTML = chips.map(chip =>
+                `<button type="button" data-extra-cat-chip="${escapeHtml(chip)}" class="extra-cat-chip text-xs px-2.5 py-0.5 rounded-full bg-purple-50 hover:bg-purple-100 text-purple-700 border border-purple-200/80 transition-colors">${escapeHtml(chip)}</button>`
+            ).join('');
+
+            wrap.querySelectorAll('.extra-cat-chip').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const input = document.getElementById('extra-meal-category');
+                    if (input) input.value = btn.dataset.extraCatChip;
+                });
+            });
+        }
+
+        function updateExtraDbPortionUI() {
+            document.querySelectorAll('.extra-db-portion-btn').forEach(btn => {
+                const active = Number(btn.dataset.extraPortion) === state.extraDbPortion;
+                btn.className = `extra-db-portion-btn px-2 py-1 rounded-lg text-xs font-semibold transition-colors ${
+                    active ? 'bg-brand-600 text-white' : 'text-ink-muted hover:bg-surface-muted'
+                }`;
+            });
+        }
+
+        function renderExtraDbCategories() {
+            renderCategoryFilterButtons(
+                document.getElementById('extra-db-categories'),
+                state.extraDbCategory,
+                cat => {
+                    state.extraDbCategory = cat;
+                    renderExtraDbCategories();
+                    renderExtraDbList();
+                }
+            );
+        }
+
+        function renderExtraDbList() {
+            const dishes = getFilteredDishesSortedByLastUsed(state.extraDbCategory, state.extraDbSearch);
+            renderDishSelectionList(document.getElementById('extra-db-list'), {
+                dishes,
+                portion: state.extraDbPortion,
+                emptyMessage: t('extraModal.dbEmpty'),
+                showAllBtnId: 'btn-extra-db-show-all',
+                onResetAll: () => {
+                    state.extraDbCategory = 'all';
+                    state.extraDbSearch = '';
+                    document.getElementById('extra-db-search').value = '';
+                    renderExtraDbCategories();
+                    renderExtraDbList();
+                },
+                onPickDish: async (dishId) => {
+                    const dayId = state.extraMealContext?.dayId;
+                    if (!dayId) return;
+                    const plan = getActivePlan();
+                    if (!Array.isArray(plan[dayId].extras)) plan[dayId].extras = [];
+                    const customLabel = document.getElementById('extra-db-category')?.value.trim() || '';
+                    const entry = sanitizeExtraMealEntry({
+                        id: generateId('extra'),
+                        dishId,
+                        categoryLabel: customLabel,
+                        portion: state.extraDbPortion
+                    });
+                    if (entry) plan[dayId].extras.push(entry);
+                    closeModal('modal-extra-meal');
+                    await saveWeekToCloud();
+                    showToast(t('toasts.extraMealAdded'));
+                }
+            });
+        }
+
+        function openExtraMealModal(dayId, extraId = null) {
+            state.extraMealContext = { dayId, extraId };
+            state.extraDbCategory = 'all';
+            state.extraDbSearch = '';
+            state.extraDbPortion = 1;
+
+            const form = document.getElementById('extra-meal-form');
+            form.reset();
+            document.getElementById('extra-meal-ingredients-rows').innerHTML = '';
+            document.getElementById('extra-db-search').value = '';
+            document.getElementById('extra-db-category').value = '';
+
+            document.getElementById('extra-meal-modal-subtitle').textContent = getDayLabel(dayId);
+            renderExtraCategoryChips();
+            updateExtraDbPortionUI();
+
+            const existing = extraId
+                ? (getActivePlan()[dayId]?.extras || []).find(ex => ex?.id === extraId)
+                : null;
+
+            const modeTabsEl = document.getElementById('extra-meal-mode-tabs');
+            if (existing && !existing.dishId) {
+                document.getElementById('extra-meal-modal-title').textContent = t('extraModal.editTitle');
+                document.getElementById('btn-extra-meal-submit').textContent = t('extraModal.submitSave');
+                document.getElementById('extra-meal-id').value = existing.id;
+                document.getElementById('extra-meal-name').value = existing.name || '';
+                document.getElementById('extra-meal-category').value = existing.categoryLabel || '';
+                document.getElementById('extra-meal-kcal').value = existing.kcal || 0;
+                document.getElementById('extra-meal-protein').value = existing.protein || 0;
+                document.getElementById('extra-meal-fat').value = existing.fat || 0;
+                document.getElementById('extra-meal-carbs').value = existing.carbs || 0;
+                document.getElementById('extra-meal-notes').value = existing.notes || '';
+                if (Array.isArray(existing.ingredients) && existing.ingredients.length > 0) {
+                    existing.ingredients.forEach(ing => addIngredientFormRow(ing, 'extra-meal-ingredients-rows', false));
+                }
+                modeTabsEl.classList.add('hidden');
+                setExtraMealModalMode('custom');
+            } else {
+                document.getElementById('extra-meal-modal-title').textContent = t('extraModal.addTitle');
+                document.getElementById('btn-extra-meal-submit').textContent = t('extraModal.submitAdd');
+                document.getElementById('extra-meal-id').value = '';
+                modeTabsEl.classList.remove('hidden');
+                setExtraMealModalMode('custom');
+            }
+
+            document.getElementById('modal-extra-meal').classList.remove('hidden');
+        }
+
+        async function handleExtraMealFormSubmit(e) {
+            e.preventDefault();
+            const dayId = state.extraMealContext?.dayId;
+            if (!dayId) return;
+
+            const name = document.getElementById('extra-meal-name').value.trim();
+            if (!name) return;
+
+            const editingId = document.getElementById('extra-meal-id').value.trim();
+            const categoryLabel = document.getElementById('extra-meal-category').value.trim();
+            const kcal = Math.max(0, Number(document.getElementById('extra-meal-kcal').value) || 0);
+            const protein = Math.max(0, Number(document.getElementById('extra-meal-protein').value) || 0);
+            const fat = Math.max(0, Number(document.getElementById('extra-meal-fat').value) || 0);
+            const carbs = Math.max(0, Number(document.getElementById('extra-meal-carbs').value) || 0);
+            const notes = document.getElementById('extra-meal-notes').value.trim();
+            const ingredients = collectIngredientRowsFromContainer('extra-meal-ingredients-rows');
+
+            const plan = getActivePlan();
+            if (!Array.isArray(plan[dayId].extras)) plan[dayId].extras = [];
+
+            if (editingId) {
+                const idx = plan[dayId].extras.findIndex(ex => ex?.id === editingId);
+                const prevPortion = idx !== -1 ? (Number(plan[dayId].extras[idx].portion) || 1) : 1;
+                const updated = sanitizeExtraMealEntry({
+                    id: editingId,
+                    dishId: null,
+                    name,
+                    categoryLabel,
+                    kcal,
+                    protein,
+                    fat,
+                    carbs,
+                    portion: prevPortion,
+                    ingredients,
+                    notes
+                });
+                if (idx !== -1 && updated) plan[dayId].extras[idx] = updated;
+                else if (updated) plan[dayId].extras.push(updated);
+            } else {
+                const created = sanitizeExtraMealEntry({
+                    id: generateId('extra'),
+                    dishId: null,
+                    name,
+                    categoryLabel,
+                    kcal,
+                    protein,
+                    fat,
+                    carbs,
+                    portion: 1,
+                    ingredients,
+                    notes
+                });
+                if (created) plan[dayId].extras.push(created);
+            }
+
+            closeModal('modal-extra-meal');
+            await saveWeekToCloud();
+            showToast(editingId ? t('toasts.extraMealUpdated') : t('toasts.extraMealAdded'));
         }
 
         // =========================================================================
@@ -4732,8 +5372,9 @@
             grid.querySelectorAll('[data-del-dish]').forEach(btn => btn.addEventListener('click', () => confirmDeleteDish(btn.dataset.delDish)));
         }
 
-        function addIngredientFormRow(ing = { name: '', amount: '', unit: 'g' }) {
-            const container = document.getElementById('dish-ingredients-rows');
+        function addIngredientFormRow(ing = { name: '', amount: '', unit: 'g' }, containerId = 'dish-ingredients-rows', keepAtLeastOne = true) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
             const row = document.createElement('div');
             row.className = 'ing-row flex flex-wrap sm:flex-nowrap items-center gap-2';
 
@@ -4760,9 +5401,24 @@
 
             row.querySelector('.btn-remove-ing').addEventListener('click', () => {
                 row.remove();
-                if (container.children.length === 0) addIngredientFormRow();
+                if (keepAtLeastOne && container.children.length === 0) {
+                    addIngredientFormRow({ name: '', amount: '', unit: 'g' }, containerId, true);
+                }
             });
             container.appendChild(row);
+        }
+
+        function collectIngredientRowsFromContainer(containerId) {
+            const ingredients = [];
+            document.querySelectorAll(`#${containerId} .ing-row`).forEach(row => {
+                const ingName = row.querySelector('.ing-name').value.trim();
+                const ingAmtRaw = row.querySelector('.ing-amount').value.trim();
+                const ingUnit = row.querySelector('.ing-unit').value.trim();
+                if (ingName) {
+                    ingredients.push({ name: ingName, amount: ingAmtRaw !== '' ? Number(ingAmtRaw) : '', unit: ingUnit });
+                }
+            });
+            return ingredients;
         }
 
         function openDishFormModal(dishId = null, assignToPickerSlot = false) {
@@ -4793,7 +5449,7 @@
                 document.getElementById('dish-form-title').textContent = t('dishForm.addTitle');
                 document.getElementById('dish-id').value = '';
                 if (lastUsedEl) lastUsedEl.value = '';
-                if (assignToPickerSlot && state.pickerContext) {
+                if (assignToPickerSlot && state.pickerContext?.slotId) {
                     const slot = MEAL_SLOTS.find(s => s.id === state.pickerContext.slotId);
                     if (slot) document.getElementById('dish-category').value = slot.category;
                 }
@@ -4825,15 +5481,7 @@
             if (lastUsedInput) lastUsedInput.setCustomValidity('');
 
             const rawTags = document.getElementById('dish-tags').value.split(',').map(tag => tag.trim().toLowerCase()).filter(Boolean);
-            const ingredients = [];
-            document.querySelectorAll('#dish-ingredients-rows .ing-row').forEach(row => {
-                const ingName = row.querySelector('.ing-name').value.trim();
-                const ingAmtRaw = row.querySelector('.ing-amount').value.trim();
-                const ingUnit = row.querySelector('.ing-unit').value.trim();
-                if (ingName) {
-                    ingredients.push({ name: ingName, amount: ingAmtRaw !== '' ? Number(ingAmtRaw) : '', unit: ingUnit });
-                }
-            });
+            const ingredients = collectIngredientRowsFromContainer('dish-ingredients-rows');
 
             const dishObj = {
                 id: existingId || generateId('dish'),
@@ -4857,8 +5505,17 @@
 
             if (state.quickAddAssignToSlot && state.pickerContext && !existingId) {
                 const plan = getActivePlan();
-                const { dayId, slotId } = state.pickerContext;
-                plan[dayId][slotId] = { dishId: dishObj.id, portion: state.pickerPortion || 1 };
+                const { dayId, slotId, extraId } = state.pickerContext;
+                const portion = state.pickerPortion || 1;
+                if (extraId) {
+                    const existing = (plan[dayId]?.extras || []).find(ex => ex?.id === extraId);
+                    if (existing) {
+                        existing.dishId = dishObj.id;
+                        existing.portion = portion;
+                    }
+                } else if (slotId) {
+                    plan[dayId][slotId] = { dishId: dishObj.id, portion };
+                }
                 closeModal('modal-picker');
                 await saveWeekToCloud();
             }
@@ -5662,6 +6319,7 @@
                     MEAL_SLOTS.forEach(slot => {
                         plan[day.id][slot.id] = null;
                     });
+                    plan[day.id].extras = [];
                 });
             }
 
@@ -5676,6 +6334,16 @@
                         plan[day.id][slot.id] = null;
                     }
                 });
+                if (Array.isArray(plan[day.id]?.extras)) {
+                    plan[day.id].extras = plan[day.id].extras.filter(ex => {
+                        if (!ex) return false;
+                        if (ex.dishId) {
+                            if (!getRawDishById(ex.dishId)) return false;
+                            usedDishIds.add(ex.dishId);
+                        }
+                        return true;
+                    });
+                }
             });
 
             let hasShortage = false;
@@ -5708,7 +6376,10 @@
         async function copyFromPreviousWeek() {
             const prevKey = shiftISOWeekKey(state.currentWeekKey, -1);
             const prevData = state.weeksData[prevKey];
-            const hasMeals = prevData && DAYS.some(d => MEAL_SLOTS.some(s => Boolean(prevData.plan?.[d.id]?.[s.id])));
+            const hasMeals = prevData && DAYS.some(d =>
+                MEAL_SLOTS.some(s => Boolean(prevData.plan?.[d.id]?.[s.id])) ||
+                (Array.isArray(prevData.plan?.[d.id]?.extras) && prevData.plan[d.id].extras.length > 0)
+            );
 
             if (!hasMeals) {
                 showToast(t('toasts.prevWeekEmpty', { weekKey: prevKey }), 'error');
@@ -5719,7 +6390,7 @@
                 t('plan.copyPrevConfirmTitle'),
                 t('plan.copyPrevConfirmMsg', { prevKey, range: formatISOWeekRange(prevKey), currKey: state.currentWeekKey }),
                 async () => {
-                    ensureWeekExists().plan = structuredClone(prevData.plan);
+                    ensureWeekExists().plan = normalizeWeekPlan(structuredClone(prevData.plan));
                     await saveWeekToCloud();
                     showToast(t('toasts.copiedPrevWeek', { weekKey: prevKey }));
                 },
@@ -5747,6 +6418,31 @@
                 return `<tr><th class="border border-gray-300 p-2 bg-gray-100 text-left text-xs font-bold">${escapeHtml(getSlotLabel(slot.id))}</th>${cells}</tr>`;
             }).join('');
 
+            const hasAnyExtra = DAYS.some(d => (plan[d.id]?.extras || []).length > 0);
+            const extraRowHtml = hasAnyExtra
+                ? (() => {
+                    const cells = DAYS.map(day => {
+                        const extras = (plan[day.id]?.extras || []).map(resolveMealEntry).filter(Boolean);
+                        if (extras.length === 0) return `<td class="border border-gray-300 p-2 text-xs text-gray-400">—</td>`;
+                        return `
+                            <td class="border border-gray-300 p-2 align-top space-y-1.5">
+                                ${extras.map(ex => {
+                                    const kcal = Math.round(ex.kcal * ex.portion);
+                                    return `
+                                        <div>
+                                            <div class="text-[9px] uppercase font-semibold text-gray-500">${escapeHtml(ex.categoryLabel)}</div>
+                                            <div class="font-semibold text-xs text-gray-900">${escapeHtml(ex.name)}</div>
+                                            <div class="text-[10px] text-gray-600">${kcal} kcal ${ex.portion !== 1 ? `(${ex.portion}×)` : ''}</div>
+                                        </div>
+                                    `;
+                                }).join('')}
+                            </td>
+                        `;
+                    }).join('');
+                    return `<tr><th class="border border-gray-300 p-2 bg-gray-100 text-left text-xs font-bold">${escapeHtml(t('print.extraRow'))}</th>${cells}</tr>`;
+                })()
+                : '';
+
             const pShort = escapeHtml(t('macros.pShort'));
             const fShort = escapeHtml(t('macros.fShort'));
             const cShort = escapeHtml(t('macros.cShort'));
@@ -5771,7 +6467,7 @@
                             ${DAYS.map(d => `<th class="border border-gray-300 p-2 bg-gray-100 text-left text-xs">${escapeHtml(getDayLabel(d.id))}</th>`).join('')}
                         </tr>
                     </thead>
-                    <tbody>${rows}</tbody>
+                    <tbody>${rows}${extraRowHtml}</tbody>
                     <tfoot>
                         <tr><th class="border border-gray-300 p-2 bg-gray-100 text-left text-xs">${escapeHtml(t('print.dailyTotal'))}</th>${footerCells}</tr>
                     </tfoot>
@@ -6170,42 +6866,87 @@
             document.querySelectorAll('.detail-portion-btn').forEach(btn => {
                 btn.addEventListener('click', () => {
                     if (!state.detailContext) return;
-                    const { dayId, slotId } = state.detailContext;
-                    getActivePlan()[dayId][slotId].portion = Number(btn.dataset.detailPortion);
+                    const plan = getActivePlan();
+                    const entry = getPlanTargetEntry(plan, state.detailContext);
+                    if (!entry) return;
+                    entry.portion = Number(btn.dataset.detailPortion);
                     renderSlotDetailContent();
                     saveWeekToCloud();
                 });
             });
             document.getElementById('btn-detail-remove').addEventListener('click', () => {
                 if (!state.detailContext) return;
-                const { dayId, slotId } = state.detailContext;
-                getActivePlan()[dayId][slotId] = null;
+                const plan = getActivePlan();
+                const { dayId, slotId, extraId } = state.detailContext;
+                if (extraId) {
+                    plan[dayId].extras = (plan[dayId].extras || []).filter(ex => ex?.id !== extraId);
+                } else if (slotId) {
+                    plan[dayId][slotId] = null;
+                }
                 closeModal('modal-slot-detail');
                 saveWeekToCloud();
-                showToast(t('toasts.mealRemoved'));
+                showToast(extraId ? t('toasts.extraMealRemoved') : t('toasts.mealRemoved'));
             });
             document.getElementById('btn-detail-swap').addEventListener('click', () => {
                 if (!state.detailContext) return;
-                const { dayId, slotId } = state.detailContext;
+                const { dayId, slotId, extraId } = state.detailContext;
                 closeModal('modal-slot-detail');
-                openPickerModal(dayId, slotId);
+                openPickerModal(dayId, slotId, extraId);
             });
             document.getElementById('btn-detail-edit-dish').addEventListener('click', () => {
                 if (!state.detailContext) return;
-                const { dayId, slotId } = state.detailContext;
-                const entry = getActivePlan()[dayId]?.[slotId];
-                if (entry) { closeModal('modal-slot-detail'); openDishFormModal(entry.dishId, false); }
+                const entry = getPlanTargetEntry(getActivePlan(), state.detailContext);
+                if (entry?.dishId) { closeModal('modal-slot-detail'); openDishFormModal(entry.dishId, false); }
+            });
+            document.getElementById('btn-detail-edit-extra').addEventListener('click', () => {
+                if (!state.detailContext?.extraId) return;
+                const { dayId, extraId } = state.detailContext;
+                closeModal('modal-slot-detail');
+                openExtraMealModal(dayId, extraId);
             });
             document.getElementById('btn-detail-copy').addEventListener('click', () => {
                 if (!state.detailContext) return;
                 const plan = getActivePlan();
-                const { dayId, slotId } = state.detailContext;
+                const source = getPlanTargetEntry(plan, state.detailContext);
+                if (!source) return;
                 const targetDay = document.getElementById('detail-copy-day').value;
                 const targetSlot = document.getElementById('detail-copy-slot').value;
-                plan[targetDay][targetSlot] = structuredClone(plan[dayId][slotId]);
+                if (targetSlot === '__extra__') {
+                    if (!Array.isArray(plan[targetDay].extras)) plan[targetDay].extras = [];
+                    const cloned = sanitizeExtraMealEntry({
+                        ...structuredClone(source),
+                        id: generateId('extra')
+                    });
+                    if (cloned) plan[targetDay].extras.push(cloned);
+                } else {
+                    if (!source.dishId) return;
+                    plan[targetDay][targetSlot] = {
+                        dishId: source.dishId,
+                        portion: Number(source.portion) || 1
+                    };
+                }
                 closeModal('modal-slot-detail');
                 saveWeekToCloud();
                 showToast(t('toasts.mealCopied'));
+            });
+
+            // Dodatkowy posiłek spoza kategorii
+            document.getElementById('tab-extra-custom')?.addEventListener('click', () => setExtraMealModalMode('custom'));
+            document.getElementById('tab-extra-db')?.addEventListener('click', () => setExtraMealModalMode('db'));
+            document.getElementById('btn-add-extra-ingredient-row')?.addEventListener('click', () => {
+                addIngredientFormRow({ name: '', amount: '', unit: 'g' }, 'extra-meal-ingredients-rows', false);
+            });
+            document.getElementById('extra-meal-form')?.addEventListener('submit', handleExtraMealFormSubmit);
+            document.getElementById('extra-db-search')?.addEventListener('input', (e) => {
+                state.extraDbSearch = e.target.value;
+                renderExtraDbList();
+            });
+            document.querySelectorAll('.extra-db-portion-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    state.extraDbPortion = Number(btn.dataset.extraPortion) || 1;
+                    updateExtraDbPortionUI();
+                    renderExtraDbList();
+                });
             });
 
             // Lista Zakupów
@@ -6298,7 +7039,7 @@
                 btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
             });
 
-            const allModals = ['modal-account', 'modal-listonic', 'modal-picker', 'modal-slot-detail', 'modal-dish-form', 'modal-randomize', 'modal-settings', 'modal-confirm'];
+            const allModals = ['modal-account', 'modal-listonic', 'modal-picker', 'modal-slot-detail', 'modal-extra-meal', 'modal-dish-form', 'modal-randomize', 'modal-settings', 'modal-confirm'];
             allModals.forEach(id => {
                 const el = document.getElementById(id);
                 el.addEventListener('click', (e) => { if (e.target === el) closeModal(id); });
