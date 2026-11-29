@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="app-version" content="4.1.0">
+    <meta name="app-version" content="4.2.0">
     <title>Planer Jadłospisu</title>
 
     <!-- Czcionka Inter -->
@@ -597,7 +597,7 @@
     <footer class="no-print border-t border-border-subtle/70 bg-white/70 mt-auto">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px] text-ink-light">
             <span data-i18n="app.name">Planer Jadłospisu</span>
-            <span id="app-version-footer" class="font-mono">Wersja v4.1.0</span>
+            <span id="app-version-footer" class="font-mono">Wersja v4.2.0</span>
         </div>
     </footer>
 
@@ -973,7 +973,21 @@
                 </div>
 
                 <div class="bg-surface p-4 rounded-xl border border-border-subtle space-y-3">
-                    <span class="block text-xs font-bold uppercase tracking-wider text-ink-muted" data-i18n="extraModal.nutritionTitle">Wartości odżywcze (1 porcja)</span>
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="block text-xs font-bold uppercase tracking-wider text-ink-muted" data-i18n="extraModal.nutritionTitle">Wartości odżywcze (1 porcja)</span>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <label class="inline-flex items-center gap-1.5 text-xs text-ink-muted cursor-pointer select-none" title="Automatycznie wyliczaj wartości po zmianie składników" data-i18n-title="nutritionApi.autoTooltip">
+                                <input type="checkbox" id="extra-auto-calc-toggle" class="rounded accent-brand-600 cursor-pointer" checked>
+                                <span data-i18n="nutritionApi.autoLabel">Auto</span>
+                            </label>
+                            <button type="button" id="btn-extra-auto-calc"
+                                    class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200/80 text-xs font-semibold transition-colors"
+                                    data-i18n="nutritionApi.calcBtn">
+                                Wylicz z OFF / USDA
+                            </button>
+                        </div>
+                    </div>
+                    <div id="extra-auto-calc-status" class="hidden text-[11px] px-2.5 py-1.5 rounded-lg bg-white border border-border-subtle text-ink-muted"></div>
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
                         <div>
                             <label for="extra-meal-kcal" class="block text-xs font-medium text-brand-700 mb-1" data-i18n="dishForm.kcalLabel">Kalorie (kcal) *</label>
@@ -982,17 +996,17 @@
                         </div>
                         <div>
                             <label for="extra-meal-protein" class="block text-xs font-medium text-ink-muted mb-1" data-i18n="dishForm.proteinLabel">Białko (g)</label>
-                            <input id="extra-meal-protein" type="number" min="0" value="0"
+                            <input id="extra-meal-protein" type="number" min="0" step="0.1" value="0"
                                    class="w-full px-3 py-2 rounded-lg bg-white border border-border-subtle text-sm text-ink focus:outline-none focus:border-brand-500">
                         </div>
                         <div>
                             <label for="extra-meal-fat" class="block text-xs font-medium text-ink-muted mb-1" data-i18n="dishForm.fatLabel">Tłuszcze (g)</label>
-                            <input id="extra-meal-fat" type="number" min="0" value="0"
+                            <input id="extra-meal-fat" type="number" min="0" step="0.1" value="0"
                                    class="w-full px-3 py-2 rounded-lg bg-white border border-border-subtle text-sm text-ink focus:outline-none focus:border-brand-500">
                         </div>
                         <div>
                             <label for="extra-meal-carbs" class="block text-xs font-medium text-ink-muted mb-1" data-i18n="dishForm.carbsLabel">Węglowodany (g)</label>
-                            <input id="extra-meal-carbs" type="number" min="0" value="0"
+                            <input id="extra-meal-carbs" type="number" min="0" step="0.1" value="0"
                                    class="w-full px-3 py-2 rounded-lg bg-white border border-border-subtle text-sm text-ink focus:outline-none focus:border-brand-500">
                         </div>
                     </div>
@@ -1098,26 +1112,40 @@
                 </div>
 
                 <div class="bg-surface p-4 rounded-xl border border-border-subtle space-y-3">
-                    <span class="block text-xs font-bold uppercase tracking-wider text-ink-muted" data-i18n="dishForm.nutritionLabel">Wartości odżywcze (1 porcja)</span>
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="block text-xs font-bold uppercase tracking-wider text-ink-muted" data-i18n="dishForm.nutritionLabel">Wartości odżywcze (1 porcja)</span>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <label class="inline-flex items-center gap-1.5 text-xs text-ink-muted cursor-pointer select-none" title="Automatycznie wyliczaj wartości po zmianie składników" data-i18n-title="nutritionApi.autoTooltip">
+                                <input type="checkbox" id="dish-auto-calc-toggle" class="rounded accent-brand-600 cursor-pointer" checked>
+                                <span data-i18n="nutritionApi.autoLabel">Auto</span>
+                            </label>
+                            <button type="button" id="btn-dish-auto-calc"
+                                    class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200/80 text-xs font-semibold transition-colors"
+                                    data-i18n="nutritionApi.calcBtn">
+                                Wylicz z OFF / USDA
+                            </button>
+                        </div>
+                    </div>
+                    <div id="dish-auto-calc-status" class="hidden text-[11px] px-2.5 py-1.5 rounded-lg bg-white border border-border-subtle text-ink-muted"></div>
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
                         <div>
                             <label for="dish-kcal" class="block text-xs font-medium text-ink-muted mb-1" data-i18n="dishForm.kcalLabel">Kalorie (kcal) *</label>
-                            <input id="dish-kcal" type="number" min="0" max="3000" required placeholder="450"
+                            <input id="dish-kcal" type="number" min="0" max="5000" required placeholder="450"
                                    class="w-full px-3 py-2 rounded-lg bg-white border border-border-subtle text-sm font-semibold text-ink focus:outline-none focus:border-brand-500">
                         </div>
                         <div>
                             <label for="dish-protein" class="block text-xs font-medium text-ink-muted mb-1" data-i18n="dishForm.proteinLabel">Białko (g)</label>
-                            <input id="dish-protein" type="number" min="0" max="300" step="0.5" placeholder="25"
+                            <input id="dish-protein" type="number" min="0" max="400" step="0.1" placeholder="25"
                                    class="w-full px-3 py-2 rounded-lg bg-white border border-border-subtle text-sm text-ink focus:outline-none focus:border-brand-500">
                         </div>
                         <div>
                             <label for="dish-fat" class="block text-xs font-medium text-ink-muted mb-1" data-i18n="dishForm.fatLabel">Tłuszcze (g)</label>
-                            <input id="dish-fat" type="number" min="0" max="300" step="0.5" placeholder="15"
+                            <input id="dish-fat" type="number" min="0" max="400" step="0.1" placeholder="15"
                                    class="w-full px-3 py-2 rounded-lg bg-white border border-border-subtle text-sm text-ink focus:outline-none focus:border-brand-500">
                         </div>
                         <div>
                             <label for="dish-carbs" class="block text-xs font-medium text-ink-muted mb-1" data-i18n="dishForm.carbsLabel">Węglowodany (g)</label>
-                            <input id="dish-carbs" type="number" min="0" max="500" step="0.5" placeholder="50"
+                            <input id="dish-carbs" type="number" min="0" max="700" step="0.1" placeholder="50"
                                    class="w-full px-3 py-2 rounded-lg bg-white border border-border-subtle text-sm text-ink focus:outline-none focus:border-brand-500">
                         </div>
                     </div>
@@ -1238,6 +1266,34 @@
 
                 <hr class="border-border-subtle">
 
+                <div class="space-y-3">
+                    <span class="block text-xs font-bold uppercase tracking-wider text-ink-muted" data-i18n="settings.nutritionApiSection">Bazy składników (Open Food Facts &amp; USDA)</span>
+                    <p class="text-xs text-ink-muted" data-i18n="settings.nutritionApiDesc">Wybierz źródło wyszukiwania składników oraz opcjonalny własny klucz API USDA FoodData Central (domyślnie używany jest DEMO_KEY).</p>
+                    <div class="space-y-2.5">
+                        <div>
+                            <label for="settings-nutrition-source" class="block text-xs font-medium text-ink-muted mb-1" data-i18n="settings.nutritionSourceLabel">Priorytet źródeł danych</label>
+                            <select id="settings-nutrition-source"
+                                    class="w-full px-3.5 py-2 rounded-xl bg-surface border border-border-subtle text-sm text-ink focus:outline-none focus:border-brand-500">
+                                <option value="both" data-i18n="settings.sourceBoth">Obie bazy (Open Food Facts + USDA)</option>
+                                <option value="off" data-i18n="settings.sourceOff">Open Food Facts</option>
+                                <option value="usda" data-i18n="settings.sourceUsda">USDA FoodData Central</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="settings-usda-key" class="block text-xs font-medium text-ink-muted mb-1" data-i18n="settings.usdaKeyLabel">Klucz API USDA FoodData Central (opcjonalny)</label>
+                            <input id="settings-usda-key" type="text" placeholder="DEMO_KEY"
+                                   class="w-full px-3.5 py-2 rounded-xl bg-surface border border-border-subtle text-sm font-mono text-ink focus:outline-none focus:border-brand-500">
+                        </div>
+                        <button type="button" id="btn-save-nutrition-api-settings"
+                                class="px-4 py-2 rounded-xl bg-surface-muted hover:bg-brand-50 text-ink hover:text-brand-700 border border-border-subtle text-xs font-semibold transition-colors"
+                                data-i18n="settings.saveNutritionApi">
+                            Zapisz ustawienia baz
+                        </button>
+                    </div>
+                </div>
+
+                <hr class="border-border-subtle">
+
                 <div class="space-y-2.5">
                     <span class="block text-xs font-bold uppercase tracking-wider text-ink-muted" data-i18n="settings.backupSection">Kopia zapasowa i Migracja</span>
                     <p class="text-xs text-ink-muted" data-i18n="settings.backupDesc">Twoje dane są przechowywane w bazie w chmurze i synchronizowane na żywo między urządzeniami.</p>
@@ -1268,9 +1324,53 @@
 
                 <div class="pt-3 border-t border-border-subtle flex items-center justify-between text-[11px] text-ink-light">
                     <span data-i18n="app.name">Planer Jadłospisu</span>
-                    <span id="app-version-settings" class="font-mono">Wersja aplikacji: v4.1.0</span>
+                    <span id="app-version-settings" class="font-mono">Wersja aplikacji: v4.2.0</span>
                 </div>
             </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: WYSZUKIWANIE SKŁADNIKA (OFF & USDA) ==================== -->
+    <div id="modal-nutrition-search" class="hidden fixed inset-0 z-[55] bg-ink/45 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="animate-modal bg-white rounded-2xl border border-border-subtle shadow-modal w-full max-w-2xl max-h-[88vh] flex flex-col overflow-hidden">
+            <div class="px-6 py-4 border-b border-border-subtle flex items-center justify-between bg-surface/70">
+                <div>
+                    <h3 class="text-lg font-bold text-ink" data-i18n="nutritionModal.title">Wyszukaj produkt w bazach wartości odżywczych</h3>
+                    <p id="nutrition-search-subtitle" class="text-xs text-ink-muted"></p>
+                </div>
+                <button type="button" data-close-modal="modal-nutrition-search" class="p-2 rounded-xl hover:bg-surface-muted text-ink-muted transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <div class="p-4 sm:p-5 border-b border-border-subtle space-y-3 bg-white">
+                <form id="nutrition-search-form" class="flex flex-col sm:flex-row gap-2">
+                    <div class="relative flex-1">
+                        <svg class="w-4 h-4 text-ink-light absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                        <input id="nutrition-search-input" type="text" required placeholder="Wpisz składnik lub kod EAN (np. płatki owsiane, milk, banana)..."
+                               data-i18n-placeholder="nutritionModal.searchPlaceholder"
+                               class="w-full pl-10 pr-4 py-2 rounded-xl bg-surface border border-border-subtle text-sm focus:outline-none focus:border-brand-500">
+                    </div>
+                    <button type="submit" id="btn-nutrition-search-submit" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold transition-colors shrink-0" data-i18n="nutritionModal.searchBtn">
+                        Szukaj
+                    </button>
+                </form>
+
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div id="nutrition-source-tabs" class="flex flex-wrap gap-1.5">
+                        <button type="button" data-nutr-source="both" class="nutr-source-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition-colors bg-brand-600 text-white" data-i18n="nutritionModal.sourceAll">Wszystkie (OFF + USDA)</button>
+                        <button type="button" data-nutr-source="off" class="nutr-source-btn px-2.5 py-1 rounded-lg text-xs font-medium transition-colors bg-surface text-ink-muted hover:bg-surface-muted" data-i18n="nutritionModal.sourceOff">Open Food Facts</button>
+                        <button type="button" data-nutr-source="usda" class="nutr-source-btn px-2.5 py-1 rounded-lg text-xs font-medium transition-colors bg-surface text-ink-muted hover:bg-surface-muted" data-i18n="nutritionModal.sourceUsda">USDA FoodData Central</button>
+                    </div>
+                    <span id="nutrition-search-amount-hint" class="text-xs font-medium text-ink-muted"></span>
+                </div>
+
+                <div id="nutrition-search-status" class="text-xs text-ink-muted"></div>
+            </div>
+
+            <div id="nutrition-search-results" class="p-4 sm:p-5 overflow-y-auto custom-scroll space-y-2.5 flex-1 bg-surface/50"></div>
         </div>
     </div>
 
@@ -1325,7 +1425,7 @@
         // =========================================================================
         // 1. KONFIGURACJA FIREBASE I STAŁE
         // =========================================================================
-        const APP_VERSION = '4.1.0';
+        const APP_VERSION = '4.2.0';
         const APP_SCHEMA_VERSION = 3;
         const appId = typeof __app_id !== 'undefined' ? __app_id : 'planer-jadlospisu-cloud';
         const firebaseConfig = {
@@ -1785,7 +1885,46 @@
                 'extraModal.dbEmpty': 'Brak pasujących potraw w bazie.',
                 'toasts.extraMealAdded': 'Dodano dodatkowy posiłek do dnia.',
                 'toasts.extraMealUpdated': 'Zaktualizowano dodatkowy posiłek.',
-                'toasts.extraMealRemoved': 'Usunięto dodatkowy posiłek.'
+                'toasts.extraMealRemoved': 'Usunięto dodatkowy posiłek.',
+                'settings.nutritionApiSection': 'Bazy składników (Open Food Facts & USDA)',
+                'settings.nutritionApiDesc': 'Wybierz źródło wyszukiwania składników oraz opcjonalny własny klucz API USDA FoodData Central (domyślnie używany jest DEMO_KEY).',
+                'settings.nutritionSourceLabel': 'Priorytet źródeł danych',
+                'settings.sourceBoth': 'Obie bazy (Open Food Facts + USDA)',
+                'settings.sourceOff': 'Open Food Facts',
+                'settings.sourceUsda': 'USDA FoodData Central',
+                'settings.usdaKeyLabel': 'Klucz API USDA FoodData Central (opcjonalny)',
+                'settings.saveNutritionApi': 'Zapisz ustawienia baz',
+                'nutritionApi.autoLabel': 'Auto',
+                'nutritionApi.autoTooltip': 'Automatycznie przeliczaj makro po zmianie ilości lub dopasowaniu składników',
+                'nutritionApi.calcBtn': 'Wylicz z OFF / USDA',
+                'nutritionApi.calculating': 'Wyszukiwanie składników w Open Food Facts i USDA...',
+                'nutritionApi.lookupIngTitle': 'Wyszukaj i dopasuj z Open Food Facts / USDA',
+                'nutritionApi.unlinkIngTitle': 'Odłącz dopasowanie bazy',
+                'nutritionApi.noIngredients': 'Dodaj najpierw co najmniej jeden składnik z nazwą i ilością.',
+                'nutritionApi.calcSummary': 'Wyliczono z {matched}/{total} składników ({kcal} kcal · B {p}g · T {f}g · W {c}g)',
+                'nutritionApi.calcPartial': 'Dopasowano {matched}/{total} składników. Brak wyników dla: {missing}',
+                'nutritionApi.calcFailed': 'Nie udało się dopasować składników w Open Food Facts ani USDA.',
+                'nutritionApi.rowSummary': '{source}: {matchedName} ({grams} g) → {kcal} kcal · B {p}g · T {f}g · W {c}g',
+                'nutritionApi.rowNeedAmount': '{source}: {matchedName} (wpisz ilość, aby przeliczyć)',
+                'nutritionModal.title': 'Wyszukaj produkt w bazach wartości odżywczych',
+                'nutritionModal.subtitle': 'Dopasuj składnik: {name}',
+                'nutritionModal.searchPlaceholder': 'Wpisz składnik lub kod EAN (np. płatki owsiane, milk, banana)...',
+                'nutritionModal.searchBtn': 'Szukaj',
+                'nutritionModal.searching': 'Łączenie z Open Food Facts i USDA FoodData Central...',
+                'nutritionModal.sourceAll': 'Wszystkie (OFF + USDA)',
+                'nutritionModal.sourceOff': 'Open Food Facts',
+                'nutritionModal.sourceUsda': 'USDA FoodData Central',
+                'nutritionModal.amountHint': 'Przeliczane dla: {amount} (~{grams} g)',
+                'nutritionModal.resultsStatus': 'Znaleziono {count} produktów (OFF: {offCount}, USDA: {usdaCount})',
+                'nutritionModal.usdaTranslatedHint': 'Zapytanie USDA: „{query}”',
+                'nutritionModal.empty': 'Brak wyników dla tego zapytania. Spróbuj prostszej nazwy (np. po angielsku dla USDA).',
+                'nutritionModal.per100gLine': 'Na 100 g: {kcal} kcal · B {p}g · T {f}g · W {c}g',
+                'nutritionModal.scaledPreview': 'Dla porcji: {kcal} kcal',
+                'nutritionModal.useItem': 'Wybierz',
+                'nutritionModal.usdaRateLimit': 'Limit zapytań USDA (DEMO_KEY) — dodaj własny klucz API w Ustawieniach.',
+                'nutritionModal.connectionError': 'Błąd połączenia z bazą: {sources}.',
+                'toasts.nutritionSettingsSaved': 'Zapisano ustawienia baz Open Food Facts i USDA.',
+                'toasts.ingredientLinked': 'Dopasowano składnik i przeliczono wartości posiłku.'
             },
             en: {
                 'app.name': 'Meal Planner',
@@ -2202,7 +2341,46 @@
                 'extraModal.dbEmpty': 'No matching dishes found in database.',
                 'toasts.extraMealAdded': 'Extra meal added to day.',
                 'toasts.extraMealUpdated': 'Extra meal updated.',
-                'toasts.extraMealRemoved': 'Extra meal removed.'
+                'toasts.extraMealRemoved': 'Extra meal removed.',
+                'settings.nutritionApiSection': 'Ingredient databases (Open Food Facts & USDA)',
+                'settings.nutritionApiDesc': 'Choose the ingredient lookup source and optional personal USDA FoodData Central API key (DEMO_KEY is used by default).',
+                'settings.nutritionSourceLabel': 'Preferred data source',
+                'settings.sourceBoth': 'Both databases (Open Food Facts + USDA)',
+                'settings.sourceOff': 'Open Food Facts',
+                'settings.sourceUsda': 'USDA FoodData Central',
+                'settings.usdaKeyLabel': 'USDA FoodData Central API key (optional)',
+                'settings.saveNutritionApi': 'Save database settings',
+                'nutritionApi.autoLabel': 'Auto',
+                'nutritionApi.autoTooltip': 'Automatically recalculate nutrition when ingredient amounts or matches change',
+                'nutritionApi.calcBtn': 'Calculate from OFF / USDA',
+                'nutritionApi.calculating': 'Searching ingredients in Open Food Facts and USDA...',
+                'nutritionApi.lookupIngTitle': 'Search & link from Open Food Facts / USDA',
+                'nutritionApi.unlinkIngTitle': 'Unlink database match',
+                'nutritionApi.noIngredients': 'Add at least one ingredient with a name and amount first.',
+                'nutritionApi.calcSummary': 'Calculated from {matched}/{total} ingredients ({kcal} kcal · P {p}g · F {f}g · C {c}g)',
+                'nutritionApi.calcPartial': 'Matched {matched}/{total} ingredients. No results for: {missing}',
+                'nutritionApi.calcFailed': 'Could not match ingredients in Open Food Facts or USDA.',
+                'nutritionApi.rowSummary': '{source}: {matchedName} ({grams} g) → {kcal} kcal · P {p}g · F {f}g · C {c}g',
+                'nutritionApi.rowNeedAmount': '{source}: {matchedName} (enter amount to calculate)',
+                'nutritionModal.title': 'Search nutrition databases',
+                'nutritionModal.subtitle': 'Match ingredient: {name}',
+                'nutritionModal.searchPlaceholder': 'Enter ingredient or barcode (e.g. oats, milk, banana)...',
+                'nutritionModal.searchBtn': 'Search',
+                'nutritionModal.searching': 'Querying Open Food Facts and USDA FoodData Central...',
+                'nutritionModal.sourceAll': 'All (OFF + USDA)',
+                'nutritionModal.sourceOff': 'Open Food Facts',
+                'nutritionModal.sourceUsda': 'USDA FoodData Central',
+                'nutritionModal.amountHint': 'Scaled for: {amount} (~{grams} g)',
+                'nutritionModal.resultsStatus': 'Found {count} items (OFF: {offCount}, USDA: {usdaCount})',
+                'nutritionModal.usdaTranslatedHint': 'USDA query: “{query}”',
+                'nutritionModal.empty': 'No results found for this query. Try a simpler term.',
+                'nutritionModal.per100gLine': 'Per 100 g: {kcal} kcal · P {p}g · F {f}g · C {c}g',
+                'nutritionModal.scaledPreview': 'For amount: {kcal} kcal',
+                'nutritionModal.useItem': 'Select',
+                'nutritionModal.usdaRateLimit': 'USDA rate limit (DEMO_KEY) — add your free API key in Settings.',
+                'nutritionModal.connectionError': 'Connection error for: {sources}.',
+                'toasts.nutritionSettingsSaved': 'Saved Open Food Facts & USDA database settings.',
+                'toasts.ingredientLinked': 'Ingredient linked and meal nutrition recalculated.'
             }
         };
 
@@ -3044,6 +3222,20 @@
         // =========================================================================
         // 3. STAN APLIKACJI I ZARZĄDZANIE PRZESTRZENIĄ CHMUROWĄ
         // =========================================================================
+        const NUTRITION_SOURCE_STORAGE_KEY = 'planer_jadlospisu_nutrition_source';
+        const NUTRITION_USDA_KEY_STORAGE_KEY = 'planer_jadlospisu_usda_api_key';
+        const NUTRITION_CACHE_STORAGE_KEY = 'planer_jadlospisu_nutrition_cache_v1';
+
+        function getStoredNutritionSource() {
+            const val = getSafeStorage()?.getItem(NUTRITION_SOURCE_STORAGE_KEY);
+            return ['both', 'off', 'usda'].includes(val) ? val : 'both';
+        }
+
+        function getStoredUsdaApiKey() {
+            const val = getSafeStorage()?.getItem(NUTRITION_USDA_KEY_STORAGE_KEY);
+            return val && val.trim() ? val.trim() : 'DEMO_KEY';
+        }
+
         const state = {
             language: getInitialLanguage(),
             languageChangedManually: false,
@@ -3080,6 +3272,8 @@
             extraDbCategory: 'all',
             extraDbSearch: '',
             extraDbPortion: 1,
+            nutritionSearchContext: null, // { rowEl, containerId }
+            nutritionSearchSource: getStoredNutritionSource(), // 'both' | 'off' | 'usda'
             quickAddAssignToSlot: false,
             listonicSelectedDays: DAYS.map(d => d.id),
             dragSource: null,
@@ -3757,12 +3951,17 @@
                 row.querySelector('.ing-name').placeholder = t('dishForm.ingNamePlaceholder');
                 row.querySelector('.ing-amount').placeholder = t('dishForm.ingAmountPlaceholder');
                 row.querySelector('.btn-remove-ing').title = t('dishForm.removeIngTitle');
+                const lookupBtn = row.querySelector('.btn-lookup-ing');
+                if (lookupBtn) lookupBtn.title = t('nutritionApi.lookupIngTitle');
+                const unlinkBtn = row.querySelector('.btn-unlink-ing');
+                if (unlinkBtn) unlinkBtn.title = t('nutritionApi.unlinkIngTitle');
                 const unitSel = row.querySelector('.ing-unit');
                 const curVal = unitSel.value;
                 Array.from(unitSel.options).forEach(opt => {
                     opt.textContent = opt.value === '' ? t('common.none') : getUnitLabel(opt.value);
                 });
                 unitSel.value = curVal;
+                updateIngredientRowNutritionBadge(row);
             });
         }
 
@@ -3812,6 +4011,7 @@
                 const existingId = document.getElementById('dish-id').value.trim();
                 document.getElementById('dish-form-title').textContent = existingId ? t('dishForm.editTitle') : t('dishForm.addTitle');
                 refreshIngredientRowsTranslations('dish-ingredients-rows');
+                recalculateMealFromRows('dish-ingredients-rows', { updateStatusOnlyIfMatched: true });
             }
             if (!document.getElementById('modal-extra-meal').classList.contains('hidden') && state.extraMealContext) {
                 const editingId = document.getElementById('extra-meal-id').value.trim();
@@ -3820,8 +4020,12 @@
                 document.getElementById('btn-extra-meal-submit').textContent = editingId ? t('extraModal.submitSave') : t('extraModal.submitAdd');
                 renderExtraCategoryChips();
                 refreshIngredientRowsTranslations('extra-meal-ingredients-rows');
+                recalculateMealFromRows('extra-meal-ingredients-rows', { updateStatusOnlyIfMatched: true });
                 renderExtraDbCategories();
                 renderExtraDbList();
+            }
+            if (!document.getElementById('modal-nutrition-search').classList.contains('hidden') && state.nutritionSearchContext) {
+                renderNutritionSearchModalState();
             }
         }
 
@@ -3964,16 +4168,42 @@
             }
         }
 
+        function sanitizeIngredientNutrition(raw) {
+            if (!raw || typeof raw !== 'object' || !raw.per100g) return null;
+            const p100 = raw.per100g;
+            const kcal = Number(p100.kcal);
+            const protein = Number(p100.protein);
+            const fat = Number(p100.fat);
+            const carbs = Number(p100.carbs);
+            if (![kcal, protein, fat, carbs].some(v => Number.isFinite(v) && v >= 0)) return null;
+            return {
+                source: raw.source === 'usda' ? 'usda' : 'off',
+                code: String(raw.code || ''),
+                matchedName: String(raw.matchedName || '').trim(),
+                matchedQuery: String(raw.matchedQuery || '').trim(),
+                per100g: {
+                    kcal: Math.max(0, Number.isFinite(kcal) ? Math.round(kcal * 10) / 10 : 0),
+                    protein: Math.max(0, Number.isFinite(protein) ? Math.round(protein * 10) / 10 : 0),
+                    fat: Math.max(0, Number.isFinite(fat) ? Math.round(fat * 10) / 10 : 0),
+                    carbs: Math.max(0, Number.isFinite(carbs) ? Math.round(carbs * 10) / 10 : 0)
+                },
+                gramsPerPiece: Number(raw.gramsPerPiece) > 0 ? Math.round(Number(raw.gramsPerPiece) * 10) / 10 : null
+            };
+        }
+
         function normalizeIngredient(ing) {
             if (typeof ing === 'string') {
                 return { name: ing.trim(), amount: 1, unit: 'szt.' };
             }
             if (ing && typeof ing === 'object') {
-                return {
+                const normalized = {
                     name: String(ing.name || '').trim(),
                     amount: ing.amount !== '' && ing.amount !== null && ing.amount !== undefined ? Number(ing.amount) : '',
                     unit: String(ing.unit || '').trim()
                 };
+                const nutrition = sanitizeIngredientNutrition(ing.nutrition);
+                if (nutrition) normalized.nutrition = nutrition;
+                return normalized;
             }
             return null;
         }
@@ -5173,7 +5403,15 @@
                 : null;
 
             const modeTabsEl = document.getElementById('extra-meal-mode-tabs');
+            const autoToggle = document.getElementById('extra-auto-calc-toggle');
+            const statusEl = document.getElementById('extra-auto-calc-status');
+            if (statusEl) {
+                statusEl.textContent = '';
+                statusEl.classList.add('hidden');
+            }
             if (existing && !existing.dishId) {
+                const hasLinked = Array.isArray(existing.ingredients) && existing.ingredients.some(i => Boolean(i?.nutrition));
+                if (autoToggle) autoToggle.checked = hasLinked;
                 document.getElementById('extra-meal-modal-title').textContent = t('extraModal.editTitle');
                 document.getElementById('btn-extra-meal-submit').textContent = t('extraModal.submitSave');
                 document.getElementById('extra-meal-id').value = existing.id;
@@ -5187,9 +5425,11 @@
                 if (Array.isArray(existing.ingredients) && existing.ingredients.length > 0) {
                     existing.ingredients.forEach(ing => addIngredientFormRow(ing, 'extra-meal-ingredients-rows', false));
                 }
+                if (hasLinked) recalculateMealFromRows('extra-meal-ingredients-rows');
                 modeTabsEl.classList.add('hidden');
                 setExtraMealModalMode('custom');
             } else {
+                if (autoToggle) autoToggle.checked = true;
                 document.getElementById('extra-meal-modal-title').textContent = t('extraModal.addTitle');
                 document.getElementById('btn-extra-meal-submit').textContent = t('extraModal.submitAdd');
                 document.getElementById('extra-meal-id').value = '';
@@ -5372,11 +5612,916 @@
             grid.querySelectorAll('[data-del-dish]').forEach(btn => btn.addEventListener('click', () => confirmDeleteDish(btn.dataset.delDish)));
         }
 
+        // =========================================================================
+        // 13B. OPEN FOOD FACTS & USDA FOODDATA CENTRAL + AUTO-KALKULACJA SKŁADNIKÓW
+        // =========================================================================
+        const MEAL_CALC_FORM_CONFIGS = {
+            'dish-ingredients-rows': {
+                containerId: 'dish-ingredients-rows',
+                kcalId: 'dish-kcal',
+                proteinId: 'dish-protein',
+                fatId: 'dish-fat',
+                carbsId: 'dish-carbs',
+                autoToggleId: 'dish-auto-calc-toggle',
+                statusId: 'dish-auto-calc-status',
+                calcBtnId: 'btn-dish-auto-calc',
+                keepAtLeastOne: true
+            },
+            'extra-meal-ingredients-rows': {
+                containerId: 'extra-meal-ingredients-rows',
+                kcalId: 'extra-meal-kcal',
+                proteinId: 'extra-meal-protein',
+                fatId: 'extra-meal-fat',
+                carbsId: 'extra-meal-carbs',
+                autoToggleId: 'extra-auto-calc-toggle',
+                statusId: 'extra-auto-calc-status',
+                calcBtnId: 'btn-extra-auto-calc',
+                keepAtLeastOne: false
+            }
+        };
+
+        const PL_TO_EN_INGREDIENT_MAP = {
+            'płatki owsiane': 'rolled oats',
+            'płatki jaglane': 'millet flakes',
+            'płatki orkiszowe': 'spelt flakes',
+            'odżywka białkowa': 'whey protein powder',
+            'odżywka białkowa waniliowa': 'vanilla whey protein powder',
+            'borówki amerykańskie': 'blueberries raw',
+            'borówki': 'blueberries raw',
+            'truskawki': 'strawberries raw',
+            'maliny': 'raspberries raw',
+            'mleko': 'milk',
+            'mleko 2%': 'milk 2%',
+            'mleko 1.5%': 'milk low fat',
+            'napój migdałowy': 'almond milk',
+            'napój sojowy': 'soy milk',
+            'migdały': 'almonds',
+            'orzechy włoskie': 'walnuts',
+            'orzechy nerkowca': 'cashew nuts',
+            'jajka': 'egg whole raw',
+            'jajko': 'egg whole raw',
+            'awokado': 'avocado raw',
+            'pomidorki koktajlowe': 'cherry tomatoes',
+            'pomidor': 'tomato raw',
+            'pomidory': 'tomatoes raw',
+            'masło': 'butter',
+            'masło orzechowe': 'peanut butter',
+            'chleb żytni na zakwasie': 'rye bread sourdough',
+            'chleb żytni': 'rye bread',
+            'chleb pełnoziarnisty': 'whole wheat bread',
+            'bułka grahamka': 'whole wheat roll',
+            'bułka': 'bread roll',
+            'twaróg': 'cottage cheese',
+            'twaróg półtłusty': 'cottage cheese',
+            'twaróg sernikowy': 'farmers cheese',
+            'jogurt grecki': 'greek yogurt plain',
+            'jogurt naturalny': 'yogurt plain',
+            'skyr': 'skyr yogurt',
+            'ser feta': 'feta cheese',
+            'ser mozzarella': 'mozzarella cheese',
+            'mozzarella': 'mozzarella cheese',
+            'ser żółty': 'cheddar cheese',
+            'pierś z kurczaka': 'chicken breast raw',
+            'filet z kurczaka': 'chicken breast raw',
+            'kurczak': 'chicken breast',
+            'pierś z indyka': 'turkey breast',
+            'indyk': 'turkey breast',
+            'łosoś': 'salmon raw',
+            'łosoś świeży': 'atlantic salmon raw',
+            'tuńczyk': 'tuna canned in water',
+            'wołowina': 'beef',
+            'wieprzowina': 'pork',
+            'tofu': 'tofu firm',
+            'ryż biały': 'white rice cooked',
+            'ryż basmati': 'basmati rice',
+            'ryż brązowy': 'brown rice',
+            'ryż': 'white rice',
+            'makaron': 'pasta',
+            'makaron pełnoziarnisty': 'whole wheat pasta',
+            'kasza gryczana': 'buckwheat groats',
+            'kasza jaglana': 'millet',
+            'komosa ryżowa': 'quinoa',
+            'ziemniaki': 'potatoes raw',
+            'bataty': 'sweet potato raw',
+            'brokuły': 'broccoli raw',
+            'szpinak': 'spinach raw',
+            'cukinia': 'zucchini raw',
+            'papryka': 'bell pepper raw',
+            'ogórek': 'cucumber raw',
+            'marchew': 'carrots raw',
+            'cebula': 'onion raw',
+            'czosnek': 'garlic raw',
+            'banan': 'banana raw',
+            'jabłko': 'apple raw',
+            'oliwa z oliwek': 'olive oil',
+            'oliwa': 'olive oil',
+            'olej rzepakowy': 'canola oil',
+            'miód': 'honey',
+            'cukier': 'sugar granulated',
+            'mąka pszenna': 'wheat flour',
+            'kakao': 'cocoa powder unsweetened',
+            'ciecierzyca': 'chickpeas',
+            'soczewica': 'lentils',
+            'tortilla pełnoziarnista': 'whole wheat tortilla',
+            'hummus': 'hummus',
+            'kawa': 'coffee brewed',
+            'sól i pieprz': 'salt and black pepper',
+            'sól': 'table salt'
+        };
+
+        const PL_FOOD_WORD_MAP = {
+            'płatki': 'flakes', 'owsiane': 'oats', 'kurczak': 'chicken', 'kurczaka': 'chicken',
+            'pierś': 'breast', 'indyk': 'turkey', 'indyka': 'turkey', 'łosoś': 'salmon',
+            'mleko': 'milk', 'jajka': 'egg', 'jajko': 'egg', 'ser': 'cheese',
+            'twaróg': 'cottage cheese', 'jogurt': 'yogurt', 'masło': 'butter',
+            'olej': 'oil', 'oliwa': 'olive oil', 'ryż': 'rice', 'makaron': 'pasta',
+            'chleb': 'bread', 'kasza': 'groats', 'ziemniaki': 'potato', 'banan': 'banana',
+            'jabłko': 'apple', 'truskawki': 'strawberries', 'maliny': 'raspberries',
+            'borówki': 'blueberries', 'pomidor': 'tomato', 'ogórek': 'cucumber',
+            'marchew': 'carrot', 'szpinak': 'spinach', 'brokuły': 'broccoli',
+            'cukier': 'sugar', 'miód': 'honey', 'mąka': 'flour', 'orzechy': 'nuts',
+            'migdały': 'almonds', 'śmietana': 'cream', 'szynka': 'ham', 'ryba': 'fish',
+            'gotowany': 'cooked', 'surowy': 'raw', 'wędzony': 'smoked', 'naturalny': 'plain'
+        };
+
+        const PIECE_GRAM_HINTS = [
+            { pattern: /jajk|egg/, grams: 55 },
+            { pattern: /banan/, grams: 120 },
+            { pattern: /jabłk|jablk|apple/, grams: 150 },
+            { pattern: /awokado|avocado/, grams: 140 },
+            { pattern: /pomidor|tomato/, grams: 120 },
+            { pattern: /ogórek|ogorek|cucumber/, grams: 180 },
+            { pattern: /marchew|carrot/, grams: 70 },
+            { pattern: /cebul|onion/, grams: 110 },
+            { pattern: /cytryn|lemon/, grams: 80 },
+            { pattern: /tortill/, grams: 60 },
+            { pattern: /bułk|bulk|roll/, grams: 60 },
+            { pattern: /ziemniak|potato/, grams: 150 }
+        ];
+
+        const nutritionSearchCache = new Map();
+        const nutritionAutoBestCache = new Map();
+        const inflightAutoLookups = new Map();
+
+        function loadPersistentNutritionCache() {
+            try {
+                const raw = getSafeStorage()?.getItem(NUTRITION_CACHE_STORAGE_KEY);
+                if (!raw) return;
+                const parsed = JSON.parse(raw);
+                if (parsed && typeof parsed === 'object') {
+                    Object.entries(parsed).forEach(([k, v]) => {
+                        const clean = sanitizeIngredientNutrition(v);
+                        if (clean) nutritionAutoBestCache.set(k, clean);
+                    });
+                }
+            } catch {
+                // Ignore corrupted cache
+            }
+        }
+        loadPersistentNutritionCache();
+
+        function persistNutritionBestCache() {
+            try {
+                const entries = Array.from(nutritionAutoBestCache.entries()).slice(-120);
+                getSafeStorage()?.setItem(NUTRITION_CACHE_STORAGE_KEY, JSON.stringify(Object.fromEntries(entries)));
+            } catch {
+                // Ignore quota errors
+            }
+        }
+
+        function translateIngredientQueryForUsda(rawQuery) {
+            const cleaned = String(rawQuery || '').trim();
+            if (!cleaned) return { translatedQuery: '', wasTranslated: false };
+            const lower = cleaned.toLowerCase().replace(/\s+/g, ' ');
+            if (PL_TO_EN_INGREDIENT_MAP[lower]) {
+                return { translatedQuery: PL_TO_EN_INGREDIENT_MAP[lower], wasTranslated: true };
+            }
+            const sortedPhrases = Object.keys(PL_TO_EN_INGREDIENT_MAP).sort((a, b) => b.length - a.length);
+            for (const phrase of sortedPhrases) {
+                if (lower.includes(phrase) && phrase.length >= 4) {
+                    const replaced = lower.replace(phrase, PL_TO_EN_INGREDIENT_MAP[phrase]).trim();
+                    return { translatedQuery: replaced, wasTranslated: true };
+                }
+            }
+            const words = lower.split(/\s+/);
+            let translatedAny = false;
+            const mappedWords = words.map(w => {
+                if (PL_FOOD_WORD_MAP[w]) {
+                    translatedAny = true;
+                    return PL_FOOD_WORD_MAP[w];
+                }
+                return w;
+            });
+            const joined = mappedWords.join(' ').trim();
+            return { translatedQuery: translatedAny ? joined : cleaned, wasTranslated: translatedAny };
+        }
+
+        async function fetchJsonWithTimeout(url, timeoutMs = 9000) {
+            const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+            const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
+            try {
+                const res = await fetch(url, controller ? { signal: controller.signal } : undefined);
+                if (!res.ok) {
+                    const errorType = res.status === 429 ? 'rate_limit' : (res.status === 401 || res.status === 403 ? 'auth' : 'http_error');
+                    return { ok: false, status: res.status, data: null, errorType };
+                }
+                const data = await res.json();
+                return { ok: true, status: res.status, data, errorType: null };
+            } catch (err) {
+                return { ok: false, status: 0, data: null, errorType: 'network', error: err };
+            } finally {
+                if (timer) clearTimeout(timer);
+            }
+        }
+
+        function pickFirstNumericField(obj, keys) {
+            if (!obj || typeof obj !== 'object') return null;
+            for (const key of keys) {
+                const raw = obj[key];
+                if (raw === '' || raw === null || raw === undefined) continue;
+                const num = Number(raw);
+                if (Number.isFinite(num) && num >= 0) return num;
+            }
+            return null;
+        }
+
+        function normalizeOffProduct(product) {
+            if (!product || typeof product !== 'object') return null;
+            const name = state.language === 'pl'
+                ? String(product.product_name_pl || product.product_name || product.product_name_en || '').trim()
+                : String(product.product_name_en || product.product_name || product.product_name_pl || '').trim();
+            if (!name) return null;
+
+            const n = product.nutriments || {};
+            let kcal = pickFirstNumericField(n, ['energy-kcal_100g', 'energy-kcal', 'energy-kcal_value']);
+            if (kcal === null) {
+                const kj = pickFirstNumericField(n, ['energy-kj_100g', 'energy-kj', 'energy_100g']);
+                if (kj !== null) kcal = kj / 4.184;
+            }
+            const protein = pickFirstNumericField(n, ['proteins_100g', 'proteins', 'proteins_value']);
+            const fat = pickFirstNumericField(n, ['fat_100g', 'fat', 'fat_value']);
+            const carbs = pickFirstNumericField(n, ['carbohydrates_100g', 'carbohydrates', 'carbohydrates_value']);
+
+            if (kcal === null && protein === null && fat === null && carbs === null) return null;
+
+            const safeP = protein ?? 0;
+            const safeF = fat ?? 0;
+            const safeC = carbs ?? 0;
+            const safeKcal = kcal !== null ? kcal : (safeP * 4 + safeF * 9 + safeC * 4);
+
+            const servingQty = Number(product.serving_quantity);
+            const servingStr = String(product.serving_size || '').toLowerCase();
+            const gramsPerPiece = (Number.isFinite(servingQty) && servingQty >= 5 && servingQty <= 500 && !servingStr.includes('100'))
+                ? Math.round(servingQty * 10) / 10
+                : null;
+
+            return {
+                uid: `off:${String(product.code || name)}`,
+                source: 'off',
+                sourceLabel: 'Open Food Facts',
+                code: String(product.code || ''),
+                name,
+                brand: String(product.brands || '').split(',')[0].trim(),
+                subLabel: String(product.brands || '').split(',')[0].trim() || 'Open Food Facts',
+                dataRank: 2,
+                per100g: {
+                    kcal: Math.round(safeKcal * 10) / 10,
+                    protein: Math.round(safeP * 10) / 10,
+                    fat: Math.round(safeF * 10) / 10,
+                    carbs: Math.round(safeC * 10) / 10
+                },
+                gramsPerPiece
+            };
+        }
+
+        async function searchOpenFoodFacts(rawQuery) {
+            const q = String(rawQuery || '').trim();
+            if (!q) return { items: [], error: null };
+            const fields = 'code,product_name,product_name_pl,product_name_en,brands,serving_size,serving_quantity,nutriments';
+
+            if (/^\d{8,14}$/.test(q)) {
+                const url = `https://world.openfoodfacts.org/api/v2/product/${encodeURIComponent(q)}.json?fields=${fields}`;
+                const res = await fetchJsonWithTimeout(url);
+                if (!res.ok) return { items: [], error: res.errorType };
+                if (res.data?.status === 1 && res.data.product) {
+                    const norm = normalizeOffProduct({ code: q, ...res.data.product });
+                    return { items: norm ? [norm] : [], error: null };
+                }
+                return { items: [], error: null };
+            }
+
+            const url = `https://world.openfoodfacts.org/cgi/search.pl?search_terms=${encodeURIComponent(q)}&search_simple=1&action=process&json=1&page_size=12&fields=${fields}`;
+            const res = await fetchJsonWithTimeout(url);
+            if (!res.ok) return { items: [], error: res.errorType };
+            const products = Array.isArray(res.data?.products) ? res.data.products : [];
+            const items = products.map(normalizeOffProduct).filter(Boolean);
+            return { items, error: null };
+        }
+
+        function findUsdaNutrientValue(foodNutrients, idList, numList, preferKcal = false) {
+            if (!Array.isArray(foodNutrients)) return null;
+            for (const fn of foodNutrients) {
+                const nid = Number(fn.nutrientId);
+                const nnum = String(fn.nutrientNumber || '');
+                const unit = String(fn.unitName || '').toUpperCase();
+                if (idList.includes(nid) || numList.includes(nnum)) {
+                    const val = Number(fn.value);
+                    if (!Number.isFinite(val) || val < 0) continue;
+                    if (preferKcal && unit === 'KJ') return val / 4.184;
+                    return val;
+                }
+            }
+            return null;
+        }
+
+        function extractUsdaGramsPerPiece(food) {
+            const measures = Array.isArray(food?.foodMeasures) ? food.foodMeasures : [];
+            const preferred = measures.find(m =>
+                Number(m.gramWeight) > 0 &&
+                /whole|medium|large|unit|piece|item|slice|roll|egg|fruit|serving/i.test(`${m.measureUnitName || ''} ${m.disseminationText || ''}`)
+            ) || measures.find(m => Number(m.gramWeight) >= 10 && Number(m.gramWeight) <= 400);
+            if (preferred) return Math.round(Number(preferred.gramWeight) * 10) / 10;
+
+            const sSize = Number(food?.servingSize);
+            const sUnit = String(food?.servingSizeUnit || '').toLowerCase();
+            if (Number.isFinite(sSize) && sSize >= 5 && sSize <= 500 && (sUnit === 'g' || sUnit === 'ml')) {
+                return Math.round(sSize * 10) / 10;
+            }
+            return null;
+        }
+
+        function normalizeUsdaFood(food) {
+            if (!food || typeof food !== 'object') return null;
+            const name = String(food.description || '').trim();
+            if (!name) return null;
+
+            const fn = food.foodNutrients || [];
+            let kcal = findUsdaNutrientValue(fn, [1008], ['208'], true);
+            if (kcal === null) {
+                kcal = findUsdaNutrientValue(fn, [2047, 2048, 1062], ['957', '958', '268'], true);
+            }
+            const protein = findUsdaNutrientValue(fn, [1003], ['203']);
+            const fat = findUsdaNutrientValue(fn, [1004], ['204']);
+            const carbs = findUsdaNutrientValue(fn, [1005], ['205']);
+
+            if (kcal === null && protein === null && fat === null && carbs === null) return null;
+
+            const safeP = protein ?? 0;
+            const safeF = fat ?? 0;
+            const safeC = carbs ?? 0;
+            const safeKcal = kcal !== null ? kcal : (safeP * 4 + safeF * 9 + safeC * 4);
+
+            const dt = String(food.dataType || '');
+            const dataRank = dt === 'Foundation' ? 4 : (dt === 'SR Legacy' ? 3 : (dt.includes('Survey') ? 2 : 1));
+            const brand = String(food.brandOwner || food.brandName || '').trim();
+
+            return {
+                uid: `usda:${String(food.fdcId || name)}`,
+                source: 'usda',
+                sourceLabel: 'USDA',
+                code: String(food.fdcId || ''),
+                name,
+                brand,
+                subLabel: brand ? `USDA · ${brand}` : `USDA · ${dt || 'FoodData Central'}`,
+                dataRank,
+                per100g: {
+                    kcal: Math.round(safeKcal * 10) / 10,
+                    protein: Math.round(safeP * 10) / 10,
+                    fat: Math.round(safeF * 10) / 10,
+                    carbs: Math.round(safeC * 10) / 10
+                },
+                gramsPerPiece: extractUsdaGramsPerPiece(food)
+            };
+        }
+
+        async function searchUsdaFoodData(rawQuery) {
+            const { translatedQuery, wasTranslated } = translateIngredientQueryForUsda(rawQuery);
+            if (!translatedQuery) return { items: [], error: null, translatedQuery: '', wasTranslated: false };
+            const apiKey = getStoredUsdaApiKey();
+            const url = `https://api.nal.usda.gov/fdc/v1/foods/search?query=${encodeURIComponent(translatedQuery)}&pageSize=12&api_key=${encodeURIComponent(apiKey)}`;
+            const res = await fetchJsonWithTimeout(url);
+            if (!res.ok) return { items: [], error: res.errorType, translatedQuery, wasTranslated };
+            const foods = Array.isArray(res.data?.foods) ? res.data.foods : [];
+            const items = foods.map(normalizeUsdaFood).filter(Boolean);
+            return { items, error: null, translatedQuery, wasTranslated };
+        }
+
+        function scoreNutritionCandidate(item, rawQuery, usdaQuery) {
+            const nameLower = item.name.toLowerCase();
+            const q1 = String(rawQuery || '').trim().toLowerCase();
+            const q2 = String(usdaQuery || '').trim().toLowerCase();
+            let score = (item.dataRank || 1) * 3;
+            if (item.per100g.kcal > 0) score += 10;
+            if (item.per100g.protein > 0 || item.per100g.fat > 0 || item.per100g.carbs > 0) score += 5;
+
+            const matchTerm = term => {
+                if (!term) return 0;
+                if (nameLower === term) return 40;
+                if (nameLower.startsWith(term)) return 26;
+                const words = term.split(/\s+/).filter(w => w.length >= 2);
+                const matchedWords = words.filter(w => nameLower.includes(w)).length;
+                return words.length > 0 ? Math.round((matchedWords / words.length) * 20) : 0;
+            };
+            score += Math.max(matchTerm(q1), matchTerm(q2));
+            return score;
+        }
+
+        async function searchNutritionDatabases(rawQuery, sourceFilter = state.nutritionSearchSource || 'both') {
+            const q = String(rawQuery || '').trim();
+            const src = ['both', 'off', 'usda'].includes(sourceFilter) ? sourceFilter : 'both';
+            if (!q) return { items: [], offCount: 0, usdaCount: 0, errors: [], translatedUsdaQuery: '', wasTranslated: false };
+
+            const cacheKey = `${state.language}:${src}:${getStoredUsdaApiKey()}:${q.toLowerCase()}`;
+            if (nutritionSearchCache.has(cacheKey)) {
+                return nutritionSearchCache.get(cacheKey);
+            }
+
+            const runOff = src === 'both' || src === 'off';
+            const runUsda = src === 'both' || src === 'usda';
+            const isBarcode = /^\d{8,14}$/.test(q);
+
+            const [offRes, usdaRes] = await Promise.all([
+                runOff ? searchOpenFoodFacts(q) : Promise.resolve({ items: [], error: null }),
+                (runUsda && !isBarcode) ? searchUsdaFoodData(q) : Promise.resolve({ items: [], error: null, translatedQuery: '', wasTranslated: false })
+            ]);
+
+            const combined = [...offRes.items, ...usdaRes.items]
+                .sort((a, b) => scoreNutritionCandidate(b, q, usdaRes.translatedQuery) - scoreNutritionCandidate(a, q, usdaRes.translatedQuery));
+
+            const errors = [];
+            if (offRes.error) errors.push({ source: 'Open Food Facts', type: offRes.error });
+            if (usdaRes.error) errors.push({ source: 'USDA FoodData Central', type: usdaRes.error });
+
+            const result = {
+                items: combined,
+                offCount: offRes.items.length,
+                usdaCount: usdaRes.items.length,
+                errors,
+                translatedUsdaQuery: usdaRes.translatedQuery || '',
+                wasTranslated: Boolean(usdaRes.wasTranslated)
+            };
+
+            if (errors.length === 0 || combined.length > 0) {
+                nutritionSearchCache.set(cacheKey, result);
+            }
+            return result;
+        }
+
+        function nutritionMetaFromSearchItem(item, matchedQuery = '') {
+            return sanitizeIngredientNutrition({
+                source: item.source,
+                code: item.code,
+                matchedName: item.name,
+                matchedQuery,
+                per100g: item.per100g,
+                gramsPerPiece: item.gramsPerPiece
+            });
+        }
+
+        async function autoMatchIngredientNutrition(ingName) {
+            const cleanName = String(ingName || '').trim();
+            if (!cleanName) return { nutrition: null, errors: [] };
+            const prefSource = getStoredNutritionSource();
+            const cacheKey = `${prefSource}:${cleanName.toLowerCase()}`;
+            if (nutritionAutoBestCache.has(cacheKey)) {
+                return { nutrition: nutritionAutoBestCache.get(cacheKey), errors: [] };
+            }
+            if (inflightAutoLookups.has(cacheKey)) {
+                return inflightAutoLookups.get(cacheKey);
+            }
+
+            const promise = (async () => {
+                const res = await searchNutritionDatabases(cleanName, prefSource);
+                const best = res.items.find(it => it.per100g && (it.per100g.kcal > 0 || it.per100g.protein > 0 || it.per100g.fat > 0 || it.per100g.carbs > 0)) || res.items[0] || null;
+                const nutrition = best ? nutritionMetaFromSearchItem(best, cleanName) : null;
+                if (nutrition) {
+                    nutritionAutoBestCache.set(cacheKey, nutrition);
+                    persistNutritionBestCache();
+                }
+                return { nutrition, errors: res.errors };
+            })();
+
+            inflightAutoLookups.set(cacheKey, promise);
+            try {
+                return await promise;
+            } finally {
+                inflightAutoLookups.delete(cacheKey);
+            }
+        }
+
+        function estimateIngredientGrams(ing, nutritionMeta = null) {
+            const amt = Number(ing?.amount);
+            if (!Number.isFinite(amt) || amt <= 0) return 0;
+            const normUnit = normalizeUnitKey(ing?.unit || '');
+            switch (normUnit) {
+                case 'g':
+                case 'ml':
+                    return amt;
+                case 'kg':
+                case 'l':
+                    return amt * 1000;
+                case 'łyżki':
+                    return amt * 15;
+                case 'łyżeczki':
+                    return amt * 5;
+                case 'szklanki':
+                    return amt * 240;
+                case 'szczypta':
+                    return amt * 0.5;
+                case 'szt.':
+                case '': {
+                    if (nutritionMeta?.gramsPerPiece && nutritionMeta.gramsPerPiece > 0) {
+                        return amt * nutritionMeta.gramsPerPiece;
+                    }
+                    const nameLower = `${ing?.name || ''} ${nutritionMeta?.matchedName || ''}`.toLowerCase();
+                    const hint = PIECE_GRAM_HINTS.find(h => h.pattern.test(nameLower));
+                    return amt * (hint ? hint.grams : 100);
+                }
+                default:
+                    return amt * 100;
+            }
+        }
+
+        function computeScaledIngredientNutrition(ing, nutritionMeta) {
+            const grams = estimateIngredientGrams(ing, nutritionMeta);
+            if (!nutritionMeta?.per100g || grams <= 0) {
+                return { grams: 0, kcal: 0, protein: 0, fat: 0, carbs: 0 };
+            }
+            const factor = grams / 100;
+            return {
+                grams: Math.round(grams * 10) / 10,
+                kcal: nutritionMeta.per100g.kcal * factor,
+                protein: nutritionMeta.per100g.protein * factor,
+                fat: nutritionMeta.per100g.fat * factor,
+                carbs: nutritionMeta.per100g.carbs * factor
+            };
+        }
+
+        function readIngredientFromRow(row) {
+            const ingName = row.querySelector('.ing-name')?.value.trim() || '';
+            const ingAmtRaw = row.querySelector('.ing-amount')?.value.trim() || '';
+            const ingUnit = row.querySelector('.ing-unit')?.value.trim() || '';
+            return {
+                name: ingName,
+                amount: ingAmtRaw !== '' ? Number(ingAmtRaw) : '',
+                unit: ingUnit
+            };
+        }
+
+        function updateIngredientRowNutritionBadge(row) {
+            if (!row) return;
+            const nutrWrap = row.querySelector('.ing-nutr-row');
+            const badgeText = row.querySelector('.ing-nutr-text');
+            const lookupBtn = row.querySelector('.btn-lookup-ing');
+            const unlinkBtn = row.querySelector('.btn-unlink-ing');
+            const nutr = row._ingNutrition;
+
+            if (!nutr) {
+                if (nutrWrap) nutrWrap.classList.add('hidden');
+                if (badgeText) badgeText.textContent = '';
+                if (unlinkBtn) unlinkBtn.classList.add('hidden');
+                if (lookupBtn) {
+                    lookupBtn.className = 'btn-lookup-ing p-2 rounded-lg text-brand-700 hover:bg-brand-50 transition-colors shrink-0';
+                }
+                return;
+            }
+
+            const ing = readIngredientFromRow(row);
+            const scaled = computeScaledIngredientNutrition(ing, nutr);
+            const sourceLabel = nutr.source === 'usda' ? 'USDA' : 'OFF';
+            if (badgeText) {
+                badgeText.textContent = scaled.grams > 0
+                    ? t('nutritionApi.rowSummary', {
+                        source: sourceLabel,
+                        matchedName: nutr.matchedName,
+                        grams: formatAmount(scaled.grams),
+                        kcal: Math.round(scaled.kcal),
+                        p: formatAmount(Math.round(scaled.protein * 10) / 10),
+                        f: formatAmount(Math.round(scaled.fat * 10) / 10),
+                        c: formatAmount(Math.round(scaled.carbs * 10) / 10)
+                    })
+                    : t('nutritionApi.rowNeedAmount', { source: sourceLabel, matchedName: nutr.matchedName });
+            }
+            if (nutrWrap) nutrWrap.classList.remove('hidden');
+            if (unlinkBtn) unlinkBtn.classList.remove('hidden');
+            if (lookupBtn) {
+                lookupBtn.className = 'btn-lookup-ing p-2 rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-100 transition-colors shrink-0';
+            }
+        }
+
+        function recalculateMealFromRows(containerId, { showEmptyReset = false, updateStatusOnlyIfMatched = false } = {}) {
+            const cfg = MEAL_CALC_FORM_CONFIGS[containerId];
+            if (!cfg) return { matched: 0, total: 0, kcal: 0, protein: 0, fat: 0, carbs: 0 };
+
+            const rows = Array.from(document.querySelectorAll(`#${containerId} .ing-row`));
+            let totalNamed = 0;
+            let matchedCount = 0;
+            let kcalSum = 0, proteinSum = 0, fatSum = 0, carbsSum = 0;
+
+            rows.forEach(row => {
+                updateIngredientRowNutritionBadge(row);
+                const ing = readIngredientFromRow(row);
+                if (!ing.name) return;
+                totalNamed++;
+                if (row._ingNutrition) {
+                    const scaled = computeScaledIngredientNutrition(ing, row._ingNutrition);
+                    if (scaled.grams > 0) {
+                        kcalSum += scaled.kcal;
+                        proteinSum += scaled.protein;
+                        fatSum += scaled.fat;
+                        carbsSum += scaled.carbs;
+                        matchedCount++;
+                    }
+                }
+            });
+
+            const roundedKcal = Math.round(kcalSum);
+            const roundedP = Math.round(proteinSum * 10) / 10;
+            const roundedF = Math.round(fatSum * 10) / 10;
+            const roundedC = Math.round(carbsSum * 10) / 10;
+
+            const autoChecked = document.getElementById(cfg.autoToggleId)?.checked !== false;
+            const statusEl = document.getElementById(cfg.statusId);
+
+            if (autoChecked && (!updateStatusOnlyIfMatched || matchedCount > 0) && (matchedCount > 0 || showEmptyReset)) {
+                const kcalEl = document.getElementById(cfg.kcalId);
+                const pEl = document.getElementById(cfg.proteinId);
+                const fEl = document.getElementById(cfg.fatId);
+                const cEl = document.getElementById(cfg.carbsId);
+                if (kcalEl) kcalEl.value = roundedKcal;
+                if (pEl) pEl.value = roundedP;
+                if (fEl) fEl.value = roundedF;
+                if (cEl) cEl.value = roundedC;
+            }
+
+            if (statusEl) {
+                if (matchedCount > 0) {
+                    statusEl.textContent = t('nutritionApi.calcSummary', {
+                        matched: matchedCount,
+                        total: totalNamed,
+                        kcal: roundedKcal,
+                        p: roundedP,
+                        f: roundedF,
+                        c: roundedC
+                    });
+                    statusEl.className = 'text-[11px] px-2.5 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800';
+                    statusEl.classList.remove('hidden');
+                } else if (showEmptyReset) {
+                    statusEl.classList.add('hidden');
+                    statusEl.textContent = '';
+                }
+            }
+
+            return { matched: matchedCount, total: totalNamed, kcal: roundedKcal, protein: roundedP, fat: roundedF, carbs: roundedC };
+        }
+
+        async function maybeAutoLookupIngredientRow(row, containerId) {
+            const cfg = MEAL_CALC_FORM_CONFIGS[containerId];
+            if (!cfg) return;
+            const autoChecked = document.getElementById(cfg.autoToggleId)?.checked !== false;
+            if (!autoChecked || row._ingNutrition) return;
+
+            const ing = readIngredientFromRow(row);
+            if (!ing.name || ing.name.length < 2 || !(Number(ing.amount) > 0)) return;
+            const qLower = ing.name.toLowerCase();
+            if (row._lastAutoAttemptedQuery === qLower) return;
+            row._lastAutoAttemptedQuery = qLower;
+
+            const { nutrition } = await autoMatchIngredientNutrition(ing.name);
+            if (!document.body.contains(row)) return;
+            if (row.querySelector('.ing-name')?.value.trim().toLowerCase() !== qLower) return;
+            if (nutrition && !row._ingNutrition) {
+                row._ingNutrition = nutrition;
+                recalculateMealFromRows(containerId);
+            }
+        }
+
+        async function autoCalculateMealFromApis(containerId) {
+            const cfg = MEAL_CALC_FORM_CONFIGS[containerId];
+            if (!cfg) return;
+            const rows = Array.from(document.querySelectorAll(`#${containerId} .ing-row`));
+            const candidateRows = rows.filter(r => readIngredientFromRow(r).name.length > 0);
+            if (candidateRows.length === 0) {
+                showToast(t('nutritionApi.noIngredients'), 'warning');
+                return;
+            }
+
+            const btn = document.getElementById(cfg.calcBtnId);
+            const statusEl = document.getElementById(cfg.statusId);
+            if (btn) btn.disabled = true;
+            if (statusEl) {
+                statusEl.textContent = t('nutritionApi.calculating');
+                statusEl.className = 'text-[11px] px-2.5 py-1.5 rounded-lg bg-white border border-border-subtle text-ink-muted';
+                statusEl.classList.remove('hidden');
+            }
+
+            const autoToggle = document.getElementById(cfg.autoToggleId);
+            if (autoToggle) autoToggle.checked = true;
+
+            const errorsSeen = [];
+            const missingNames = [];
+            try {
+                await Promise.all(candidateRows.map(async row => {
+                    const ing = readIngredientFromRow(row);
+                    if (row._ingNutrition) return;
+                    const res = await autoMatchIngredientNutrition(ing.name);
+                    if (res.errors?.length) errorsSeen.push(...res.errors);
+                    if (res.nutrition) {
+                        row._ingNutrition = res.nutrition;
+                    } else {
+                        missingNames.push(ing.name);
+                    }
+                }));
+
+                const totals = recalculateMealFromRows(containerId, { showEmptyReset: true });
+                if (totals.matched === 0) {
+                    if (statusEl) {
+                        statusEl.textContent = errorsSeen.some(e => e.type === 'rate_limit')
+                            ? t('nutritionModal.usdaRateLimit')
+                            : t('nutritionApi.calcFailed');
+                        statusEl.className = 'text-[11px] px-2.5 py-1.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-800';
+                        statusEl.classList.remove('hidden');
+                    }
+                    showToast(errorsSeen.some(e => e.type === 'rate_limit') ? t('nutritionModal.usdaRateLimit') : t('nutritionApi.calcFailed'), 'warning');
+                } else if (missingNames.length > 0) {
+                    if (statusEl) {
+                        statusEl.textContent = t('nutritionApi.calcPartial', {
+                            matched: totals.matched,
+                            total: totals.total,
+                            missing: missingNames.join(', ')
+                        });
+                        statusEl.className = 'text-[11px] px-2.5 py-1.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-800';
+                        statusEl.classList.remove('hidden');
+                    }
+                    showToast(t('nutritionApi.calcPartial', {
+                        matched: totals.matched,
+                        total: totals.total,
+                        missing: missingNames.join(', ')
+                    }), 'warning');
+                } else {
+                    showToast(t('nutritionApi.calcSummary', {
+                        matched: totals.matched,
+                        total: totals.total,
+                        kcal: totals.kcal,
+                        p: totals.protein,
+                        f: totals.fat,
+                        c: totals.carbs
+                    }));
+                }
+            } finally {
+                if (btn) btn.disabled = false;
+            }
+        }
+
+        function updateNutritionSearchSourceTabs() {
+            document.querySelectorAll('.nutr-source-btn').forEach(btn => {
+                const active = btn.dataset.nutrSource === state.nutritionSearchSource;
+                btn.className = `nutr-source-btn px-2.5 py-1 rounded-lg text-xs transition-colors ${
+                    active ? 'font-semibold bg-brand-600 text-white' : 'font-medium bg-surface text-ink-muted hover:bg-surface-muted'
+                }`;
+            });
+        }
+
+        function renderNutritionSearchModalState() {
+            const ctx = state.nutritionSearchContext;
+            if (!ctx) return;
+            const ing = readIngredientFromRow(ctx.rowEl);
+            const subtitleEl = document.getElementById('nutrition-search-subtitle');
+            if (subtitleEl) {
+                subtitleEl.textContent = t('nutritionModal.subtitle', { name: ing.name || '—' });
+            }
+            const amountHintEl = document.getElementById('nutrition-search-amount-hint');
+            if (amountHintEl) {
+                const grams = estimateIngredientGrams(ing, ctx.rowEl._ingNutrition);
+                const amountLabel = ing.amount ? `${formatAmount(ing.amount)} ${getUnitLabel(ing.unit)}`.trim() : '100 g';
+                amountHintEl.textContent = t('nutritionModal.amountHint', {
+                    amount: amountLabel,
+                    grams: formatAmount(grams > 0 ? Math.round(grams * 10) / 10 : 100)
+                });
+            }
+            updateNutritionSearchSourceTabs();
+        }
+
+        async function executeNutritionModalSearch(queryOverride = null) {
+            const ctx = state.nutritionSearchContext;
+            if (!ctx) return;
+            const input = document.getElementById('nutrition-search-input');
+            const query = (queryOverride !== null ? String(queryOverride) : (input?.value || '')).trim();
+            if (!query) return;
+            if (input) input.value = query;
+
+            renderNutritionSearchModalState();
+            const statusEl = document.getElementById('nutrition-search-status');
+            const resultsEl = document.getElementById('nutrition-search-results');
+            if (statusEl) statusEl.textContent = t('nutritionModal.searching');
+            if (resultsEl) resultsEl.innerHTML = `<div class="py-10 text-center text-xs text-ink-muted">${escapeHtml(t('nutritionModal.searching'))}</div>`;
+
+            const res = await searchNutritionDatabases(query, state.nutritionSearchSource);
+            if (!state.nutritionSearchContext) return;
+
+            const statusParts = [t('nutritionModal.resultsStatus', { count: res.items.length, offCount: res.offCount, usdaCount: res.usdaCount })];
+            if (res.wasTranslated && res.translatedUsdaQuery) {
+                statusParts.push(t('nutritionModal.usdaTranslatedHint', { query: res.translatedUsdaQuery }));
+            }
+            if (res.errors.some(e => e.type === 'rate_limit')) {
+                statusParts.push(t('nutritionModal.usdaRateLimit'));
+            } else if (res.errors.length > 0 && res.items.length === 0) {
+                statusParts.push(t('nutritionModal.connectionError', { sources: res.errors.map(e => e.source).join(', ') }));
+            }
+            if (statusEl) statusEl.textContent = statusParts.join(' · ');
+
+            if (res.items.length === 0) {
+                resultsEl.innerHTML = `<div class="py-10 text-center text-sm text-ink-muted">${escapeHtml(t('nutritionModal.empty'))}</div>`;
+                return;
+            }
+
+            const rowIng = readIngredientFromRow(ctx.rowEl);
+            const fallbackIng = Number(rowIng.amount) > 0 ? rowIng : { name: rowIng.name || query, amount: 100, unit: 'g' };
+
+            resultsEl.innerHTML = res.items.map((item, idx) => {
+                const sourceBadgeCls = item.source === 'usda'
+                    ? 'bg-sky-50 text-sky-700 border-sky-200'
+                    : 'bg-emerald-50 text-emerald-700 border-emerald-200';
+                const scaled = computeScaledIngredientNutrition(fallbackIng, { per100g: item.per100g, gramsPerPiece: item.gramsPerPiece });
+                return `
+                    <button type="button" data-pick-nutr-idx="${idx}"
+                            class="w-full text-left bg-white hover:bg-brand-50/40 border border-border-subtle hover:border-brand-500 rounded-xl p-3.5 transition-all flex items-center justify-between gap-3 group">
+                        <div class="min-w-0 space-y-1">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <span class="font-semibold text-sm text-ink group-hover:text-brand-700">${escapeHtml(item.name)}</span>
+                                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full border ${sourceBadgeCls}">${escapeHtml(item.sourceLabel)}</span>
+                                ${item.subLabel && item.subLabel !== item.sourceLabel ? `<span class="text-[11px] text-ink-light truncate max-w-[200px]">${escapeHtml(item.subLabel)}</span>` : ''}
+                            </div>
+                            <div class="text-xs text-ink-muted">
+                                ${escapeHtml(t('nutritionModal.per100gLine', {
+                                    kcal: item.per100g.kcal,
+                                    p: item.per100g.protein,
+                                    f: item.per100g.fat,
+                                    c: item.per100g.carbs
+                                }))}
+                            </div>
+                        </div>
+                        <div class="text-right shrink-0">
+                            <div class="text-xs font-bold text-brand-700">${escapeHtml(t('nutritionModal.scaledPreview', { kcal: Math.round(scaled.kcal) }))}</div>
+                            <span class="inline-block mt-1 px-2.5 py-0.5 rounded-lg bg-brand-600 text-white text-[11px] font-semibold">${escapeHtml(t('nutritionModal.useItem'))}</span>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+
+            resultsEl.querySelectorAll('[data-pick-nutr-idx]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const chosen = res.items[Number(btn.dataset.pickNutrIdx)];
+                    if (!chosen || !state.nutritionSearchContext) return;
+                    const { rowEl, containerId } = state.nutritionSearchContext;
+                    const nameInput = rowEl.querySelector('.ing-name');
+                    if (nameInput && !nameInput.value.trim()) {
+                        nameInput.value = chosen.name;
+                    }
+                    const currentName = nameInput?.value.trim() || chosen.name;
+                    rowEl._ingNutrition = nutritionMetaFromSearchItem(chosen, currentName);
+                    rowEl._lastAutoAttemptedQuery = currentName.toLowerCase();
+
+                    const cfg = MEAL_CALC_FORM_CONFIGS[containerId];
+                    if (cfg) {
+                        const toggle = document.getElementById(cfg.autoToggleId);
+                        if (toggle) toggle.checked = true;
+                    }
+                    recalculateMealFromRows(containerId);
+                    closeModal('modal-nutrition-search');
+                    showToast(t('toasts.ingredientLinked'));
+                });
+            });
+        }
+
+        function openNutritionSearchModal(rowEl, containerId) {
+            state.nutritionSearchContext = { rowEl, containerId };
+            state.nutritionSearchSource = getStoredNutritionSource();
+            const ing = readIngredientFromRow(rowEl);
+            const inputEl = document.getElementById('nutrition-search-input');
+            if (inputEl) inputEl.value = ing.name || '';
+            const statusEl = document.getElementById('nutrition-search-status');
+            const resultsEl = document.getElementById('nutrition-search-results');
+            if (statusEl) statusEl.textContent = '';
+            if (resultsEl) resultsEl.innerHTML = '';
+
+            renderNutritionSearchModalState();
+            document.getElementById('modal-nutrition-search').classList.remove('hidden');
+
+            if (ing.name && ing.name.length >= 2) {
+                executeNutritionModalSearch(ing.name);
+            } else {
+                setTimeout(() => inputEl?.focus(), 50);
+            }
+        }
+
         function addIngredientFormRow(ing = { name: '', amount: '', unit: 'g' }, containerId = 'dish-ingredients-rows', keepAtLeastOne = true) {
             const container = document.getElementById(containerId);
             if (!container) return;
             const row = document.createElement('div');
-            row.className = 'ing-row flex flex-wrap sm:flex-nowrap items-center gap-2';
+            row.className = 'ing-row rounded-xl bg-white/80 border border-border-subtle/70 p-2 space-y-1.5';
+            row._ingNutrition = sanitizeIngredientNutrition(ing.nutrition);
+            row._lastAutoAttemptedQuery = row._ingNutrition?.matchedQuery?.toLowerCase() || '';
 
             const normUnit = normalizeUnitKey(ing.unit);
             const selectedUnit = AVAILABLE_UNITS.includes(normUnit) ? normUnit : (ing.unit || '');
@@ -5385,37 +6530,72 @@
                 ? `<option value="${escapeHtml(selectedUnit)}" selected>${escapeHtml(selectedUnit)}</option>` : '';
 
             row.innerHTML = `
-                <input type="text" class="ing-name flex-1 min-w-[140px] px-3 py-2 rounded-lg bg-white border border-border-subtle text-sm text-ink placeholder-ink-light focus:outline-none focus:border-brand-500"
-                       placeholder="${escapeHtml(t('dishForm.ingNamePlaceholder'))}" value="${escapeHtml(ing.name || '')}">
-                <input type="number" step="any" min="0" class="ing-amount w-20 px-2.5 py-2 rounded-lg bg-white border border-border-subtle text-sm text-ink placeholder-ink-light focus:outline-none focus:border-brand-500"
-                       placeholder="${escapeHtml(t('dishForm.ingAmountPlaceholder'))}" value="${ing.amount !== '' && ing.amount !== undefined ? escapeHtml(ing.amount) : ''}">
-                <select class="ing-unit w-24 px-2 py-2 rounded-lg bg-white border border-border-subtle text-sm text-ink focus:outline-none focus:border-brand-500">
-                    <option value="" ${!selectedUnit ? 'selected' : ''}>${escapeHtml(t('common.none'))}</option>
-                    ${customUnitOpt}
-                    ${unitOptions}
-                </select>
-                <button type="button" class="btn-remove-ing p-2 rounded-lg text-ink-light hover:text-accent-600 hover:bg-accent-50 transition-colors" title="${escapeHtml(t('dishForm.removeIngTitle'))}">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-                </button>
+                <div class="flex flex-wrap sm:flex-nowrap items-center gap-1.5">
+                    <input type="text" class="ing-name flex-1 min-w-[130px] px-3 py-2 rounded-lg bg-white border border-border-subtle text-sm text-ink placeholder-ink-light focus:outline-none focus:border-brand-500"
+                           placeholder="${escapeHtml(t('dishForm.ingNamePlaceholder'))}" value="${escapeHtml(ing.name || '')}">
+                    <input type="number" step="any" min="0" class="ing-amount w-20 px-2.5 py-2 rounded-lg bg-white border border-border-subtle text-sm text-ink placeholder-ink-light focus:outline-none focus:border-brand-500"
+                           placeholder="${escapeHtml(t('dishForm.ingAmountPlaceholder'))}" value="${ing.amount !== '' && ing.amount !== undefined ? escapeHtml(ing.amount) : ''}">
+                    <select class="ing-unit w-24 px-2 py-2 rounded-lg bg-white border border-border-subtle text-sm text-ink focus:outline-none focus:border-brand-500">
+                        <option value="" ${!selectedUnit ? 'selected' : ''}>${escapeHtml(t('common.none'))}</option>
+                        ${customUnitOpt}
+                        ${unitOptions}
+                    </select>
+                    <button type="button" class="btn-lookup-ing p-2 rounded-lg text-brand-700 hover:bg-brand-50 transition-colors shrink-0" title="${escapeHtml(t('nutritionApi.lookupIngTitle'))}">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                    </button>
+                    <button type="button" class="btn-remove-ing p-2 rounded-lg text-ink-light hover:text-accent-600 hover:bg-accent-50 transition-colors shrink-0" title="${escapeHtml(t('dishForm.removeIngTitle'))}">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                    </button>
+                </div>
+                <div class="ing-nutr-row hidden flex items-center justify-between gap-2 px-1 text-[11px] text-emerald-700">
+                    <span class="ing-nutr-text truncate"></span>
+                    <button type="button" class="btn-unlink-ing hidden text-[11px] font-medium text-ink-light hover:text-accent-600 shrink-0" title="${escapeHtml(t('nutritionApi.unlinkIngTitle'))}">&times;</button>
+                </div>
             `;
+
+            const nameEl = row.querySelector('.ing-name');
+            const amtEl = row.querySelector('.ing-amount');
+            const unitEl = row.querySelector('.ing-unit');
+
+            nameEl.addEventListener('input', () => {
+                if (row._ingNutrition && nameEl.value.trim().toLowerCase() !== (row._ingNutrition.matchedQuery || '').toLowerCase()) {
+                    row._ingNutrition = null;
+                    row._lastAutoAttemptedQuery = '';
+                    recalculateMealFromRows(containerId);
+                }
+            });
+            nameEl.addEventListener('change', () => maybeAutoLookupIngredientRow(row, containerId));
+            amtEl.addEventListener('input', () => recalculateMealFromRows(containerId));
+            amtEl.addEventListener('change', () => maybeAutoLookupIngredientRow(row, containerId));
+            unitEl.addEventListener('change', () => recalculateMealFromRows(containerId));
+
+            row.querySelector('.btn-lookup-ing').addEventListener('click', () => openNutritionSearchModal(row, containerId));
+            row.querySelector('.btn-unlink-ing').addEventListener('click', () => {
+                row._ingNutrition = null;
+                row._lastAutoAttemptedQuery = nameEl.value.trim().toLowerCase();
+                recalculateMealFromRows(containerId, { showEmptyReset: true });
+            });
 
             row.querySelector('.btn-remove-ing').addEventListener('click', () => {
                 row.remove();
                 if (keepAtLeastOne && container.children.length === 0) {
                     addIngredientFormRow({ name: '', amount: '', unit: 'g' }, containerId, true);
                 }
+                recalculateMealFromRows(containerId, { showEmptyReset: true });
             });
+
+            updateIngredientRowNutritionBadge(row);
             container.appendChild(row);
         }
 
         function collectIngredientRowsFromContainer(containerId) {
             const ingredients = [];
             document.querySelectorAll(`#${containerId} .ing-row`).forEach(row => {
-                const ingName = row.querySelector('.ing-name').value.trim();
-                const ingAmtRaw = row.querySelector('.ing-amount').value.trim();
-                const ingUnit = row.querySelector('.ing-unit').value.trim();
-                if (ingName) {
-                    ingredients.push({ name: ingName, amount: ingAmtRaw !== '' ? Number(ingAmtRaw) : '', unit: ingUnit });
+                const { name, amount, unit } = readIngredientFromRow(row);
+                if (name) {
+                    const obj = { name, amount, unit };
+                    if (row._ingNutrition) obj.nutrition = sanitizeIngredientNutrition(row._ingNutrition);
+                    ingredients.push(obj);
                 }
             });
             return ingredients;
@@ -5428,9 +6608,18 @@
             const lastUsedEl = document.getElementById('dish-last-used-week');
             if (lastUsedEl) lastUsedEl.setCustomValidity('');
 
+            const autoToggle = document.getElementById('dish-auto-calc-toggle');
+            const statusEl = document.getElementById('dish-auto-calc-status');
+            if (statusEl) {
+                statusEl.textContent = '';
+                statusEl.classList.add('hidden');
+            }
+
             if (dishId) {
                 const dish = getDishById(dishId);
                 if (!dish) return;
+                const hasLinked = Array.isArray(dish.ingredients) && dish.ingredients.some(i => Boolean(i?.nutrition));
+                if (autoToggle) autoToggle.checked = hasLinked;
                 document.getElementById('dish-form-title').textContent = t('dishForm.editTitle');
                 document.getElementById('dish-id').value = dish.id;
                 document.getElementById('dish-name').value = dish.name;
@@ -5445,7 +6634,9 @@
                 document.getElementById('dish-notes').value = dish.notes || '';
                 if (dish.ingredients?.length) dish.ingredients.forEach(ing => addIngredientFormRow(ing));
                 else addIngredientFormRow();
+                if (hasLinked) recalculateMealFromRows('dish-ingredients-rows');
             } else {
+                if (autoToggle) autoToggle.checked = true;
                 document.getElementById('dish-form-title').textContent = t('dishForm.addTitle');
                 document.getElementById('dish-id').value = '';
                 if (lastUsedEl) lastUsedEl.value = '';
@@ -6856,6 +8047,27 @@
             document.getElementById('dish-last-used-week').addEventListener('input', (e) => e.target.setCustomValidity(''));
             document.getElementById('dish-form').addEventListener('submit', handleDishFormSubmit);
 
+            // Bazy wartości odżywczych (OFF & USDA) i auto-kalkulacja składników
+            Object.values(MEAL_CALC_FORM_CONFIGS).forEach(cfg => {
+                document.getElementById(cfg.calcBtnId)?.addEventListener('click', () => autoCalculateMealFromApis(cfg.containerId));
+                document.getElementById(cfg.autoToggleId)?.addEventListener('change', (e) => {
+                    if (e.target.checked) recalculateMealFromRows(cfg.containerId);
+                });
+            });
+            document.getElementById('nutrition-search-form')?.addEventListener('submit', (e) => {
+                e.preventDefault();
+                executeNutritionModalSearch();
+            });
+            document.querySelectorAll('.nutr-source-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    state.nutritionSearchSource = btn.dataset.nutrSource || 'both';
+                    updateNutritionSearchSourceTabs();
+                    if (document.getElementById('nutrition-search-input')?.value.trim()) {
+                        executeNutritionModalSearch();
+                    }
+                });
+            });
+
             // Picker i Szczegóły Slotu
             document.getElementById('picker-search').addEventListener('input', (e) => { state.pickerSearch = e.target.value; renderPickerList(); });
             document.querySelectorAll('.picker-portion-btn').forEach(btn => {
@@ -6988,10 +8200,30 @@
                 document.getElementById('goal-protein').value = state.goals.protein;
                 document.getElementById('goal-fat').value = state.goals.fat;
                 document.getElementById('goal-carbs').value = state.goals.carbs;
+                const nutrSourceEl = document.getElementById('settings-nutrition-source');
+                if (nutrSourceEl) nutrSourceEl.value = getStoredNutritionSource();
+                const usdaKeyEl = document.getElementById('settings-usda-key');
+                if (usdaKeyEl) usdaKeyEl.value = getSafeStorage()?.getItem(NUTRITION_USDA_KEY_STORAGE_KEY) || '';
                 document.getElementById('modal-settings').classList.remove('hidden');
             };
             document.getElementById('btn-open-settings').addEventListener('click', openSettingsFn);
             document.getElementById('btn-header-goals').addEventListener('click', openSettingsFn);
+
+            document.getElementById('btn-save-nutrition-api-settings')?.addEventListener('click', () => {
+                const sourceEl = document.getElementById('settings-nutrition-source');
+                const keyEl = document.getElementById('settings-usda-key');
+                const nextSource = ['both', 'off', 'usda'].includes(sourceEl?.value) ? sourceEl.value : 'both';
+                const nextKey = keyEl ? keyEl.value.trim() : '';
+
+                getSafeStorage()?.setItem(NUTRITION_SOURCE_STORAGE_KEY, nextSource);
+                if (nextKey) getSafeStorage()?.setItem(NUTRITION_USDA_KEY_STORAGE_KEY, nextKey);
+                else getSafeStorage()?.removeItem(NUTRITION_USDA_KEY_STORAGE_KEY);
+
+                state.nutritionSearchSource = nextSource;
+                nutritionSearchCache.clear();
+                nutritionAutoBestCache.clear();
+                showToast(t('toasts.nutritionSettingsSaved'));
+            });
 
             document.getElementById('goals-form').addEventListener('submit', async (e) => {
                 e.preventDefault();
@@ -7039,13 +8271,21 @@
                 btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
             });
 
-            const allModals = ['modal-account', 'modal-listonic', 'modal-picker', 'modal-slot-detail', 'modal-extra-meal', 'modal-dish-form', 'modal-randomize', 'modal-settings', 'modal-confirm'];
+            const allModals = ['modal-account', 'modal-listonic', 'modal-picker', 'modal-slot-detail', 'modal-extra-meal', 'modal-dish-form', 'modal-nutrition-search', 'modal-randomize', 'modal-settings', 'modal-confirm'];
             allModals.forEach(id => {
                 const el = document.getElementById(id);
                 el.addEventListener('click', (e) => { if (e.target === el) closeModal(id); });
             });
             document.addEventListener('keydown', (e) => {
-                if (e.key === 'Escape') allModals.forEach(closeModal);
+                if (e.key !== 'Escape') return;
+                for (const topId of ['modal-confirm', 'modal-nutrition-search']) {
+                    const topEl = document.getElementById(topId);
+                    if (topEl && !topEl.classList.contains('hidden')) {
+                        closeModal(topId);
+                        return;
+                    }
+                }
+                allModals.forEach(closeModal);
             });
 
             // Historia dietetyczna — okresy, zakres dat i granulacja
