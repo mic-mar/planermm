@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="app-version" content="4.2.0">
+    <meta name="app-version" content="4.2.1">
     <title>Planer Jadłospisu</title>
 
     <!-- Czcionka Inter -->
@@ -597,7 +597,7 @@
     <footer class="no-print border-t border-border-subtle/70 bg-white/70 mt-auto">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px] text-ink-light">
             <span data-i18n="app.name">Planer Jadłospisu</span>
-            <span id="app-version-footer" class="font-mono">Wersja v4.2.0</span>
+            <span id="app-version-footer" class="font-mono">Wersja v4.2.1</span>
         </div>
     </footer>
 
@@ -1324,7 +1324,7 @@
 
                 <div class="pt-3 border-t border-border-subtle flex items-center justify-between text-[11px] text-ink-light">
                     <span data-i18n="app.name">Planer Jadłospisu</span>
-                    <span id="app-version-settings" class="font-mono">Wersja aplikacji: v4.2.0</span>
+                    <span id="app-version-settings" class="font-mono">Wersja aplikacji: v4.2.1</span>
                 </div>
             </div>
         </div>
@@ -1425,7 +1425,7 @@
         // =========================================================================
         // 1. KONFIGURACJA FIREBASE I STAŁE
         // =========================================================================
-        const APP_VERSION = '4.2.0';
+        const APP_VERSION = '4.2.1';
         const APP_SCHEMA_VERSION = 3;
         const appId = typeof __app_id !== 'undefined' ? __app_id : 'planer-jadlospisu-cloud';
         const firebaseConfig = {
@@ -1924,7 +1924,10 @@
                 'nutritionModal.usdaRateLimit': 'Limit zapytań USDA (DEMO_KEY) — dodaj własny klucz API w Ustawieniach.',
                 'nutritionModal.connectionError': 'Błąd połączenia z bazą: {sources}.',
                 'toasts.nutritionSettingsSaved': 'Zapisano ustawienia baz Open Food Facts i USDA.',
-                'toasts.ingredientLinked': 'Dopasowano składnik i przeliczono wartości posiłku.'
+                'toasts.ingredientLinked': 'Dopasowano składnik i przeliczono wartości posiłku.',
+                'confirm.closeDirtyTitle': 'Zamknąć okno?',
+                'confirm.closeDirtyMsg': 'Wprowadzone lub zmienione dane nie zostały zapisane. Czy na pewno chcesz zamknąć okno?',
+                'confirm.closeDirtyOk': 'Zamknij'
             },
             en: {
                 'app.name': 'Meal Planner',
@@ -2380,7 +2383,10 @@
                 'nutritionModal.usdaRateLimit': 'USDA rate limit (DEMO_KEY) — add your free API key in Settings.',
                 'nutritionModal.connectionError': 'Connection error for: {sources}.',
                 'toasts.nutritionSettingsSaved': 'Saved Open Food Facts & USDA database settings.',
-                'toasts.ingredientLinked': 'Ingredient linked and meal nutrition recalculated.'
+                'toasts.ingredientLinked': 'Ingredient linked and meal nutrition recalculated.',
+                'confirm.closeDirtyTitle': 'Close window?',
+                'confirm.closeDirtyMsg': 'Your entered or modified data has not been saved. Are you sure you want to close this window?',
+                'confirm.closeDirtyOk': 'Close'
             }
         };
 
@@ -4472,6 +4478,58 @@
         }
 
         let confirmCallback = null;
+        const modalInitialSnapshots = new Map();
+        const DIRTY_TRACKED_MODALS = new Set([
+            'modal-dish-form',
+            'modal-extra-meal',
+            'modal-settings',
+            'modal-account',
+            'modal-listonic'
+        ]);
+
+        function serializeModalState(modalId) {
+            if (modalId === 'modal-listonic') {
+                return document.getElementById('listonic-preview')?.dataset.manualDirty === 'true' ? 'dirty' : 'clean';
+            }
+            const modalEl = document.getElementById(modalId);
+            if (!modalEl) return '';
+
+            const fields = Array.from(modalEl.querySelectorAll('input, textarea, select')).filter(el => {
+                if (el.disabled) return false;
+                if (el.type === 'file') return Boolean(el.files?.length);
+                if (el.id === 'auth-remember-me' || el.id === 'extra-db-search') return false;
+                return true;
+            }).map(el => {
+                if (el.type === 'checkbox' || el.type === 'radio') return `${el.id}:${el.checked}`;
+                return `${el.id}:${el.value}`;
+            });
+
+            if (modalId === 'modal-dish-form' || modalId === 'modal-extra-meal') {
+                const containerId = modalId === 'modal-dish-form' ? 'dish-ingredients-rows' : 'extra-meal-ingredients-rows';
+                const ings = Array.from(document.querySelectorAll(`#${containerId} .ing-row`)).map(row => {
+                    const { name, amount, unit } = readIngredientFromRow(row);
+                    const nutrCode = row._ingNutrition ? `${row._ingNutrition.source}:${row._ingNutrition.code}:${row._ingNutrition.matchedName}` : '';
+                    return `${name}|${amount}|${unit}|${nutrCode}`;
+                });
+                return JSON.stringify({ fields, ings });
+            }
+            return JSON.stringify({ fields });
+        }
+
+        function captureModalSnapshot(modalId) {
+            if (!DIRTY_TRACKED_MODALS.has(modalId)) return;
+            modalInitialSnapshots.set(modalId, serializeModalState(modalId));
+        }
+
+        function isModalDirty(modalId) {
+            if (!DIRTY_TRACKED_MODALS.has(modalId)) return false;
+            const modalEl = document.getElementById(modalId);
+            if (!modalEl || modalEl.classList.contains('hidden')) return false;
+            const baseline = modalInitialSnapshots.get(modalId);
+            if (baseline === undefined) return false;
+            return serializeModalState(modalId) !== baseline;
+        }
+
         function openConfirm(title, message, onConfirm, okLabel = t('common.confirm')) {
             document.getElementById('confirm-title').textContent = title;
             document.getElementById('confirm-message').textContent = message;
@@ -4481,7 +4539,27 @@
         }
 
         function closeModal(id) {
-            document.getElementById(id).classList.add('hidden');
+            const el = document.getElementById(id);
+            if (el) el.classList.add('hidden');
+            modalInitialSnapshots.delete(id);
+        }
+
+        function requestCloseModal(id) {
+            if (id === 'modal-confirm') {
+                confirmCallback = null;
+                closeModal('modal-confirm');
+                return;
+            }
+            if (isModalDirty(id)) {
+                openConfirm(
+                    t('confirm.closeDirtyTitle'),
+                    t('confirm.closeDirtyMsg'),
+                    () => closeModal(id),
+                    t('confirm.closeDirtyOk')
+                );
+                return;
+            }
+            closeModal(id);
         }
 
         // =========================================================================
@@ -4944,6 +5022,9 @@
         // 11. MODAL EKSPORTU DO LISTONIC
         // =========================================================================
         function openListonicModal() {
+            const modalEl = document.getElementById('modal-listonic');
+            const previewEl = document.getElementById('listonic-preview');
+            const wasHidden = modalEl.classList.contains('hidden');
             state.listonicSelectedDays = DAYS.map(d => d.id);
             document.getElementById('listonic-week-subtitle').textContent =
                 t('listonic.weekSubtitle', { weekKey: state.currentWeekKey, range: formatISOWeekRange(state.currentWeekKey) });
@@ -4959,7 +5040,13 @@
 
             renderListonicDaysPills();
             updateListonicPreview();
-            document.getElementById('modal-listonic').classList.remove('hidden');
+            if (wasHidden && previewEl) {
+                previewEl.dataset.manualDirty = 'false';
+                modalEl.classList.remove('hidden');
+                captureModalSnapshot('modal-listonic');
+            } else {
+                modalEl.classList.remove('hidden');
+            }
         }
 
         function renderListonicDaysPills() {
@@ -5438,6 +5525,7 @@
             }
 
             document.getElementById('modal-extra-meal').classList.remove('hidden');
+            captureModalSnapshot('modal-extra-meal');
         }
 
         async function handleExtraMealFormSubmit(e) {
@@ -6649,6 +6737,7 @@
             }
 
             document.getElementById('modal-dish-form').classList.remove('hidden');
+            captureModalSnapshot('modal-dish-form');
             setTimeout(() => document.getElementById('dish-name').focus(), 50);
         }
 
@@ -7818,6 +7907,7 @@
                 updateAuthFormModeUI();
                 document.getElementById('auth-error-box').classList.add('hidden');
                 document.getElementById('modal-account').classList.remove('hidden');
+                captureModalSnapshot('modal-account');
             });
 
             document.getElementById('btn-copy-uid').addEventListener('click', () => {
@@ -7994,7 +8084,10 @@
             ['listonic-opt-skip-bought', 'listonic-opt-include-custom', 'listonic-opt-convert-units', 'listonic-opt-amount-first'].forEach(id => {
                 document.getElementById(id).addEventListener('change', updateListonicPreview);
             });
-            document.getElementById('listonic-preview').addEventListener('input', updateListonicCountBadge);
+            document.getElementById('listonic-preview').addEventListener('input', (e) => {
+                e.target.dataset.manualDirty = 'true';
+                updateListonicCountBadge();
+            });
 
             document.getElementById('btn-listonic-copy').addEventListener('click', () => {
                 const text = document.getElementById('listonic-preview').value.trim();
@@ -8205,6 +8298,7 @@
                 const usdaKeyEl = document.getElementById('settings-usda-key');
                 if (usdaKeyEl) usdaKeyEl.value = getSafeStorage()?.getItem(NUTRITION_USDA_KEY_STORAGE_KEY) || '';
                 document.getElementById('modal-settings').classList.remove('hidden');
+                captureModalSnapshot('modal-settings');
             };
             document.getElementById('btn-open-settings').addEventListener('click', openSettingsFn);
             document.getElementById('btn-header-goals').addEventListener('click', openSettingsFn);
@@ -8222,6 +8316,7 @@
                 state.nutritionSearchSource = nextSource;
                 nutritionSearchCache.clear();
                 nutritionAutoBestCache.clear();
+                captureModalSnapshot('modal-settings');
                 showToast(t('toasts.nutritionSettingsSaved'));
             });
 
@@ -8274,7 +8369,7 @@
             const allModals = ['modal-account', 'modal-listonic', 'modal-picker', 'modal-slot-detail', 'modal-extra-meal', 'modal-dish-form', 'modal-nutrition-search', 'modal-randomize', 'modal-settings', 'modal-confirm'];
             allModals.forEach(id => {
                 const el = document.getElementById(id);
-                el.addEventListener('click', (e) => { if (e.target === el) closeModal(id); });
+                el.addEventListener('click', (e) => { if (e.target === el) requestCloseModal(id); });
             });
             document.addEventListener('keydown', (e) => {
                 if (e.key !== 'Escape') return;
