@@ -4,7 +4,6 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="app-version" content="4.3.0">
     <meta name="app-version" content="4.4.0">
     <title>Planer Jadłospisu</title>
     <link id="app-favicon" rel="icon" type="image/png" sizes="64x64"
@@ -781,7 +780,6 @@
         <div
             class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px] text-ink-light">
             <span data-i18n="app.name">Planer Jadłospisu</span>
-            <span id="app-version-footer" class="font-mono">Wersja v4.3.0</span>
             <span id="app-version-footer" class="font-mono">Wersja v4.4.0</span>
         </div>
     </footer>
@@ -1820,7 +1818,6 @@
                 <div
                     class="pt-3 border-t border-border-subtle flex items-center justify-between text-[11px] text-ink-light">
                     <span data-i18n="app.name">Planer Jadłospisu</span>
-                    <span id="app-version-settings" class="font-mono">Wersja aplikacji: v4.3.0</span>
                     <span id="app-version-settings" class="font-mono">Wersja aplikacji: v4.4.0</span>
                 </div>
             </div>
@@ -1946,7 +1943,6 @@
         // =========================================================================
         // 1. KONFIGURACJA FIREBASE I STAŁE
         // =========================================================================
-        const APP_VERSION = '4.3.0';
         const APP_VERSION = '4.4.0';
         const APP_SCHEMA_VERSION = 3;
         const appId = typeof __app_id !== 'undefined' ? __app_id : 'planer-jadlospisu-cloud';
@@ -4722,7 +4718,6 @@
         }
 
         function formatLastUsedText(lastUsedWeek) {
-            return lastUsedWeek || t('dishes.lastUsedNever');
             const norm = normalizeISOWeekKey(lastUsedWeek);
             if (!norm) return t('dishes.lastUsedNever');
             const rel = formatLastUsedRelative(norm);
@@ -4860,117 +4855,108 @@
             const portion = Number(raw.portion) || 1;
             const categoryLabel = String(raw.categoryLabel || '').trim();
             if (raw.dishId) {
-                return {
-                    const entry = {
-                        id,
-                        dishId: String(raw.dishId),
-                        categoryLabel,
-                        portion
-                    };
-                    const nutritionOverride = sanitizeNutritionOverride(raw.nutritionOverride);
-                    if(nutritionOverride) entry.nutritionOverride = nutritionOverride;
-                    return entry;
-                }
-                const name = String(raw.name || '').trim();
-                if (!name) return null;
-                return {
+                const entry = {
                     id,
-                    dishId: null,
-                    name,
+                    dishId: String(raw.dishId),
                     categoryLabel,
-                    kcal: Math.max(0, Number(raw.kcal) || 0),
-                    protein: Math.max(0, Number(raw.protein) || 0),
-                    fat: Math.max(0, Number(raw.fat) || 0),
-                    carbs: Math.max(0, Number(raw.carbs) || 0),
-                    portion,
-                    ingredients: Array.isArray(raw.ingredients)
-                        ? raw.ingredients.map(normalizeIngredient).filter(i => i && i.name)
-                        : [],
-                    notes: String(raw.notes || '').trim()
+                    portion
                 };
+                const nutritionOverride = sanitizeNutritionOverride(raw.nutritionOverride);
+                if (nutritionOverride) entry.nutritionOverride = nutritionOverride;
+                return entry;
             }
+            const name = String(raw.name || '').trim();
+            if (!name) return null;
+            return {
+                id,
+                dishId: null,
+                name,
+                categoryLabel,
+                kcal: Math.max(0, Number(raw.kcal) || 0),
+                protein: Math.max(0, Number(raw.protein) || 0),
+                fat: Math.max(0, Number(raw.fat) || 0),
+                carbs: Math.max(0, Number(raw.carbs) || 0),
+                portion,
+                ingredients: Array.isArray(raw.ingredients)
+                    ? raw.ingredients.map(normalizeIngredient).filter(i => i && i.name)
+                    : [],
+                notes: String(raw.notes || '').trim()
+            };
+        }
 
-            function resolveMealEntry(entry) {
-                if (!entry) return null;
-                const mult = Number(entry.portion) || 1;
-                if (entry.dishId) {
-                    const dish = getDishById(entry.dishId);
-                    if (!dish) return null;
-                    const override = sanitizeNutritionOverride(entry.nutritionOverride);
-                    const baseKcal = Number(dish.kcal) || 0;
-                    const baseProtein = Number(dish.protein) || 0;
-                    const baseFat = Number(dish.fat) || 0;
-                    const baseCarbs = Number(dish.carbs) || 0;
-                    return {
-                        dish,
-                        dishId: dish.id,
-                        name: dish.name,
-                        categoryLabel: String(entry.categoryLabel || '').trim() || getCategoryLabel(dish.category),
-                        kcal: Number(dish.kcal) || 0,
-                        protein: Number(dish.protein) || 0,
-                        fat: Number(dish.fat) || 0,
-                        carbs: Number(dish.carbs) || 0,
-                        kcal: override ? override.kcal : baseKcal,
-                        protein: override ? override.protein : baseProtein,
-                        fat: override ? override.fat : baseFat,
-                        carbs: override ? override.carbs : baseCarbs,
-                        baseNutrition: { kcal: baseKcal, protein: baseProtein, fat: baseFat, carbs: baseCarbs },
-                        hasNutritionOverride: Boolean(override),
-                        ingredients: Array.isArray(dish.ingredients) ? dish.ingredients : [],
-                        notes: dish.notes || '',
-                        portion: mult,
-                        isCustomExtra: false
-                    };
-                }
-                const name = String(entry.name || '').trim();
-                if (!name) return null;
+        function resolveMealEntry(entry) {
+            if (!entry) return null;
+            const mult = Number(entry.portion) || 1;
+            if (entry.dishId) {
+                const dish = getDishById(entry.dishId);
+                if (!dish) return null;
+                const override = sanitizeNutritionOverride(entry.nutritionOverride);
+                const baseKcal = Number(dish.kcal) || 0;
+                const baseProtein = Number(dish.protein) || 0;
+                const baseFat = Number(dish.fat) || 0;
+                const baseCarbs = Number(dish.carbs) || 0;
                 return {
-                    dish: null,
-                    dishId: null,
-                    name,
-                    categoryLabel: String(entry.categoryLabel || '').trim() || t('plan.extraMealBadge'),
-                    kcal: Math.max(0, Number(entry.kcal) || 0),
-                    protein: Math.max(0, Number(entry.protein) || 0),
-                    fat: Math.max(0, Number(entry.fat) || 0),
-                    carbs: Math.max(0, Number(entry.carbs) || 0),
-                    baseNutrition: null,
-                    hasNutritionOverride: false,
-                    ingredients: Array.isArray(entry.ingredients)
-                        ? entry.ingredients.map(normalizeIngredient).filter(i => i && i.name)
-                        : [],
-                    notes: String(entry.notes || '').trim(),
+                    dish,
+                    dishId: dish.id,
+                    name: dish.name,
+                    categoryLabel: String(entry.categoryLabel || '').trim() || getCategoryLabel(dish.category),
+                    kcal: override ? override.kcal : baseKcal,
+                    protein: override ? override.protein : baseProtein,
+                    fat: override ? override.fat : baseFat,
+                    carbs: override ? override.carbs : baseCarbs,
+                    baseNutrition: { kcal: baseKcal, protein: baseProtein, fat: baseFat, carbs: baseCarbs },
+                    hasNutritionOverride: Boolean(override),
+                    ingredients: Array.isArray(dish.ingredients) ? dish.ingredients : [],
+                    notes: dish.notes || '',
                     portion: mult,
-                    isCustomExtra: true
+                    isCustomExtra: false
                 };
             }
+            const name = String(entry.name || '').trim();
+            if (!name) return null;
+            return {
+                dish: null,
+                dishId: null,
+                name,
+                categoryLabel: String(entry.categoryLabel || '').trim() || t('plan.extraMealBadge'),
+                kcal: Math.max(0, Number(entry.kcal) || 0),
+                protein: Math.max(0, Number(entry.protein) || 0),
+                fat: Math.max(0, Number(entry.fat) || 0),
+                carbs: Math.max(0, Number(entry.carbs) || 0),
+                baseNutrition: null,
+                hasNutritionOverride: false,
+                ingredients: Array.isArray(entry.ingredients)
+                    ? entry.ingredients.map(normalizeIngredient).filter(i => i && i.name)
+                    : [],
+                notes: String(entry.notes || '').trim(),
+                portion: mult,
+                isCustomExtra: true
+            };
+        }
 
-            function getDayMealEntries(dayPlan) {
-                if (!dayPlan || typeof dayPlan !== 'object') return [];
-                const standard = MEAL_SLOTS.map(slot => dayPlan[slot.id]).filter(Boolean);
-                const extras = Array.isArray(dayPlan.extras) ? dayPlan.extras.filter(Boolean) : [];
-                return [...standard, ...extras];
-            }
+        function getDayMealEntries(dayPlan) {
+            if (!dayPlan || typeof dayPlan !== 'object') return [];
+            const standard = MEAL_SLOTS.map(slot => dayPlan[slot.id]).filter(Boolean);
+            const extras = Array.isArray(dayPlan.extras) ? dayPlan.extras.filter(Boolean) : [];
+            return [...standard, ...extras];
+        }
 
-            function normalizeWeekPlan(rawPlan) {
-                const plan = createEmptyWeekPlan();
-                if (!rawPlan || typeof rawPlan !== 'object') return plan;
-                DAYS.forEach(d => {
-                    if (rawPlan[d.id]) {
-                        plan[d.id].breakfast = rawPlan[d.id].breakfast || null;
-                        plan[d.id].second_breakfast = rawPlan[d.id].second_breakfast || rawPlan[d.id].snack || null;
-                        plan[d.id].lunch = rawPlan[d.id].lunch || null;
-                        plan[d.id].dinner = rawPlan[d.id].dinner || null;
-                        plan[d.id].breakfast = sanitizeSlotEntry(rawPlan[d.id].breakfast);
-                        plan[d.id].second_breakfast = sanitizeSlotEntry(rawPlan[d.id].second_breakfast || rawPlan[d.id].snack);
-                        plan[d.id].lunch = sanitizeSlotEntry(rawPlan[d.id].lunch);
-                        plan[d.id].dinner = sanitizeSlotEntry(rawPlan[d.id].dinner);
-                        plan[d.id].extras = Array.isArray(rawPlan[d.id].extras)
-                            ? rawPlan[d.id].extras.map(sanitizeExtraMealEntry).filter(Boolean)
-                            : [];
-                    }
-                });
-                return plan;
-            }
+        function normalizeWeekPlan(rawPlan) {
+            const plan = createEmptyWeekPlan();
+            if (!rawPlan || typeof rawPlan !== 'object') return plan;
+            DAYS.forEach(d => {
+                if (rawPlan[d.id]) {
+                    plan[d.id].breakfast = sanitizeSlotEntry(rawPlan[d.id].breakfast);
+                    plan[d.id].second_breakfast = sanitizeSlotEntry(rawPlan[d.id].second_breakfast || rawPlan[d.id].snack);
+                    plan[d.id].lunch = sanitizeSlotEntry(rawPlan[d.id].lunch);
+                    plan[d.id].dinner = sanitizeSlotEntry(rawPlan[d.id].dinner);
+                    plan[d.id].extras = Array.isArray(rawPlan[d.id].extras)
+                        ? rawPlan[d.id].extras.map(sanitizeExtraMealEntry).filter(Boolean)
+                        : [];
+                }
+            });
+            return plan;
+        }
 
             function ensureWeekExists(weekKey = state.currentWeekKey) {
                 if (!state.weeksData[weekKey]) {
@@ -5415,18 +5401,14 @@
 
                     const slotsHtml = MEAL_SLOTS.map(slot => {
                         const entry = plan[day.id]?.[slot.id];
-                        const dish = entry ? getDishById(entry.dishId) : null;
                         const resolved = resolveMealEntry(entry);
                         const slotLabel = getSlotLabel(slot.id);
 
-                        if (dish) {
-                            if (resolved) {
-                                filledStandardSlots++;
-                                const mult = Number(entry.portion) || 1;
-                                const scaledKcal = Math.round((dish.kcal || 0) * mult);
-                                const mult = resolved.portion;
-                                const scaledKcal = Math.round(resolved.kcal * mult);
-                                return `
+                        if (resolved) {
+                            filledStandardSlots++;
+                            const mult = resolved.portion;
+                            const scaledKcal = Math.round(resolved.kcal * mult);
+                            return `
                             <div class="meal-slot group relative rounded-xl border border-border-subtle bg-surface hover:bg-white hover:border-brand-500/60 hover:shadow-xs p-2.5 transition-all cursor-pointer select-none"
                                  draggable="true"
                                  data-day="${day.id}"
@@ -5440,7 +5422,6 @@
                                         <span class="text-[11px] font-semibold text-brand-700">${scaledKcal} kcal</span>
                                     </div>
                                 </div>
-                                <div class="text-sm font-medium text-ink leading-snug line-clamp-2 pr-5">${escapeHtml(dish.name)}</div>
                                 <div class="text-sm font-medium text-ink leading-snug line-clamp-2 pr-5">${escapeHtml(resolved.name)}</div>
                                 <button type="button"
                                         class="btn-quick-remove opacity-0 group-hover:opacity-100 focus:opacity-100 absolute right-1.5 bottom-1.5 p-1 rounded-lg text-ink-light hover:text-accent-600 hover:bg-accent-50 transition-all"
@@ -6528,9 +6509,6 @@
                                 <div><div class="text-[10px] text-ink-light uppercase">${escapeHtml(t('macros.carbsShortName'))}</div><div class="text-xs font-semibold text-ink">${Math.round(dish.carbs || 0)}g</div></div>
                             </div>
 
-                            <div class="flex items-center justify-between text-xs pt-0.5">
-                                <span class="text-ink-light">${escapeHtml(t('dishes.lastUsedLabel'))}:</span>
-                                <span class="font-mono font-semibold px-2 py-0.5 rounded-md ${lastUsedVal ? 'bg-surface-muted text-ink-muted' : 'bg-brand-50 text-brand-700'}">${escapeHtml(formatLastUsedText(lastUsedVal))}</span>
                             <div class="flex items-center justify-between gap-2 text-xs pt-0.5">
                                 <span class="text-ink-light shrink-0">${escapeHtml(t('dishes.lastUsedLabel'))}:</span>
                                 <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md ${lastUsedVal ? 'bg-surface-muted text-ink-muted' : 'bg-brand-50 text-brand-700'}">
@@ -8561,17 +8539,12 @@
                 const rows = MEAL_SLOTS.map(slot => {
                     const cells = DAYS.map(day => {
                         const entry = plan[day.id]?.[slot.id];
-                        const dish = entry ? getDishById(entry.dishId) : null;
-                        if (!dish) return `<td class="border border-gray-300 p-2 text-xs text-gray-400">—</td>`;
-                        const mult = Number(entry.portion) || 1;
-                        const kcal = Math.round((dish.kcal || 0) * mult);
                         const resolved = resolveMealEntry(entry);
                         if (!resolved) return `<td class="border border-gray-300 p-2 text-xs text-gray-400">—</td>`;
                         const mult = resolved.portion;
                         const kcal = Math.round(resolved.kcal * mult);
                         return `
                         <td class="border border-gray-300 p-2 align-top">
-                            <div class="font-semibold text-xs text-gray-900">${escapeHtml(dish.name)}</div>
                             <div class="font-semibold text-xs text-gray-900">${escapeHtml(resolved.name)}</div>
                             <div class="text-[10px] text-gray-600 mt-0.5">${kcal} kcal ${mult !== 1 ? `(${mult}×)` : ''}</div>
                         </td>
@@ -9019,7 +8992,6 @@
                 document.getElementById('dishes-search').addEventListener('input', (e) => { state.dishesSearch = e.target.value; renderDishesView(); });
                 document.getElementById('dishes-tag-filter').addEventListener('change', (e) => { state.dishesTag = e.target.value; renderDishesView(); });
                 document.getElementById('btn-add-ingredient-row').addEventListener('click', () => addIngredientFormRow());
-                document.getElementById('dish-last-used-week').addEventListener('input', (e) => e.target.setCustomValidity(''));
                 document.getElementById('dish-last-used-week').addEventListener('input', (e) => {
                     e.target.setCustomValidity('');
                     updateDishLastUsedPreview();
@@ -9126,10 +9098,6 @@
                         if (cloned) plan[targetDay].extras.push(cloned);
                     } else {
                         if (!source.dishId) return;
-                        plan[targetDay][targetSlot] = {
-                            dishId: source.dishId,
-                            portion: Number(source.portion) || 1
-                        };
                         plan[targetDay][targetSlot] = sanitizeSlotEntry(source);
                     }
                     closeModal('modal-slot-detail');
@@ -9279,8 +9247,7 @@
                 });
                 document.addEventListener('keydown', (e) => {
                     if (e.key !== 'Escape') return;
-...[truncated for diff preview]
-                for (const topId of ['modal-confirm', 'modal-nutrition-search']) {
+                    for (const topId of ['modal-confirm', 'modal-nutrition-search']) {
                     const topEl = document.getElementById(topId);
                     if (topEl && !topEl.classList.contains('hidden')) {
                         closeModal(topId);
